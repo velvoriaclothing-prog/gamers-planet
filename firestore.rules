@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return request.auth != null && (
-        request.auth.token.email == 'velvoria.clothing@gmail.com' ||
+        request.auth.token.admin == true ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -17,39 +17,31 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Gaming bundles catalog
+    // Publicly readable catalog (writes restricted to verified admins only)
     match /bundles/{bundleId} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin() && isValidId(bundleId);
     }
 
-    // Digital keys and codes
+    // Digital keys and codes (strictly private, admin-only)
     match /keys/{keyId} {
-      allow read: if true;
-      allow write: if true;
+      allow read, write: if isAdmin() && isValidId(keyId);
     }
 
-    // Reviews and testimonials
+    // Reviews and testimonials (public read, admin-only write)
     match /reviews/{reviewId} {
       allow read: if true;
-      allow write: if true;
+      allow write: if isAdmin() && isValidId(reviewId);
     }
 
-    // Channels and communities
+    // Channels and communities (protected behind server password gate, admin-only direct access)
     match /channels/{channelId} {
-      allow read: if true;
-      allow write: if true;
+      allow read, write: if isAdmin() && isValidId(channelId);
     }
 
-    // Site settings and configuration
+    // Site settings and security hashes (strictly private, admin-only)
     match /settings/{settingId} {
-      allow read: if true;
-      allow write: if true;
-    }
-
-    // Connection testing
-    match /test/{docId} {
-      allow read, write: if true;
+      allow read, write: if isAdmin() && isValidId(settingId);
     }
   }
 }

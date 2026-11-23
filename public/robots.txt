@@ -1,15 +1,46 @@
 User-agent: *
-Allow: /
-Disallow: /api/admin/
+Disallow: /api/
+Disallow: /data/
+Disallow: /server/
+Disallow: /uploads/
+Disallow: /admin
 
-# AI Crawlers explicitly enabled for indexing & search assistants
+# Block automated scrapers and bulk content harvesters
 User-agent: GPTBot
-Allow: /
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: PerplexityBot
-Allow: /
+Disallow: /
 
-Sitemap: https://ais-dev-jfqwsxlyfbgwauanfrt3qj-651662287064.asia-east1.run.app/sitemap.xml
+User-agent: Scrapy
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /

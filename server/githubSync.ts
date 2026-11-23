@@ -61,7 +61,7 @@ export async function testGitHubConnection(config: GitHubConfig): Promise<GitHub
   if (!parsed) {
     return {
       success: false,
-      message: 'Invalid repository format. Please enter as "username/repository" (e.g. "velvoria/gamersplanet-assets").'
+      message: 'Invalid repository format. Please enter as "username/repository" (e.g. "username/gamersplanet-assets").'
     };
   }
 

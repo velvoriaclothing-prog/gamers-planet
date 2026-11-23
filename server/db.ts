@@ -277,6 +277,34 @@ const DEFAULT_BUNDLES: Bundle[] = [
     active: true,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
+  },
+  {
+    id: "bundle-100-games-1",
+    title: "100 Games Bundle 1",
+    price: 299,
+    originalPrice: 999,
+    gameCount: 100,
+    shortDescription: "100+ verified Steam AAA & hit games including EA SPORTS FC 27, Black Myth: Wukong, RDR2, Spider-Man 2 & Elden Ring.",
+    fullDescription: "GAMERS PLANET 100 GAMES BUNDLE 1\n• 100+ curated PC & Steam AAA games\n• Includes EA SPORTS FC 27, Black Myth: Wukong (Deluxe Edition DLC), RDR2, Elden Ring & Spider-Man 2\n• Full Steam library access with instant setup\n• Lifetime access & setup assistance\n• Personal customer support via WhatsApp Business\n\nComplete Steam gaming library preview featuring blockbuster hits from EA SPORTS FC 27 and Black Myth: Wukong to God of War Ragnarök, The Last of Us Part I & II, Cyberpunk 2077, Resident Evil series, and Mortal Kombat.",
+    coverImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+    videoPreview: "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4",
+    videoPlaylist: [
+      "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4"
+    ],
+    includedItems: [
+      "100+ Curated Steam AAA Games",
+      "EA SPORTS FC 27 & FC 26",
+      "Black Myth: Wukong + Deluxe Edition DLC",
+      "Red Dead Redemption 2, Elden Ring & Spider-Man 2",
+      "Lifetime access & setup assistance",
+      "Personal customer support"
+    ],
+    category: "100 Games Vault",
+    badge: "100 GAMES BUNDLE",
+    featured: true,
+    active: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   }
 ];
 
@@ -668,6 +696,18 @@ class DatabaseService {
 
   public getSettings(): SiteSettings {
     return { ...this.db.settings };
+  }
+
+  public getPublicSettings(): SiteSettings {
+    const {
+      githubToken: _token,
+      githubRepo: _repo,
+      githubBranch: _branch,
+      githubFolder: _folder,
+      githubAutoSync: _autoSync,
+      ...publicFields
+    } = this.db.settings;
+    return { ...publicFields };
   }
 
   public updateSettings(updates: Partial<SiteSettings>): SiteSettings {

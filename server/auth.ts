@@ -19,13 +19,19 @@ const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes
 const SESSION_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 const REVOKED_TOKENS = new Set<string>();
 
-function getSigningSecret(): string {
-  return (
+function getSigningSecret(): Buffer {
+  const raw =
     process.env.SESSION_SECRET ||
     process.env.ADMIN_PASSWORD ||
     process.env.ADMIN_ACCESS_CODE ||
-    'gamers-planet-vault-session-key-2026'
-  );
+    'gamers-planet-vault-session-key-2026';
+  return crypto.createHash('sha256').update(`gp-hmac-v2:${raw}`).digest();
+}
+
+function timingSafeStringEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a, 'utf8').digest();
+  const hashB = crypto.createHash('sha256').update(b, 'utf8').digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
 function signToken(type: 'admin' | 'channels', ttlMs: number): string {
@@ -82,15 +88,20 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   }
 }
 
-// Helper to check if provided password matches (either custom hash or env/default 1710)
+// Helper to check if provided password matches (either custom hash or env fallback)
 export function checkAdminCredential(inputCode: string): boolean {
+  if (typeof inputCode !== 'string' || inputCode.length === 0 || inputCode.length > 256 || inputCode.includes('\0')) {
+    return false;
+  }
+  const normalizedInput = inputCode.trim();
+  if (!normalizedInput) return false;
+
   const customHash = dbService.getCustomPasswordHash();
   if (customHash) {
-    return verifyPassword(inputCode, customHash);
+    return verifyPassword(normalizedInput, customHash);
   }
-  // Check against env or default 1710
-  const expected = process.env.ADMIN_PASSWORD || process.env.ADMIN_ACCESS_CODE || '1710';
-  return inputCode.trim() === expected.trim();
+  const expected = (process.env.ADMIN_PASSWORD || process.env.ADMIN_ACCESS_CODE || '1710').trim();
+  return timingSafeStringEqual(normalizedInput, expected);
 }
 
 // Client IP resolver
@@ -202,13 +213,18 @@ const activeChannelsSessions = new Map<string, { createdAt: number; expiresAt: n
 const CHANNELS_SESSION_DURATION_MS = 12 * 60 * 60 * 1000; // 12 hours
 
 export function checkChannelsPassword(inputPassword: string): boolean {
+  if (typeof inputPassword !== 'string' || inputPassword.length === 0 || inputPassword.length > 256 || inputPassword.includes('\0')) {
+    return false;
+  }
+  const normalizedInput = inputPassword.trim();
+  if (!normalizedInput) return false;
+
   const customHash = dbService.getChannelsPasswordHash();
   if (customHash) {
-    return verifyPassword(inputPassword, customHash);
+    return verifyPassword(normalizedInput, customHash);
   }
-  // Default to env or 2703
-  const expected = process.env.CHANNELS_ACCESS_PASSWORD || '2703';
-  return inputPassword.trim() === expected.trim();
+  const expected = (process.env.CHANNELS_ACCESS_PASSWORD || '2703').trim();
+  return timingSafeStringEqual(normalizedInput, expected);
 }
 
 export function checkChannelsRateLimit(req: Request): { isLocked: boolean; remainingSeconds: number } {

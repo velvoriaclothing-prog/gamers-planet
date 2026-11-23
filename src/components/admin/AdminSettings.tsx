@@ -31,9 +31,9 @@ interface AdminSettingsProps {
 export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefresh }) => {
   const [form, setForm] = useState<SiteSettings>({
     ...settings,
-    primaryChannelType: settings.primaryChannelType || 'instagram',
-    channelHandle: settings.channelHandle || '@gamersplanet20.26',
-    channelUrl: settings.channelUrl || settings.instagramUrl || 'https://instagram.com/gamersplanet20.26',
+    primaryChannelType: settings.primaryChannelType || 'whatsapp',
+    channelHandle: settings.channelHandle || 'WhatsApp Business',
+    channelUrl: settings.channelUrl || settings.instagramUrl || 'https://wa.me/message/JM3YAJDN36QQC1',
     githubRepo: settings.githubRepo || '',
     githubToken: settings.githubToken || '',
     githubBranch: settings.githubBranch || 'main',
@@ -254,14 +254,14 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Fallback Instagram URL (optional)
+                Primary WhatsApp Business URL (optional)
               </label>
               <input
                 type="text"
                 value={form.instagramUrl || ''}
                 onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
                 className="w-full px-4 py-2.5 rounded-xl glass-input text-xs sm:text-sm text-white"
-                placeholder="https://instagram.com/gamersplanet20.26"
+                placeholder="https://wa.me/message/JM3YAJDN36QQC1"
               />
             </div>
 

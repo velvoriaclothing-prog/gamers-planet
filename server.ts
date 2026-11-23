@@ -172,20 +172,17 @@ async function startServer() {
 
   // Global Error Handler
   app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    console.error('Unhandled server error:', err);
-    res.status(500).json({
+    console.error('Unhandled server error:', err?.message || err);
+    res.status(err?.status || 500).json({
       error: 'Internal Server Error',
-      message: err.message || 'An unexpected error occurred.'
+      message: isProduction ? 'An unexpected error occurred.' : (err?.message || 'An unexpected error occurred.')
     });
   });
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`\n======================================================`);
-    console.log(`🎮 Gamers Planet Server running successfully!`);
+    console.log(`🎮 Gamers Planet Server running on port ${PORT}`);
     console.log(`📍 Local URL:  http://localhost:${PORT}`);
-    console.log(`🔒 Initial Admin Code: ${process.env.ADMIN_ACCESS_CODE || '1710'}`);
-    console.log(`🔑 Admin Access: Click website logo 5 times`);
-    console.log(`📁 Uploads Directory: ${UPLOADS_DIR}`);
     console.log(`======================================================\n`);
   });
 }

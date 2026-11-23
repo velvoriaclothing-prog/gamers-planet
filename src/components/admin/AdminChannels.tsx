@@ -181,7 +181,7 @@ export const AdminChannels: React.FC<AdminChannelsProps> = ({ channels, onRefres
             <span>Change Channels Section Access Password</span>
           </h4>
           <p className="text-xs text-slate-400 mb-4">
-            Currently defaults to <code className="text-amber-400 font-mono">2703</code>. Update it here to any new password you prefer.
+            Update the Exclusive Channels access password here to any strong custom passphrase.
           </p>
           <form onSubmit={handleChangePassword} className="flex flex-col sm:flex-row items-center gap-3 max-w-lg">
             <input

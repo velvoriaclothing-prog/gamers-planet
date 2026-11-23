@@ -314,14 +314,16 @@ export default function App() {
       const status = await api.checkAuthStatus();
       if (status.authenticated) {
         setIsAdmin(true);
-        const [aBundles, aReviews, aChannels] = await Promise.all([
+        const [aBundles, aReviews, aChannels, aSettings] = await Promise.all([
           api.getAdminBundles(),
           api.getAdminReviews(),
           api.getAdminChannels(),
+          api.getAdminSettings(),
         ]);
         setAdminBundles(aBundles);
         setAdminReviews(aReviews);
         setAdminChannels(aChannels);
+        setSettings(aSettings);
       } else {
         clearAuthToken();
         setIsAdmin(false);

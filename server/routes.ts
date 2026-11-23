@@ -40,6 +40,29 @@ import {
 
 const router = Router();
 
+const SAFE_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+
+function isSafeId(id: string | undefined): id is string {
+  return typeof id === 'string' && SAFE_ID_RE.test(id);
+}
+
+function sanitizeSafeUrl(input: unknown): string | undefined {
+  if (typeof input !== 'string') return undefined;
+  const trimmed = input.trim();
+  if (!trimmed) return '';
+  if (/^(javascript|vbscript|data:text\/html):/i.test(trimmed)) {
+    return undefined;
+  }
+  return trimmed;
+}
+
+function sanitizeSettingsResponse(settings: ReturnType<typeof dbService.getSettings>) {
+  return {
+    ...settings,
+    githubToken: settings.githubToken ? '••••••••' : ''
+  };
+}
+
 for (const dir of [UPLOADS_DIR, BUNDLE_UPLOADS, REVIEW_UPLOADS, CHANNELS_UPLOADS, GENERAL_UPLOADS]) {
   ensureDirSafe(dir);
 }
@@ -164,12 +187,12 @@ router.get('/sync/version', (_req: Request, res: Response) => {
   }
 });
 
-// Get Site Settings
+// Get Public Site Settings (strips sensitive tokens/repo credentials)
 router.get('/settings', (_req: Request, res: Response) => {
   try {
-    const settings = dbService.getSettings();
+    const settings = dbService.getPublicSettings();
     res.json(settings);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to retrieve site settings' });
   }
 });
@@ -179,7 +202,7 @@ router.get('/bundles', (_req: Request, res: Response) => {
   try {
     const bundles = dbService.getBundles(false);
     res.json(bundles);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to retrieve bundles' });
   }
 });
@@ -187,13 +210,17 @@ router.get('/bundles', (_req: Request, res: Response) => {
 // Get Single Bundle
 router.get('/bundles/:id', (req: Request, res: Response) => {
   try {
+    if (!isSafeId(req.params.id)) {
+      res.status(400).json({ error: 'Invalid bundle identifier' });
+      return;
+    }
     const bundle = dbService.getBundleById(req.params.id);
     if (!bundle || !bundle.active) {
       res.status(404).json({ error: 'Bundle not found' });
       return;
     }
     res.json(bundle);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to retrieve bundle' });
   }
 });
@@ -226,8 +253,8 @@ router.post('/auth/login', (req: Request, res: Response) => {
     return;
   }
 
-  if (!code || typeof code !== 'string') {
-    res.status(400).json({ error: 'Access code is required' });
+  if (!code || typeof code !== 'string' || code.length > 256) {
+    res.status(400).json({ error: 'Valid access code is required' });
     return;
   }
 
@@ -286,7 +313,7 @@ router.post('/auth/logout', (req: Request, res: Response) => {
 // EXCLUSIVE CHANNELS ROUTES (Password Protected)
 // -------------------------------------------------------------
 
-// Unlock channels with password (default: 2703)
+// Unlock channels with password (validated server-side)
 router.post('/channels/unlock', (req: Request, res: Response) => {
   const { password } = req.body;
 
@@ -301,8 +328,8 @@ router.post('/channels/unlock', (req: Request, res: Response) => {
     return;
   }
 
-  if (!password || typeof password !== 'string') {
-    res.status(400).json({ error: 'Password is required to unlock channels' });
+  if (!password || typeof password !== 'string' || password.length > 256) {
+    res.status(400).json({ error: 'Valid password is required to unlock channels' });
     return;
   }
 
@@ -429,14 +456,43 @@ router.post('/admin/bundles', requireAdminAuth, (req: Request, res: Response) =>
 router.put('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const updates = { ...req.body };
-
-    if (updates.price !== undefined) updates.price = Number(updates.price);
-    if (updates.originalPrice !== undefined) updates.originalPrice = Number(updates.originalPrice);
-    if (updates.gameCount !== undefined) updates.gameCount = Number(updates.gameCount);
-    if (updates.includedItems && typeof updates.includedItems === 'string') {
-      updates.includedItems = updates.includedItems.split('\n').map((s: string) => s.trim()).filter(Boolean);
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid bundle identifier' });
+      return;
     }
+
+    const body = req.body || {};
+    const updates: Record<string, any> = {};
+    if (body.title !== undefined) updates.title = String(body.title).trim();
+    if (body.price !== undefined) updates.price = Number(body.price);
+    if (body.originalPrice !== undefined) updates.originalPrice = Number(body.originalPrice);
+    if (body.gameCount !== undefined) updates.gameCount = Number(body.gameCount);
+    if (body.shortDescription !== undefined) updates.shortDescription = String(body.shortDescription).trim();
+    if (body.fullDescription !== undefined) updates.fullDescription = String(body.fullDescription).trim();
+    if (body.coverImage !== undefined) {
+      const url = sanitizeSafeUrl(body.coverImage);
+      if (url !== undefined) updates.coverImage = url;
+    }
+    if (body.videoPreview !== undefined) {
+      const url = sanitizeSafeUrl(body.videoPreview);
+      if (url !== undefined) updates.videoPreview = url;
+    }
+    if (Array.isArray(body.videoPlaylist)) {
+      updates.videoPlaylist = body.videoPlaylist
+        .map((u: unknown) => sanitizeSafeUrl(u))
+        .filter((u: string | undefined): u is string => Boolean(u));
+    }
+    if (body.includedItems !== undefined) {
+      updates.includedItems = Array.isArray(body.includedItems)
+        ? body.includedItems.map((s: unknown) => String(s).trim()).filter(Boolean)
+        : typeof body.includedItems === 'string'
+          ? body.includedItems.split('\n').map((s: string) => s.trim()).filter(Boolean)
+          : [];
+    }
+    if (body.category !== undefined) updates.category = String(body.category).trim();
+    if (body.badge !== undefined) updates.badge = String(body.badge).trim();
+    if (body.featured !== undefined) updates.featured = Boolean(body.featured);
+    if (body.active !== undefined) updates.active = Boolean(body.active);
 
     const updated = dbService.updateBundle(id, updates);
     if (!updated) {
@@ -445,7 +501,7 @@ router.put('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response)
     }
 
     res.json(updated);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to update bundle' });
   }
 });
@@ -453,13 +509,17 @@ router.put('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response)
 router.delete('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid bundle identifier' });
+      return;
+    }
     const deleted = dbService.deleteBundle(id);
     if (!deleted) {
       res.status(404).json({ error: 'Bundle not found' });
       return;
     }
     res.json({ success: true, message: 'Bundle deleted successfully' });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete bundle' });
   }
 });
@@ -504,13 +564,33 @@ router.post('/admin/reviews', requireAdminAuth, (req: Request, res: Response) =>
 router.put('/admin/reviews/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const updated = dbService.updateReview(id, req.body);
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid review identifier' });
+      return;
+    }
+    const body = req.body || {};
+    const updates: Record<string, any> = {};
+    if (body.reviewerName !== undefined) updates.reviewerName = String(body.reviewerName).trim();
+    if (body.customerHandle !== undefined) updates.customerHandle = String(body.customerHandle).trim();
+    if (body.location !== undefined) updates.location = String(body.location).trim();
+    if (body.gameTitle !== undefined) updates.gameTitle = String(body.gameTitle).trim();
+    if (body.title !== undefined) updates.title = String(body.title).trim();
+    if (body.note !== undefined) updates.note = String(body.note).trim();
+    if (body.rating !== undefined) updates.rating = Math.min(5, Math.max(1, Number(body.rating) || 5));
+    if (body.hidden !== undefined) updates.hidden = Boolean(body.hidden);
+    if (body.order !== undefined) updates.order = Number(body.order) || 0;
+    if (body.imageUrl !== undefined) {
+      const url = sanitizeSafeUrl(body.imageUrl);
+      if (url !== undefined) updates.imageUrl = url;
+    }
+
+    const updated = dbService.updateReview(id, updates);
     if (!updated) {
       res.status(404).json({ error: 'Review not found' });
       return;
     }
     res.json(updated);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to update review' });
   }
 });
@@ -518,13 +598,17 @@ router.put('/admin/reviews/:id', requireAdminAuth, (req: Request, res: Response)
 router.delete('/admin/reviews/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid review identifier' });
+      return;
+    }
     const deleted = dbService.deleteReview(id);
     if (!deleted) {
       res.status(404).json({ error: 'Review not found' });
       return;
     }
     res.json({ success: true, message: 'Review deleted successfully' });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete review' });
   }
 });
@@ -538,17 +622,74 @@ router.post('/admin/reviews/reorder', requireAdminAuth, (req: Request, res: Resp
     }
     const updated = dbService.reorderReviews(orderedIds);
     res.json(updated);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to reorder reviews' });
   }
 });
 
-// Admin Website Settings
+// Admin Website Settings (authenticated)
+router.get('/admin/settings', requireAdminAuth, (_req: Request, res: Response) => {
+  try {
+    res.json(sanitizeSettingsResponse(dbService.getSettings()));
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve admin settings' });
+  }
+});
+
 router.put('/admin/settings', requireAdminAuth, (req: Request, res: Response) => {
   try {
-    const updated = dbService.updateSettings(req.body);
-    res.json(updated);
-  } catch (err) {
+    const body = req.body || {};
+    const updates: Record<string, any> = {};
+    const stringFields = [
+      'siteTitle',
+      'logoText',
+      'heroHeading',
+      'heroSubtitle',
+      'heroCtaText',
+      'heroSecondaryText',
+      'accentColor',
+      'footerText',
+      'supportNote',
+      'announcementText',
+      'channelHandle',
+      'channelCustomLabel',
+      'githubRepo',
+      'githubBranch',
+      'githubFolder'
+    ];
+    for (const field of stringFields) {
+      if (body[field] !== undefined) {
+        updates[field] = String(body[field]);
+      }
+    }
+    if (body.primaryChannelType !== undefined && ['instagram', 'telegram', 'whatsapp', 'custom'].includes(body.primaryChannelType)) {
+      updates.primaryChannelType = body.primaryChannelType;
+    }
+    if (body.instagramUrl !== undefined) {
+      const safe = sanitizeSafeUrl(body.instagramUrl);
+      if (safe !== undefined) updates.instagramUrl = safe;
+    }
+    if (body.channelUrl !== undefined) {
+      const safe = sanitizeSafeUrl(body.channelUrl);
+      if (safe !== undefined) updates.channelUrl = safe;
+    }
+    if (body.githubAutoSync !== undefined) {
+      updates.githubAutoSync = Boolean(body.githubAutoSync);
+    }
+    if (body.githubToken !== undefined && body.githubToken !== '••••••••') {
+      updates.githubToken = String(body.githubToken).trim();
+    }
+    if (body.customTexts && typeof body.customTexts === 'object' && !Array.isArray(body.customTexts)) {
+      const safeTexts: Record<string, string> = {};
+      for (const [k, v] of Object.entries(body.customTexts)) {
+        if (typeof v === 'string') safeTexts[k] = v;
+      }
+      updates.customTexts = safeTexts;
+    }
+
+    const updated = dbService.updateSettings(updates);
+    res.json(sanitizeSettingsResponse(updated));
+  } catch {
     res.status(500).json({ error: 'Failed to update settings' });
   }
 });
@@ -556,10 +697,69 @@ router.put('/admin/settings', requireAdminAuth, (req: Request, res: Response) =>
 // Admin Live Save (atomic update for in-place text & bundle changes)
 router.put('/admin/live-save', requireAdminAuth, (req: Request, res: Response) => {
   try {
-    const { settingsUpdates, bundleUpdates } = req.body;
-    const result = dbService.batchLiveSave({ settingsUpdates, bundleUpdates });
-    res.json(result);
-  } catch (err) {
+    const { settingsUpdates, bundleUpdates } = req.body || {};
+    const safeSettingsUpdates: Record<string, any> | undefined =
+      settingsUpdates && typeof settingsUpdates === 'object' && !Array.isArray(settingsUpdates)
+        ? {}
+        : undefined;
+
+    if (safeSettingsUpdates && settingsUpdates) {
+      const allowed = [
+        'siteTitle',
+        'logoText',
+        'heroHeading',
+        'heroSubtitle',
+        'heroCtaText',
+        'heroSecondaryText',
+        'accentColor',
+        'footerText',
+        'supportNote',
+        'announcementText',
+        'channelHandle',
+        'channelCustomLabel'
+      ];
+      for (const field of allowed) {
+        if (settingsUpdates[field] !== undefined) {
+          safeSettingsUpdates[field] = String(settingsUpdates[field]);
+        }
+      }
+      if (settingsUpdates.instagramUrl !== undefined) {
+        const safe = sanitizeSafeUrl(settingsUpdates.instagramUrl);
+        if (safe !== undefined) safeSettingsUpdates.instagramUrl = safe;
+      }
+      if (settingsUpdates.channelUrl !== undefined) {
+        const safe = sanitizeSafeUrl(settingsUpdates.channelUrl);
+        if (safe !== undefined) safeSettingsUpdates.channelUrl = safe;
+      }
+      if (settingsUpdates.primaryChannelType && ['instagram', 'telegram', 'whatsapp', 'custom'].includes(settingsUpdates.primaryChannelType)) {
+        safeSettingsUpdates.primaryChannelType = settingsUpdates.primaryChannelType;
+      }
+      if (settingsUpdates.customTexts && typeof settingsUpdates.customTexts === 'object' && !Array.isArray(settingsUpdates.customTexts)) {
+        safeSettingsUpdates.customTexts = settingsUpdates.customTexts;
+      }
+    }
+
+    const safeBundleUpdates = Array.isArray(bundleUpdates)
+      ? bundleUpdates
+          .filter((item: any) => item && isSafeId(item.id) && item.updates && typeof item.updates === 'object')
+          .map((item: any) => {
+            const u: Record<string, any> = {};
+            if (item.updates.title !== undefined) u.title = String(item.updates.title).trim();
+            if (item.updates.price !== undefined) u.price = Number(item.updates.price);
+            if (item.updates.originalPrice !== undefined) u.originalPrice = Number(item.updates.originalPrice);
+            if (item.updates.shortDescription !== undefined) u.shortDescription = String(item.updates.shortDescription).trim();
+            if (item.updates.fullDescription !== undefined) u.fullDescription = String(item.updates.fullDescription).trim();
+            if (item.updates.badge !== undefined) u.badge = String(item.updates.badge).trim();
+            return { id: item.id, updates: u };
+          })
+      : undefined;
+
+    const result = dbService.batchLiveSave({ settingsUpdates: safeSettingsUpdates, bundleUpdates: safeBundleUpdates });
+    res.json({
+      ...result,
+      settings: sanitizeSettingsResponse(result.settings)
+    });
+  } catch {
     res.status(500).json({ error: 'Failed to save live edits' });
   }
 });
@@ -633,9 +833,29 @@ router.post('/admin/channels', requireAdminAuth, (req: Request, res: Response) =
 router.put('/admin/channels/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const updates = { ...req.body };
-    if (updates.order !== undefined) updates.order = Number(updates.order);
-    if (updates.published !== undefined) updates.published = Boolean(updates.published);
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid channel identifier' });
+      return;
+    }
+    const body = req.body || {};
+    const updates: Record<string, any> = {};
+    if (body.name !== undefined) updates.name = String(body.name).trim();
+    if (body.description !== undefined) updates.description = String(body.description).trim();
+    if (body.category !== undefined) updates.category = String(body.category).trim();
+    if (body.platform !== undefined) {
+      const p = String(body.platform).toLowerCase();
+      updates.platform = (p === 'discord' || p === 'website') ? p : 'telegram';
+    }
+    if (body.inviteUrl !== undefined) {
+      const safe = sanitizeSafeUrl(body.inviteUrl);
+      if (safe !== undefined) updates.inviteUrl = safe;
+    }
+    if (body.thumbnailUrl !== undefined) {
+      const safe = sanitizeSafeUrl(body.thumbnailUrl);
+      if (safe !== undefined) updates.thumbnailUrl = safe;
+    }
+    if (body.order !== undefined) updates.order = Number(body.order) || 0;
+    if (body.published !== undefined) updates.published = Boolean(body.published);
 
     const updated = dbService.updateChannel(id, updates);
     if (!updated) {
@@ -643,7 +863,7 @@ router.put('/admin/channels/:id', requireAdminAuth, (req: Request, res: Response
       return;
     }
     res.json(updated);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to update channel' });
   }
 });
@@ -651,13 +871,17 @@ router.put('/admin/channels/:id', requireAdminAuth, (req: Request, res: Response
 router.delete('/admin/channels/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid channel identifier' });
+      return;
+    }
     const deleted = dbService.deleteChannel(id);
     if (!deleted) {
       res.status(404).json({ error: 'Channel not found' });
       return;
     }
     res.json({ success: true, message: 'Channel deleted successfully' });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete channel' });
   }
 });
@@ -1140,14 +1364,29 @@ router.post('/admin/keys/batch-generate', requireAdminAuth, (req: Request, res: 
 router.put('/admin/keys/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const updates = { ...req.body };
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid key identifier' });
+      return;
+    }
+    const body = req.body || {};
+    const updates: Record<string, any> = {};
+    if (body.bundleId !== undefined) updates.bundleId = String(body.bundleId).trim();
+    if (body.bundleTitle !== undefined) updates.bundleTitle = String(body.bundleTitle).trim();
+    if (body.code !== undefined) updates.code = String(body.code).trim().toUpperCase();
+    if (body.status === 'active' || body.status === 'used' || body.status === 'inactive') {
+      updates.status = body.status;
+    }
+    if (body.usedBy !== undefined) updates.usedBy = String(body.usedBy).trim();
+    if (body.usedAt !== undefined) updates.usedAt = String(body.usedAt).trim();
+    if (body.notes !== undefined) updates.notes = String(body.notes).trim();
+
     const updated = dbService.updateKey(id, updates);
     if (!updated) {
       res.status(404).json({ error: 'Key not found' });
       return;
     }
     res.json(updated);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to update key' });
   }
 });
@@ -1155,13 +1394,17 @@ router.put('/admin/keys/:id', requireAdminAuth, (req: Request, res: Response) =>
 router.delete('/admin/keys/:id', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { id } = req.params;
+    if (!isSafeId(id)) {
+      res.status(400).json({ error: 'Invalid key identifier' });
+      return;
+    }
     const deleted = dbService.deleteKey(id);
     if (!deleted) {
       res.status(404).json({ error: 'Key not found' });
       return;
     }
     res.json({ success: true, message: 'Key deleted successfully' });
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete key' });
   }
 });

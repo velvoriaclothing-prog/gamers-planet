@@ -67,9 +67,8 @@ export const AdminSecurity: React.FC = () => {
       <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
         <KeyRound className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-300">
-          <strong className="text-white block mb-0.5">Production Deployment Recommendation:</strong>
-          The initial access code <code className="text-amber-400 font-mono">1710</code> is for local development testing.
-          Before deploying publicly, please update it here to a custom secure password or phrase.
+          <strong className="text-white block mb-0.5">Production Security Best Practice:</strong>
+          Always update your admin access code to a strong custom passphrase stored securely in the database or environment variables before going live.
         </div>
       </div>
 
@@ -84,7 +83,7 @@ export const AdminSecurity: React.FC = () => {
               required
               value={currentCode}
               onChange={(e) => setCurrentCode(e.target.value)}
-              placeholder="Enter current code (e.g. 1710)"
+              placeholder="Enter current access code"
               className="w-full px-4 py-2.5 rounded-xl glass-input text-xs sm:text-sm text-white pr-10"
             />
             <button

@@ -166,6 +166,7 @@ export const api = {
     }),
 
   // Admin Settings & Live Batch Save
+  getAdminSettings: () => apiFetch<SiteSettings>('/api/admin/settings'),
   updateSettings: (settings: Partial<SiteSettings>) =>
     apiFetch<SiteSettings>('/api/admin/settings', {
       method: 'PUT',
