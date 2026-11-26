@@ -323,7 +323,12 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                             onClick={() => onSelectBundle(bundle)}
                             className="py-1.5 px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                           >
-                            {bundle.videoPreview || (bundle.videoPlaylist && bundle.videoPlaylist.length > 0) ? (
+                            {bundle.id === 'bundle-50-games' || (bundle.gamesList && bundle.gamesList.length > 0) ? (
+                              <>
+                                <Gamepad2 className="w-3 h-3 text-red-400" />
+                                <span>50 Games List</span>
+                              </>
+                            ) : bundle.videoPreview || (bundle.videoPlaylist && bundle.videoPlaylist.length > 0) ? (
                               <>
                                 <Play className="w-3 h-3 text-amber-400 fill-amber-400" />
                                 <span>See in Video</span>

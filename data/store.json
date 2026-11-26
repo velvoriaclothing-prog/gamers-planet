@@ -13,11 +13,443 @@
     "accentColor": "#dc2626",
     "footerText": "© 2026 Gamers Planet. Holiday Edition • Direct verified delivery guaranteed.",
     "supportNote": "Message us on WhatsApp Business to claim your 50% Christmas offer.",
-    "announcementText": "CHRISTMAS MEGA SALE: FLAT 50% OFF ON ALL PC GAME BUNDLES · MESSAGE ON WHATSAPP BUSINESS"
+    "announcementText": "CHRISTMAS MEGA SALE: FLAT 50% OFF ON ALL PC GAME BUNDLES · MESSAGE ON WHATSAPP BUSINESS",
+    "version": 4,
+    "lastUpdated": "2026-11-26T12:00:00.000Z"
   },
   "bundles": [
     {
-      "fullDescription": "GAMERS PLANET STEAM UNLOCK BUNDLE\n\u2022 Steam Unlock Feature\n\u2022 Lifetime access\n\u2022 Setup assistance\n\u2022 Personal customer support\n\nDedicated Steam Unlock package from GAMERS PLANET. Unlock premium Steam features and game libraries with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
+      "id": "bundle-100-games-1",
+      "title": "100 Games Bundle 1",
+      "price": 299,
+      "originalPrice": 999,
+      "gameCount": 100,
+      "category": "100 Games Vault",
+      "badge": "100 GAMES BUNDLE",
+      "featured": true,
+      "active": true,
+      "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+      "videoPreview": "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4",
+      "videoPlaylist": [
+        "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4"
+      ],
+      "shortDescription": "100+ verified Steam AAA & hit games including EA SPORTS FC 27, Black Myth: Wukong, RDR2, Spider-Man 2 & Elden Ring.",
+      "fullDescription": "GAMERS PLANET 100 GAMES BUNDLE 1\n• 100+ curated PC & Steam AAA games\n• Includes EA SPORTS FC 27, Black Myth: Wukong (Deluxe Edition DLC), RDR2, Elden Ring & Spider-Man 2\n• Full Steam library access with instant setup\n• Lifetime access & setup assistance\n• Personal customer support via WhatsApp Business\n\nComplete Steam gaming library preview featuring blockbuster hits from EA SPORTS FC 27 and Black Myth: Wukong to God of War Ragnarök, The Last of Us Part I & II, Cyberpunk 2077, Resident Evil series, and Mortal Kombat.",
+      "includedItems": [
+        "100+ Curated Steam AAA Games",
+        "EA SPORTS FC 27 & FC 26",
+        "Black Myth: Wukong + Deluxe Edition DLC",
+        "Red Dead Redemption 2, Elden Ring & Spider-Man 2",
+        "Lifetime access & setup assistance",
+        "Personal customer support"
+      ],
+      "popularTitlesPreview": [
+        {
+          "title": "Black Myth: Wukong",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "Red Dead Redemption 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+          "genre": "Open World Western"
+        },
+        {
+          "title": "Cyberpunk 2077",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+          "genre": "Sci-Fi RPG"
+        },
+        {
+          "title": "Elden Ring",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "God of War Ragnarök",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
+          "genre": "Myth Action"
+        },
+        {
+          "title": "The Last of Us Part I",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
+          "genre": "Story Action"
+        }
+      ],
+      "createdAt": "2026-11-23T03:32:00.000Z",
+      "updatedAt": "2026-11-23T03:32:00.000Z"
+    },
+    {
+      "id": "bundle-50-games",
+      "title": "50 Games Mega Bundle",
+      "price": 249,
+      "originalPrice": 4999,
+      "gameCount": 50,
+      "category": "50 Games Vault",
+      "badge": "50 GAMES BUNDLE",
+      "featured": true,
+      "active": true,
+      "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg",
+      "videoPreview": "",
+      "videoPlaylist": [],
+      "shortDescription": "Complete 50+ Blockbuster PC & Steam AAA games collection including The Last of Us Part I & II, GTA V, Ghost of Tsushima, Black Myth: Wukong, Cyberpunk 2077, Spider-Man 2 & Elden Ring.",
+      "fullDescription": "GAMERS PLANET 50 GAMES MEGA BUNDLE\n• 50+ Blockbuster PC & Steam AAA games\n• Featuring The Last of Us Part I & II Remastered, GTA V Enhanced, Ghost of Tsushima DIRECTOR'S CUT, Black Myth: Wukong, Cyberpunk 2077, Marvel's Spider-Man 2, God of War Ragnarök, Red Dead Redemption 2, Elden Ring, Forza Horizon 5 & 6, and 40+ more blockbuster titles\n• Verified Steam account & personal setup assistance\n• Lifetime validity with unlimited re-downloads\n• 24/7 personal customer support via WhatsApp Business",
+      "includedItems": [
+        "The Last of Us™ Part II Remastered",
+        "The Last of Us™ Part I",
+        "Grand Theft Auto V Enhanced",
+        "Ghost of Tsushima DIRECTOR'S CUT",
+        "Mafia: The Old Country",
+        "Black Myth: Wukong",
+        "UNCHARTED™: Legacy of Thieves Collection",
+        "Assassin's Creed Black Flag Resynced",
+        "Cyberpunk 2077",
+        "Phantom Blade Zero",
+        "PRAGMATA",
+        "Red Dead Redemption 2",
+        "EA SPORTS FC™ 27",
+        "Forza Horizon 6",
+        "Forza Horizon 5",
+        "Horizon Forbidden West™ Complete Edition",
+        "God of War Ragnarök",
+        "God of War",
+        "Marvel's Spider-Man 2",
+        "Marvel’s Spider-Man Remastered",
+        "Marvel’s Spider-Man: Miles Morales",
+        "Days Gone",
+        "TEKKEN 8",
+        "007 First Light",
+        "Sekiro™: Shadows Die Twice - GOTY Edition",
+        "ELDEN RING",
+        "Assetto Corsa",
+        "Resident Evil Requiem",
+        "Devil May Cry 5",
+        "DARK SOULS™ III",
+        "Rise of the Tomb Raider",
+        "Control Ultimate Edition",
+        "Borderlands 4",
+        "WUCHANG: Fallen Feathers",
+        "WWE 2K25",
+        "A Plague Tale: Requiem",
+        "SILENT HILL f",
+        "SILENT HILL 2",
+        "Indiana Jones and the Great Circle",
+        "STAR WARS Jedi: Survivor™",
+        "Rise of the Ronin",
+        "Farming Simulator 25",
+        "Dragon's Dogma 2: Dark Arisen Expansion",
+        "Dragon's Dogma: Dark Arisen",
+        "The Witcher 3: Wild Hunt — Remastered",
+        "Far Cry® 6",
+        "Watch_Dogs® 2",
+        "Cities: Skylines II",
+        "Just Cause 2",
+        "Lies of P",
+        "Battlefield™ V"
+      ],
+      "popularTitlesPreview": [
+        {
+          "title": "The Last of Us™ Part II Remastered",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "The Last of Us™ Part I",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Grand Theft Auto V Enhanced",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/header.jpg",
+          "genre": "Open World Crime"
+        },
+        {
+          "title": "Ghost of Tsushima DIRECTOR'S CUT",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg",
+          "genre": "Open World Samurai"
+        },
+        {
+          "title": "Mafia: The Old Country",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1941540/header.jpg",
+          "genre": "Crime Drama"
+        },
+        {
+          "title": "Black Myth: Wukong",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "UNCHARTED™: Legacy of Thieves Collection",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659420/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Assassin's Creed Black Flag Resynced",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/8a128a3d00e5c23fd36443876a60e1b6d497fc7b/header_alt_assets_0.jpg",
+          "genre": "Action Adventure"
+        }
+      ],
+      "gamesList": [
+        {
+          "title": "The Last of Us™ Part II Remastered",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "The Last of Us™ Part I",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Grand Theft Auto V Enhanced",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/header.jpg",
+          "genre": "Open World Crime"
+        },
+        {
+          "title": "Ghost of Tsushima DIRECTOR'S CUT",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg",
+          "genre": "Open World Samurai"
+        },
+        {
+          "title": "Mafia: The Old Country",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1941540/header.jpg",
+          "genre": "Crime Drama"
+        },
+        {
+          "title": "Black Myth: Wukong",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "UNCHARTED™: Legacy of Thieves Collection",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659420/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Assassin's Creed Black Flag Resynced",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/8a128a3d00e5c23fd36443876a60e1b6d497fc7b/header_alt_assets_0.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Cyberpunk 2077",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+          "genre": "Sci-Fi RPG"
+        },
+        {
+          "title": "Phantom Blade Zero",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/aef06490c9a4ad912142fe3b766ee08a2b38ef80/capsule_231x87.jpg?t=1793261976",
+          "genre": "Kung-Fu Action"
+        },
+        {
+          "title": "PRAGMATA",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg?t=1791454600",
+          "genre": "Sci-Fi Action"
+        },
+        {
+          "title": "Red Dead Redemption 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+          "genre": "Open World Western"
+        },
+        {
+          "title": "EA SPORTS FC™ 27",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2669320/header.jpg",
+          "genre": "Sports Football"
+        },
+        {
+          "title": "Forza Horizon 6",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/c53fe3362cc3267a5d34aca3e796b90963e0e23f/header_alt_assets_6.jpg?t=1793894652",
+          "genre": "Racing Simulation"
+        },
+        {
+          "title": "Forza Horizon 5",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg",
+          "genre": "Open World Racing"
+        },
+        {
+          "title": "Horizon Forbidden West™ Complete Edition",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2420110/header.jpg",
+          "genre": "Post-Apocalyptic RPG"
+        },
+        {
+          "title": "God of War Ragnarök",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
+          "genre": "Mythic Action RPG"
+        },
+        {
+          "title": "God of War",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Marvel's Spider-Man 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/header.jpg",
+          "genre": "Superhero Action"
+        },
+        {
+          "title": "Marvel’s Spider-Man Remastered",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg",
+          "genre": "Superhero Action"
+        },
+        {
+          "title": "Marvel’s Spider-Man: Miles Morales",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1817190/header.jpg",
+          "genre": "Superhero Action"
+        },
+        {
+          "title": "Days Gone",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/header.jpg",
+          "genre": "Survival Horror"
+        },
+        {
+          "title": "TEKKEN 8",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg",
+          "genre": "Fighting"
+        },
+        {
+          "title": "007 First Light",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1793979129",
+          "genre": "Stealth Espionage"
+        },
+        {
+          "title": "Sekiro™: Shadows Die Twice - GOTY Edition",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg",
+          "genre": "Action Souls"
+        },
+        {
+          "title": "ELDEN RING",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+          "genre": "Dark Fantasy RPG"
+        },
+        {
+          "title": "Assetto Corsa",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/244210/header.jpg",
+          "genre": "Racing Simulation"
+        },
+        {
+          "title": "Resident Evil Requiem",
+          "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
+          "genre": "Survival Horror"
+        },
+        {
+          "title": "Devil May Cry 5",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/601150/header.jpg",
+          "genre": "Hack & Slash Action"
+        },
+        {
+          "title": "DARK SOULS™ III",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/header.jpg",
+          "genre": "Dark Fantasy RPG"
+        },
+        {
+          "title": "Rise of the Tomb Raider",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/391220/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "Control Ultimate Edition",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/870780/header.jpg",
+          "genre": "Supernatural Action"
+        },
+        {
+          "title": "Borderlands 4",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1285190/header.jpg",
+          "genre": "Looter Shooter"
+        },
+        {
+          "title": "WUCHANG: Fallen Feathers",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2277560/header.jpg",
+          "genre": "Dark Fantasy Souls"
+        },
+        {
+          "title": "WWE 2K25",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2878960/header.jpg",
+          "genre": "Sports Wrestling"
+        },
+        {
+          "title": "A Plague Tale: Requiem",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1182900/header.jpg",
+          "genre": "Narrative Adventure"
+        },
+        {
+          "title": "SILENT HILL f",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2947440/header.jpg",
+          "genre": "Psychological Horror"
+        },
+        {
+          "title": "SILENT HILL 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg",
+          "genre": "Psychological Horror"
+        },
+        {
+          "title": "Indiana Jones and the Great Circle",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2677660/header.jpg",
+          "genre": "Action Adventure"
+        },
+        {
+          "title": "STAR WARS Jedi: Survivor™",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1774580/header.jpg",
+          "genre": "Sci-Fi Action"
+        },
+        {
+          "title": "Rise of the Ronin",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1340990/header.jpg",
+          "genre": "Samurai RPG"
+        },
+        {
+          "title": "Farming Simulator 25",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2300320/header.jpg",
+          "genre": "Simulation"
+        },
+        {
+          "title": "Dragon's Dogma 2: Dark Arisen Expansion",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2054970/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "Dragon's Dogma: Dark Arisen",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/367500/header.jpg",
+          "genre": "Action RPG"
+        },
+        {
+          "title": "The Witcher 3: Wild Hunt — Remastered",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+          "genre": "Open World Fantasy RPG"
+        },
+        {
+          "title": "Far Cry® 6",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2369390/header.jpg",
+          "genre": "Open World FPS"
+        },
+        {
+          "title": "Watch_Dogs® 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/447040/header.jpg",
+          "genre": "Hacker Open World"
+        },
+        {
+          "title": "Cities: Skylines II",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/949230/header.jpg",
+          "genre": "City Builder"
+        },
+        {
+          "title": "Just Cause 2",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/8190/header.jpg",
+          "genre": "Open World Sandbox"
+        },
+        {
+          "title": "Lies of P",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1627720/header.jpg",
+          "genre": "Action Souls"
+        },
+        {
+          "title": "Battlefield™ V",
+          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1238810/header.jpg",
+          "genre": "War FPS"
+        }
+      ],
+      "createdAt": "2026-11-24T12:00:00.000Z",
+      "updatedAt": "2026-11-24T12:00:00.000Z"
+    },
+    {
+      "fullDescription": "GAMERS PLANET STEAM UNLOCK BUNDLE\n• Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated Steam Unlock package from GAMERS PLANET. Unlock premium Steam features and game libraries with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
       "shortDescription": "Steam Unlock Feature with lifetime access, setup assistance, and personal customer support.",
       "originalPrice": 1999,
       "category": "Steam Unlock",
@@ -100,7 +532,7 @@
         "Steam Unlock Feature",
         "Lifetime access",
         "Access to website channels and the Sites section",
-        "Access to the website\u2019s game ID and password section",
+        "Access to the website’s game ID and password section",
         "Lifetime access to the available ID and password listings",
         "Complete setup assistance",
         "Personal customer support"
@@ -108,7 +540,7 @@
       "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
       "category": "Full Unlock",
       "title": "FULL UNLOCK BUNDLE",
-      "fullDescription": "GAMERS PLANET FULL UNLOCK BUNDLE\n\u2022 1,000 games\n\u2022 Steam Unlock Feature\n\u2022 Lifetime access\n\u2022 Access to website channels and the Sites section\n\u2022 Access to the website\u2019s game ID and password section\n\u2022 Lifetime access to the available ID and password listings\n\u2022 Complete setup assistance\n\u2022 Personal customer support\n\nThe comprehensive full unlock suite from GAMERS PLANET. Includes 1,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, website game ID and password listings, complete setup assistance, and personal customer support.",
+      "fullDescription": "GAMERS PLANET FULL UNLOCK BUNDLE\n• 1,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Complete setup assistance\n• Personal customer support\n\nThe comprehensive full unlock suite from GAMERS PLANET. Includes 1,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, website game ID and password listings, complete setup assistance, and personal customer support.",
       "originalPrice": 2999,
       "price": 699,
       "active": true,
@@ -119,7 +551,7 @@
           "genre": "Action RPG"
         },
         {
-          "title": "God of War Ragnar\u00f6k",
+          "title": "God of War Ragnarök",
           "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
           "genre": "Action Myth"
         },
@@ -151,7 +583,7 @@
     {
       "active": true,
       "featured": true,
-      "fullDescription": "GAMERS PLANET MEGA GAMING BUNDLE\n\u2022 27,000 games\n\u2022 Steam Unlock Feature\n\u2022 Lifetime access\n\u2022 Access to website channels and the Sites section\n\u2022 Access to the website\u2019s game ID and password section\n\u2022 Lifetime access to the available ID and password listings\n\u2022 Setup assistance\n\u2022 Personal customer support\n\nMassive gaming vault featuring 27,000 games. Full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password listings access, setup assistance, and personal customer support.",
+      "fullDescription": "GAMERS PLANET MEGA GAMING BUNDLE\n• 27,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Setup assistance\n• Personal customer support\n\nMassive gaming vault featuring 27,000 games. Full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password listings access, setup assistance, and personal customer support.",
       "createdAt": "2026-10-12T13:47:14.611Z",
       "id": "bundle-mega-gaming",
       "gameCount": 27000,
@@ -162,7 +594,7 @@
         "Steam Unlock Feature",
         "Lifetime access",
         "Access to website channels and the Sites section",
-        "Access to the website\u2019s game ID and password section",
+        "Access to the website’s game ID and password section",
         "Lifetime access to the available ID and password listings",
         "Setup assistance",
         "Personal customer support"
@@ -216,14 +648,14 @@
       "active": true,
       "shortDescription": "Apex 60,000 games vault + Steam Unlock + VIP Channels + Game ID/Password Listings & White-Glove Support.",
       "videoPreview": "/assets/aistudio/60k_vip_part1.mp4",
-      "fullDescription": "GAMERS PLANET ULTIMATE GAMING BUNDLE\n\u2022 60,000 games\n\u2022 Steam Unlock Feature\n\u2022 Lifetime access\n\u2022 Access to website channels and the Sites section\n\u2022 Access to the website\u2019s game ID and password section\n\u2022 Lifetime access to the available ID and password listings\n\u2022 Complete setup assistance\n\u2022 Personal customer support\n\nThe apex collection from GAMERS PLANET. An immense library of 60,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password section with lifetime listing access, complete setup assistance, and dedicated personal customer support.",
+      "fullDescription": "GAMERS PLANET ULTIMATE GAMING BUNDLE\n• 60,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Complete setup assistance\n• Personal customer support\n\nThe apex collection from GAMERS PLANET. An immense library of 60,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password section with lifetime listing access, complete setup assistance, and dedicated personal customer support.",
       "price": 999,
       "includedItems": [
         "60,000 games",
         "Steam Unlock Feature",
         "Lifetime access",
         "Access to website channels and the Sites section",
-        "Access to the website\u2019s game ID and password section",
+        "Access to the website’s game ID and password section",
         "Lifetime access to the available ID and password listings",
         "Complete setup assistance",
         "Personal customer support"
@@ -258,7 +690,7 @@
           "genre": "Action RPG"
         },
         {
-          "title": "God of War Ragnar\u00f6k",
+          "title": "God of War Ragnarök",
           "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
           "genre": "Myth Action"
         },
@@ -272,66 +704,6 @@
         "/assets/aistudio/60k_vip_part1.mp4",
         "/assets/aistudio/60k_vip_part2.mp4"
       ]
-    },
-    {
-      "id": "bundle-100-games-1",
-      "title": "100 Games Bundle 1",
-      "price": 299,
-      "originalPrice": 999,
-      "gameCount": 100,
-      "category": "100 Games Vault",
-      "badge": "100 GAMES BUNDLE",
-      "featured": true,
-      "active": true,
-      "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-      "videoPreview": "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4",
-      "videoPlaylist": [
-        "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4"
-      ],
-      "shortDescription": "100+ verified Steam AAA & hit games including EA SPORTS FC 27, Black Myth: Wukong, RDR2, Spider-Man 2 & Elden Ring.",
-      "fullDescription": "GAMERS PLANET 100 GAMES BUNDLE 1\n\u2022 100+ curated PC & Steam AAA games\n\u2022 Includes EA SPORTS FC 27, Black Myth: Wukong (Deluxe Edition DLC), RDR2, Elden Ring & Spider-Man 2\n\u2022 Full Steam library access with instant setup\n\u2022 Lifetime access & setup assistance\n\u2022 Personal customer support via WhatsApp Business\n\nComplete Steam gaming library preview featuring blockbuster hits from EA SPORTS FC 27 and Black Myth: Wukong to God of War Ragnar\u00f6k, The Last of Us Part I & II, Cyberpunk 2077, Resident Evil series, and Mortal Kombat.",
-      "includedItems": [
-        "100+ Curated Steam AAA Games",
-        "EA SPORTS FC 27 & FC 26",
-        "Black Myth: Wukong + Deluxe Edition DLC",
-        "Red Dead Redemption 2, Elden Ring & Spider-Man 2",
-        "Lifetime access & setup assistance",
-        "Personal customer support"
-      ],
-      "popularTitlesPreview": [
-        {
-          "title": "Black Myth: Wukong",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-          "genre": "Action RPG"
-        },
-        {
-          "title": "Red Dead Redemption 2",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-          "genre": "Open World Western"
-        },
-        {
-          "title": "Cyberpunk 2077",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-          "genre": "Sci-Fi RPG"
-        },
-        {
-          "title": "Elden Ring",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-          "genre": "Action RPG"
-        },
-        {
-          "title": "God of War Ragnar\u00f6k",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
-          "genre": "Myth Action"
-        },
-        {
-          "title": "The Last of Us Part I",
-          "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
-          "genre": "Story Action"
-        }
-      ],
-      "createdAt": "2026-11-23T03:32:00.000Z",
-      "updatedAt": "2026-11-23T03:32:00.000Z"
     }
   ],
   "reviews": [
@@ -342,7 +714,7 @@
       "reviewerName": "Rohan Sharma",
       "order": 1,
       "createdAt": "2026-10-10T14:20:00.000Z",
-      "note": "Paid \u20b9499 via GPay, shared the screenshot on Instagram DM, and received full vault access in just 3 minutes. Downloaded Cyberpunk 2077 and Horizon Forbidden West on my RTX 3060 PC at 150 Mbps on JioFiber. 100% genuine seller in India!",
+      "note": "Paid ₹499 via GPay, shared the screenshot on Instagram DM, and received full vault access in just 3 minutes. Downloaded Cyberpunk 2077 and Horizon Forbidden West on my RTX 3060 PC at 150 Mbps on JioFiber. 100% genuine seller in India!",
       "location": "New Delhi",
       "id": "rev-in-1",
       "customerHandle": "@rohan_delhi_fps",
@@ -371,13 +743,13 @@
       "id": "rev-in-11",
       "customerHandle": "@harsh_patna_gamer",
       "hidden": false,
-      "note": "Paid \u20b9499 during flash sale. Setup guide in simple Hindi and English. Even my younger brother was able to set up Cyberpunk easily.",
+      "note": "Paid ₹499 during flash sale. Setup guide in simple Hindi and English. Even my younger brother was able to set up Cyberpunk easily.",
       "location": "Patna, Bihar"
     },
     {
       "customerHandle": "@ritik_indore_pc",
       "createdAt": "2026-10-06T19:25:00.000Z",
-      "note": "Got the 10-hour flash sale price of \u20b9499. Instant delivery on Instagram DM. Already shared the store link in our college WhatsApp group.",
+      "note": "Got the 10-hour flash sale price of ₹499. Instant delivery on Instagram DM. Already shared the store link in our college WhatsApp group.",
       "hidden": false,
       "order": 12,
       "reviewerName": "Ritik Chawla",
@@ -402,7 +774,7 @@
     },
     {
       "gameTitle": "Open World Legends & Story Pack",
-      "title": "15 story games for \u20b9399 is unbeatable",
+      "title": "15 story games for ₹399 is unbeatable",
       "location": "Bhopal, Madhya Pradesh",
       "hidden": false,
       "reviewerName": "Ankit Mishra",
@@ -469,7 +841,7 @@
       "reviewerName": "Tanmay Sen",
       "hidden": false,
       "createdAt": "2026-10-04T14:30:00.000Z",
-      "note": "As a college student, spending \u20b93,000 for each game is impossible. Gamers Planet gave me 15 premium titles for \u20b9399. Respect to the team!",
+      "note": "As a college student, spending ₹3,000 for each game is impossible. Gamers Planet gave me 15 premium titles for ₹399. Respect to the team!",
       "order": 19,
       "rating": 5,
       "title": "Unmatched library for gamers on a budget",
@@ -481,7 +853,7 @@
     {
       "reviewerName": "Aarav Patel",
       "gameTitle": "Elden Mythic & Soulslike Masterpack",
-      "note": "Was skeptical initially because Steam charges \u20b93,000+ per title. Decided to test with \u20b9699 UPI. Best decision ever! Shadow of the Erdtree and Black Myth: Wukong both installed cleanly with offline saves enabled.",
+      "note": "Was skeptical initially because Steam charges ₹3,000+ per title. Decided to test with ₹699 UPI. Best decision ever! Shadow of the Erdtree and Black Myth: Wukong both installed cleanly with offline saves enabled.",
       "title": "Elden Ring + Shadow of Erdtree running flawlessly",
       "customerHandle": "@aarav_amd_rig",
       "rating": 5,
@@ -553,7 +925,7 @@
       "reviewerName": "Pranav Kulkarni",
       "id": "rev-in-24",
       "customerHandle": "@pranav_nashik_pc",
-      "note": "Ray tracing and photo mode working without any crashes. Best \u20b9399 I have ever spent on PC gaming.",
+      "note": "Ray tracing and photo mode working without any crashes. Best ₹399 I have ever spent on PC gaming.",
       "hidden": false
     },
     {
@@ -566,7 +938,7 @@
       "reviewerName": "Ritu Agarwal",
       "id": "rev-in-25",
       "customerHandle": "@ritu_kanpur_gamer",
-      "note": "Super simple process. Message them on Instagram, choose bundle, pay through UPI, and boom \u2014 link arrives instantly.",
+      "note": "Super simple process. Message them on Instagram, choose bundle, pay through UPI, and boom — link arrives instantly.",
       "hidden": false
     },
     {
@@ -771,8 +1143,8 @@
       "id": "rev-in-4",
       "hidden": false,
       "customerHandle": "@aditya_kochi_gamer",
-      "title": "12 AAA games for \u20b9499 is unreal value",
-      "note": "Checked all hash files and ran Windows Defender scan \u2014 zero trojans, completely clean release. Starfield and Dead Space Remake run at solid 60+ FPS without stuttering.",
+      "title": "12 AAA games for ₹499 is unreal value",
+      "note": "Checked all hash files and ran Windows Defender scan — zero trojans, completely clean release. Starfield and Dead Space Remake run at solid 60+ FPS without stuttering.",
       "reviewerName": "Aditya Nair",
       "gameTitle": "Cyberpunk & Sci-Fi AAA Titan Vault",
       "location": "Kochi, Kerala"
@@ -787,7 +1159,7 @@
       "title": "System Shock Remake + Dead Space Remake",
       "gameTitle": "Cyberpunk & Sci-Fi AAA Titan Vault",
       "customerHandle": "@arvind_tvm_pc",
-      "note": "Sci-Fi fans don't look anywhere else. This vault is pure gold for \u20b9499.",
+      "note": "Sci-Fi fans don't look anywhere else. This vault is pure gold for ₹499.",
       "id": "rev-in-40"
     },
     {
@@ -840,7 +1212,7 @@
       "createdAt": "2026-09-26T09:50:00.000Z",
       "customerHandle": "@shubham_kolhapur",
       "reviewerName": "Shubham Patil",
-      "note": "Nemesis system works properly with all expansions. Paid \u20b9399 via PhonePe UPI seamlessly."
+      "note": "Nemesis system works properly with all expansions. Paid ₹399 via PhonePe UPI seamlessly."
     },
     {
       "rating": 5,
@@ -874,7 +1246,7 @@
       "gameTitle": "Open World Legends & Story Pack",
       "location": "Jammu, J&K",
       "hidden": false,
-      "title": "Assassin's Creed Valhalla Ragnar\u00f6k Pack",
+      "title": "Assassin's Creed Valhalla Ragnarök Pack",
       "id": "rev-in-47",
       "customerHandle": "@vivek_jammu_pc",
       "note": "Huge 100GB game downloaded with zero corrupt parts. Very thankful to Gamers Planet.",
@@ -909,7 +1281,7 @@
     },
     {
       "hidden": false,
-      "note": "Paid \u20b9699 via PhonePe. Admin sent verified credentials and video guide immediately. All DLC bonus armors and soundtracks unlocked. Truly the most reliable gaming shop in India.",
+      "note": "Paid ₹699 via PhonePe. Admin sent verified credentials and video guide immediately. All DLC bonus armors and soundtracks unlocked. Truly the most reliable gaming shop in India.",
       "order": 5,
       "createdAt": "2026-10-09T09:12:00.000Z",
       "location": "Jaipur, Rajasthan",
@@ -1055,7 +1427,7 @@
       "order": 6,
       "gameTitle": "Open World Legends & Story Pack",
       "id": "rev-in-6",
-      "title": "Saved over \u20b910,000 compared to individual Steam purchases",
+      "title": "Saved over ₹10,000 compared to individual Steam purchases",
       "note": "Red Dead Redemption 2 and GTA V downloaded at full 200 Mbps speed on Airtel Xstream. Verified UPI transaction, instant reply on Instagram. Recommended to my entire college squad.",
       "rating": 5,
       "customerHandle": "@aman_lucknow_pc",

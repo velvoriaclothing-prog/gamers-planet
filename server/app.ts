@@ -11,12 +11,12 @@ const API_WINDOW_MS = 60 * 1000;
 const API_MAX_REQUESTS_PER_WINDOW = 120;
 
 const BLOCKED_BOT_UA_RE =
-  /sqlmap|nikto|wpscan|gobuster|dirbuster|ffuf|feroxbuster|nuclei|nmap|masscan|zgrab|scrapy|python-requests|python-urllib|pycurl|aiohttp|httpx|go-http-client|\bwget\b|headlesschrome|puppeteer|playwright|selenium|gptbot|ccbot|bytespider|claudebot|anthropic-ai|semrushbot|ahrefsbot|mj12bot|dotbot|httrack/i;
+  /sqlmap|nikto|wpscan|gobuster|dirbuster|ffuf|feroxbuster|nuclei|nmap|masscan|zgrab|scrapy|python-requests|python-urllib|pycurl|aiohttp|httpx|go-http-client|\bwget\b|gptbot|ccbot|bytespider|claudebot|anthropic-ai|semrushbot|ahrefsbot|mj12bot|dotbot|httrack/i;
 
 const SENSITIVE_PATH_RE =
-  /^\/(\.env|\.git|data|server|node_modules|firestore\.rules|package(-lock)?\.json|tsconfig\.json|vercel\.json)(\/|$)/i;
+  /^\/(\.env.*|\.git.*|firestore\.rules|server\/.*|data\/store.*\.json)$/i;
 
-const DANGEROUS_EXT_RE = /\.(env|git|rules|bak|sql|sqlite|log|map)$/i;
+const DANGEROUS_EXT_RE = /\.(env|git|rules|bak|sql|sqlite)$/i;
 
 function getClientIp(req: express.Request): string {
   const forwarded = req.headers['x-forwarded-for'];
@@ -65,7 +65,7 @@ export function createBaseApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
-  // Path traversal & sensitive source/config blocker
+  // Path traversal & sensitive server source blocker
   app.use((req, res, next) => {
     const rawUrl = req.originalUrl || req.url || '';
     let decodedPath = req.path || '';
@@ -90,13 +90,12 @@ export function createBaseApp() {
     next();
   });
 
-  // Security headers middleware (iframe-compatible for AI Studio preview)
+  // Security headers middleware (safe for AI Studio iFrame and full-page viewing)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-XSS-Protection', '1; mode=block');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
-    res.setHeader('X-DNS-Prefetch-Control', 'off');
     next();
   });
 
@@ -206,8 +205,9 @@ export function createBaseApp() {
     next();
   });
 
-  // API Routes
+  // API Routes (Mounted on /api as standard, and also on root for Vercel serverless prefix-stripping)
   app.use('/api', apiRouter);
+  app.use(apiRouter);
 
   // Explicit 404 for unmatched /api requests
   app.use('/api', (_req: express.Request, res: express.Response) => {

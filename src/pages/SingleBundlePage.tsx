@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -14,11 +14,16 @@ import {
   PhoneCall,
   ArrowRight,
   Lock,
-  Snowflake
+  Snowflake,
+  Search,
+  Image as ImageIcon,
+  ListFilter,
+  MessageCircle
 } from 'lucide-react';
 import { Bundle, SiteSettings } from '../types/index.js';
 import { getChannelRedirectInfo } from '../utils/channelRedirect.js';
 import { shareBundleLink } from '../utils/shareBundle.js';
+import { BUNDLE_50_GAMES_LIST } from '../data/bundle50Games.js';
 
 interface SingleBundlePageProps {
   bundles: Bundle[];
@@ -106,6 +111,10 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
   const bundle = resolvedBundle;
 
   const getPlaylist = (): string[] => {
+    // 50 Games Bundle has no video: when viewed, user sees games catalog directly
+    if (bundle?.id === 'bundle-50-games' || bundle?.id === '50-games') {
+      return [];
+    }
     if (Array.isArray(bundle?.videoPlaylist) && bundle.videoPlaylist.length > 0) {
       const list = bundle.videoPlaylist
         .map((u) => (typeof u === 'string' ? u.trim() : ''))
@@ -119,16 +128,36 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
         .filter(Boolean);
       if (parts.length > 0) return parts;
     }
-    return [DEFAULT_PREVIEW_VIDEO];
+    return [];
   };
 
   const playlist = getPlaylist();
+  const hasVideo = playlist.length > 0;
   const [currentPartIndex, setCurrentPartIndex] = useState(0);
+  const [mobileViewMode, setMobileViewMode] = useState<'names' | 'photos'>('names');
+  const [gameSearchQuery, setGameSearchQuery] = useState('');
 
   useEffect(() => {
     setCurrentPartIndex(0);
+    setGameSearchQuery('');
+    setMobileViewMode('names');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [bundle?.id]);
+
+  const effectiveGamesList = useMemo(() => {
+    if (bundle?.gamesList && bundle.gamesList.length > 0) return bundle.gamesList;
+    if (bundle?.id === 'bundle-50-games') return BUNDLE_50_GAMES_LIST;
+    return null;
+  }, [bundle]);
+
+  const filteredGamesList = useMemo(() => {
+    if (!effectiveGamesList) return [];
+    if (!gameSearchQuery.trim()) return effectiveGamesList;
+    const q = gameSearchQuery.toLowerCase().trim();
+    return effectiveGamesList.filter((g) =>
+      g.title.toLowerCase().includes(q) || (g.genre && g.genre.toLowerCase().includes(q))
+    );
+  }, [effectiveGamesList, gameSearchQuery]);
 
   const currentVideoUrl = playlist[currentPartIndex] || playlist[0];
   const ytEmbed = getYouTubeEmbed(currentVideoUrl);
@@ -235,7 +264,9 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
 
       <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
         <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#111114] shadow-2xl">
-          {/* Protected Video Player */}
+          {hasVideo ? (
+            <>
+              {/* Protected Video Player */}
           <div
             onContextMenu={(e) => {
               e.preventDefault();
@@ -268,6 +299,7 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
                 disablePictureInPicture
                 disableRemotePlayback
                 autoPlay
+                muted
                 playsInline
                 preload="auto"
                 draggable={false}
@@ -345,6 +377,70 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
                 >
                   <SkipForward className="w-3 h-3" />
                 </button>
+              </div>
+            </div>
+          )}
+            </>
+          ) : (
+            /* Clean Cover Banner for Bundles without Video (e.g. 50 Games Mega Bundle) */
+            <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#181820] via-[#131317] to-[#111114] border-b border-white/[0.08] p-5 sm:p-8">
+              <div className="absolute inset-0 opacity-20 pointer-events-none overflow-hidden">
+                <img
+                  src={bundle.coverImage}
+                  alt=""
+                  className="w-full h-full object-cover blur-2xl scale-125"
+                />
+              </div>
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+                <div className="w-full sm:w-48 aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden border border-white/15 shadow-2xl shrink-0 bg-zinc-900">
+                  <img
+                    src={bundle.coverImage}
+                    alt={displayTitle}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="flex-1 text-center sm:text-left space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-semibold uppercase tracking-wider">
+                    <Gamepad2 className="w-3.5 h-3.5 text-red-400" />
+                    <span>{bundle.badge || '50 GAMES BUNDLE'}</span>
+                  </div>
+
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    {displayTitle}
+                  </h1>
+
+                  <p className="text-xs sm:text-sm text-zinc-300 line-clamp-2 max-w-2xl">
+                    {bundle.shortDescription}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl sm:text-3xl font-black text-amber-400">
+                        ₹{bundle.price.toLocaleString('en-IN')}
+                      </span>
+                      {bundle.originalPrice && bundle.originalPrice > bundle.price && (
+                        <span className="text-sm text-zinc-500 line-through">
+                          ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                      <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        FLAT 50% OFF
+                      </span>
+                    </div>
+
+                    <a
+                      href={redirectInfo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Order on WhatsApp Business</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -435,22 +531,192 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
               </div>
             )}
 
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
-                Included In This Bundle ({bundle.includedItems?.length || 0})
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {(bundle.includedItems || []).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#16161b] border border-white/[0.05] text-xs sm:text-sm text-zinc-200"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="truncate">{item}</span>
+            {/* Dedicated 50+ Games Catalog Section (Desktop: Photos + Names / Mobile: Names Only with photo toggle) */}
+            {effectiveGamesList && effectiveGamesList.length > 0 ? (
+              <div className="space-y-4 pt-3 border-t border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Gamepad2 className="w-4 h-4 text-red-400" />
+                      <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
+                        All Included Games ({effectiveGamesList.length} Titles)
+                      </h3>
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      <span className="hidden sm:inline">Official Steam AAA blockbusters with cover artwork & lifetime access.</span>
+                      <span className="sm:hidden">Displaying clean names on mobile. Tap toggle to see photos.</span>
+                    </p>
                   </div>
-                ))}
+
+                  <div className="flex items-center gap-2 self-start sm:self-auto w-full sm:w-auto">
+                    {/* In-bundle Game Search */}
+                    <div className="relative flex-1 sm:flex-initial">
+                      <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={gameSearchQuery}
+                        onChange={(e) => setGameSearchQuery(e.target.value)}
+                        placeholder="Search game..."
+                        className="w-full sm:w-44 pl-8 pr-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60"
+                      />
+                    </div>
+
+                    {/* Mobile-only toggle between Names Only vs With Photos */}
+                    <div className="flex sm:hidden items-center bg-[#16161c] rounded-lg p-0.5 border border-white/[0.1] shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setMobileViewMode('names')}
+                        className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
+                          mobileViewMode === 'names'
+                            ? 'bg-red-600 text-white'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        <ListFilter className="w-3 h-3" />
+                        <span>Names</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMobileViewMode('photos')}
+                        className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
+                          mobileViewMode === 'photos'
+                            ? 'bg-red-600 text-white'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        <ImageIcon className="w-3 h-3" />
+                        <span>Photos</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* PC / Desktop View: Complete Grid of Game Cards with Photos and Names */}
+                <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                  {filteredGamesList.map((game, idx) => (
+                    <div
+                      key={idx}
+                      className="group/card relative rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418] hover:border-red-500/50 transition-all duration-200 shadow-md flex flex-col"
+                    >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+                        <img
+                          src={game.coverImage}
+                          alt={game.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/15 text-[10px] font-mono text-zinc-300">
+                          #{idx + 1}
+                        </div>
+                        {game.genre && (
+                          <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/15 text-[9px] text-zinc-300 font-medium">
+                            {game.genre}
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-3 flex-1 flex flex-col justify-between bg-[#141418]">
+                        <div className="text-xs font-semibold text-white line-clamp-2 leading-tight">
+                          {game.title}
+                        </div>
+                        <div className="flex items-center gap-1.5 mt-2.5 text-[10px] text-emerald-400 font-medium">
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          <span>Lifetime Steam Access</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {filteredGamesList.length === 0 && (
+                    <div className="col-span-full py-8 text-center text-xs text-zinc-500">
+                      No game matched "{gameSearchQuery}". Try a different name.
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile Phones View: Names Only by Default (or Photos if switched) */}
+                <div className="block sm:hidden">
+                  {mobileViewMode === 'names' ? (
+                    <div className="space-y-1.5 max-h-[460px] overflow-y-auto pr-1">
+                      {filteredGamesList.map((game, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between p-2.5 rounded-lg bg-[#16161b] border border-white/[0.06] text-xs text-zinc-200"
+                        >
+                          <div className="flex items-center gap-2 min-w-0 pr-2">
+                            <span className="text-[10px] font-mono text-zinc-500 w-5 shrink-0 text-right">
+                              {idx + 1}.
+                            </span>
+                            <span className="font-medium text-white truncate text-xs">
+                              {game.title}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 text-[10px] text-emerald-400 shrink-0 font-medium">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>Verified</span>
+                          </div>
+                        </div>
+                      ))}
+                      {filteredGamesList.length === 0 && (
+                        <div className="py-6 text-center text-xs text-zinc-500">
+                          No game matched "{gameSearchQuery}".
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {filteredGamesList.map((game, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-lg overflow-hidden border border-white/[0.08] bg-[#141418] flex flex-col"
+                        >
+                          <div className="relative aspect-[16/9] w-full bg-black overflow-hidden">
+                            <img
+                              src={game.coverImage}
+                              alt={game.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute top-1.5 left-1.5 px-1 py-0.5 rounded bg-black/80 text-[9px] font-mono text-zinc-300">
+                              #{idx + 1}
+                            </div>
+                          </div>
+                          <div className="p-2 flex-1 flex flex-col justify-between">
+                            <div className="text-[11px] font-semibold text-white line-clamp-2 leading-tight">
+                              {game.title}
+                            </div>
+                            <div className="flex items-center gap-1 mt-1 text-[9px] text-emerald-400 font-medium">
+                              <CheckCircle2 className="w-2.5 h-2.5 shrink-0" />
+                              <span>Verified</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                      {filteredGamesList.length === 0 && (
+                        <div className="col-span-2 py-6 text-center text-xs text-zinc-500">
+                          No game matched "{gameSearchQuery}".
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                  Included In This Bundle ({bundle.includedItems?.length || 0})
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {(bundle.includedItems || []).map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#16161b] border border-white/[0.05] text-xs sm:text-sm text-zinc-200"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span className="truncate">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="p-4 rounded-xl bg-[#16161b] border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1 text-xs text-zinc-300">

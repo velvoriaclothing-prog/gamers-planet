@@ -1,4 +1,5 @@
 import { Bundle, ReviewScreenshot, SiteSettings } from "../types/index.js";
+import { BUNDLE_50_GAMES_RECORD } from "./bundle50Games.js";
 
 export const FALLBACK_SETTINGS: SiteSettings = {
   "siteTitle": "Gamers Planet - Christmas Mega Sale • Flat 50% OFF",
@@ -14,10 +15,73 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   "accentColor": "#dc2626",
   "footerText": "© 2026 Gamers Planet. Holiday Edition • Direct verified delivery guaranteed.",
   "supportNote": "Message us on WhatsApp Business to claim your 50% Christmas offer.",
-  "announcementText": "CHRISTMAS MEGA SALE: FLAT 50% OFF ON ALL PC GAME BUNDLES · MESSAGE ON WHATSAPP BUSINESS"
+  "announcementText": "CHRISTMAS MEGA SALE: FLAT 50% OFF ON ALL PC GAME BUNDLES · MESSAGE ON WHATSAPP BUSINESS",
+  "version": 2,
+  "lastUpdated": "2026-11-23T03:46:00.000Z"
 };
 
 export const FALLBACK_BUNDLES: Bundle[] = [
+  BUNDLE_50_GAMES_RECORD as unknown as Bundle,
+  {
+    "id": "bundle-100-games-1",
+    "title": "100 Games Bundle 1",
+    "price": 299,
+    "originalPrice": 999,
+    "gameCount": 100,
+    "category": "100 Games Vault",
+    "badge": "100 GAMES BUNDLE",
+    "featured": true,
+    "active": true,
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+    "videoPreview": "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4",
+    "videoPlaylist": [
+      "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4"
+    ],
+    "shortDescription": "100+ verified Steam AAA & hit games including EA SPORTS FC 27, Black Myth: Wukong, RDR2, Spider-Man 2 & Elden Ring.",
+    "fullDescription": "GAMERS PLANET 100 GAMES BUNDLE 1\n• 100+ curated PC & Steam AAA games\n• Includes EA SPORTS FC 27, Black Myth: Wukong (Deluxe Edition DLC), RDR2, Elden Ring & Spider-Man 2\n• Full Steam library access with instant setup\n• Lifetime access & setup assistance\n• Personal customer support via WhatsApp Business\n\nComplete Steam gaming library preview featuring blockbuster hits from EA SPORTS FC 27 and Black Myth: Wukong to God of War Ragnarök, The Last of Us Part I & II, Cyberpunk 2077, Resident Evil series, and Mortal Kombat.",
+    "includedItems": [
+      "100+ Curated Steam AAA Games",
+      "EA SPORTS FC 27 & FC 26",
+      "Black Myth: Wukong + Deluxe Edition DLC",
+      "Red Dead Redemption 2, Elden Ring & Spider-Man 2",
+      "Lifetime access & setup assistance",
+      "Personal customer support"
+    ],
+    "popularTitlesPreview": [
+      {
+        "title": "Black Myth: Wukong",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+        "genre": "Action RPG"
+      },
+      {
+        "title": "Red Dead Redemption 2",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+        "genre": "Open World Western"
+      },
+      {
+        "title": "Cyberpunk 2077",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+        "genre": "Sci-Fi RPG"
+      },
+      {
+        "title": "Elden Ring",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+        "genre": "Action RPG"
+      },
+      {
+        "title": "God of War Ragnarök",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
+        "genre": "Myth Action"
+      },
+      {
+        "title": "The Last of Us Part I",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
+        "genre": "Story Action"
+      }
+    ],
+    "createdAt": "2026-11-23T03:32:00.000Z",
+    "updatedAt": "2026-11-23T03:32:00.000Z"
+  },
   {
     "fullDescription": "GAMERS PLANET STEAM UNLOCK BUNDLE\n• Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated Steam Unlock package from GAMERS PLANET. Unlock premium Steam features and game libraries with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
     "shortDescription": "Steam Unlock Feature with lifetime access, setup assistance, and personal customer support.",
@@ -274,66 +338,6 @@ export const FALLBACK_BUNDLES: Bundle[] = [
       "/assets/aistudio/60k_vip_part1.mp4",
       "/assets/aistudio/60k_vip_part2.mp4"
     ]
-  },
-  {
-    "id": "bundle-100-games-1",
-    "title": "100 Games Bundle 1",
-    "price": 299,
-    "originalPrice": 999,
-    "gameCount": 100,
-    "category": "100 Games Vault",
-    "badge": "100 GAMES BUNDLE",
-    "featured": true,
-    "active": true,
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-    "videoPreview": "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4",
-    "videoPlaylist": [
-      "/assets/aistudio/100_game_draft_ad_22_e4b07f99.mp4"
-    ],
-    "shortDescription": "100+ verified Steam AAA & hit games including EA SPORTS FC 27, Black Myth: Wukong, RDR2, Spider-Man 2 & Elden Ring.",
-    "fullDescription": "GAMERS PLANET 100 GAMES BUNDLE 1\n• 100+ curated PC & Steam AAA games\n• Includes EA SPORTS FC 27, Black Myth: Wukong (Deluxe Edition DLC), RDR2, Elden Ring & Spider-Man 2\n• Full Steam library access with instant setup\n• Lifetime access & setup assistance\n• Personal customer support via WhatsApp Business\n\nComplete Steam gaming library preview featuring blockbuster hits from EA SPORTS FC 27 and Black Myth: Wukong to God of War Ragnarök, The Last of Us Part I & II, Cyberpunk 2077, Resident Evil series, and Mortal Kombat.",
-    "includedItems": [
-      "100+ Curated Steam AAA Games",
-      "EA SPORTS FC 27 & FC 26",
-      "Black Myth: Wukong + Deluxe Edition DLC",
-      "Red Dead Redemption 2, Elden Ring & Spider-Man 2",
-      "Lifetime access & setup assistance",
-      "Personal customer support"
-    ],
-    "popularTitlesPreview": [
-      {
-        "title": "Black Myth: Wukong",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-        "genre": "Action RPG"
-      },
-      {
-        "title": "Red Dead Redemption 2",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-        "genre": "Open World Western"
-      },
-      {
-        "title": "Cyberpunk 2077",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-        "genre": "Sci-Fi RPG"
-      },
-      {
-        "title": "Elden Ring",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-        "genre": "Action RPG"
-      },
-      {
-        "title": "God of War Ragnarök",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
-        "genre": "Myth Action"
-      },
-      {
-        "title": "The Last of Us Part I",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
-        "genre": "Story Action"
-      }
-    ],
-    "createdAt": "2026-11-23T03:32:00.000Z",
-    "updatedAt": "2026-11-23T03:32:00.000Z"
   }
 ];
 

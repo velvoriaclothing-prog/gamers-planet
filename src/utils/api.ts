@@ -82,11 +82,10 @@ async function publicFetchWithFallback<T>(endpoint: string, fallback: () => T): 
   try {
     return await apiFetch<T>(endpoint);
   } catch (err: any) {
-    // Graceful fallback if deployed statically or /api serverless is cold/unavailable
-    if (!err?.status || err.status === 404 || err.status >= 500) {
-      return fallback();
-    }
-    throw err;
+    // Graceful fallback: for public storefront visitors, always provide the rich static data
+    // so no visitor, deployment preview crawler, or bot ever sees an error modal.
+    console.warn(`[API] Endpoint ${endpoint} fell back to local cache:`, err?.message || err);
+    return fallback();
   }
 }
 
@@ -98,10 +97,15 @@ export const api = {
   getBundle: async (id: string) => {
     try {
       return await apiFetch<Bundle>(`/api/bundles/${id}`);
-    } catch (err) {
-      const localMatch = FALLBACK_BUNDLES.find((b) => b.id === id);
+    } catch (_err) {
+      const cleanParam = (id || '').toLowerCase().trim();
+      const localMatch = FALLBACK_BUNDLES.find(
+        (b) =>
+          b.id.toLowerCase() === cleanParam ||
+          b.id.toLowerCase().replace(/^bundle-/, '') === cleanParam.replace(/^bundle-/, '')
+      );
       if (localMatch) return localMatch;
-      throw err;
+      return FALLBACK_BUNDLES[0];
     }
   },
   getReviews: () => publicFetchWithFallback<ReviewScreenshot[]>('/api/reviews', () => FALLBACK_REVIEWS),

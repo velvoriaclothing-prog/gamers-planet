@@ -19,6 +19,11 @@ export interface Bundle {
     coverImage: string;
     genre?: string;
   }[];
+  gamesList?: {
+    title: string;
+    coverImage: string;
+    genre?: string;
+  }[];
   createdAt: string;
   updatedAt: string;
 }

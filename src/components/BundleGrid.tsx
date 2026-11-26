@@ -214,10 +214,14 @@ export const BundleGrid: React.FC<BundleGridProps> = ({
                     loading="lazy"
                   />
 
-                  {/* Subtle hover play affordance */}
+                  {/* Subtle hover affordance */}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <div className="w-10 h-10 rounded-full bg-white/95 text-black flex items-center justify-center shadow-lg">
-                      <Play className="w-4 h-4 fill-black ml-0.5" />
+                      {bundle.videoPreview && bundle.id !== 'bundle-50-games' ? (
+                        <Play className="w-4 h-4 fill-black ml-0.5" />
+                      ) : (
+                        <Gamepad2 className="w-4 h-4 text-black" />
+                      )}
                     </div>
                   </div>
                 </div>
@@ -230,7 +234,11 @@ export const BundleGrid: React.FC<BundleGridProps> = ({
 
                   <div className="mt-1.5 flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-zinc-400 truncate min-w-0">
-                      <Play className="w-3 h-3 text-red-500 fill-red-500 shrink-0" />
+                      {bundle.videoPreview && bundle.id !== 'bundle-50-games' ? (
+                        <Play className="w-3 h-3 text-red-500 fill-red-500 shrink-0" />
+                      ) : (
+                        <Gamepad2 className="w-3 h-3 text-red-500 shrink-0" />
+                      )}
                       <span className="text-amber-400 font-medium shrink-0">50% OFF</span>
                       <span aria-hidden="true" className="text-zinc-600">·</span>
                       <span className="truncate">{gamesLabel}</span>

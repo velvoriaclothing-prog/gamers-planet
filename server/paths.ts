@@ -6,7 +6,19 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const ROOT_DIR = path.resolve(__dirname, '..');
+function resolveProjectRoot(): string {
+  const cwd = process.cwd();
+  if (fs.existsSync(path.resolve(cwd, 'data/store.json')) || fs.existsSync(path.resolve(cwd, 'package.json'))) {
+    return cwd;
+  }
+  const fromMeta = path.resolve(__dirname, '..');
+  if (fs.existsSync(path.resolve(fromMeta, 'data/store.json'))) {
+    return fromMeta;
+  }
+  return cwd;
+}
+
+export const ROOT_DIR = resolveProjectRoot();
 export const BUNDLED_DATA_DIR = path.resolve(ROOT_DIR, 'data');
 export const DB_SEED_FILE = path.resolve(BUNDLED_DATA_DIR, 'store.json');
 export const CONFIG_FILE = path.resolve(ROOT_DIR, 'firebase-applet-config.json');

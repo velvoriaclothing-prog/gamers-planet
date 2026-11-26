@@ -493,6 +493,24 @@ router.put('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response)
     if (body.badge !== undefined) updates.badge = String(body.badge).trim();
     if (body.featured !== undefined) updates.featured = Boolean(body.featured);
     if (body.active !== undefined) updates.active = Boolean(body.active);
+    if (Array.isArray(body.popularTitlesPreview)) {
+      updates.popularTitlesPreview = body.popularTitlesPreview
+        .filter((g: any) => g && typeof g.title === 'string' && typeof g.coverImage === 'string')
+        .map((g: any) => ({
+          title: String(g.title).trim(),
+          coverImage: sanitizeSafeUrl(g.coverImage) || '',
+          genre: g.genre ? String(g.genre).trim() : undefined
+        }));
+    }
+    if (Array.isArray(body.gamesList)) {
+      updates.gamesList = body.gamesList
+        .filter((g: any) => g && typeof g.title === 'string' && typeof g.coverImage === 'string')
+        .map((g: any) => ({
+          title: String(g.title).trim(),
+          coverImage: sanitizeSafeUrl(g.coverImage) || '',
+          genre: g.genre ? String(g.genre).trim() : undefined
+        }));
+    }
 
     const updated = dbService.updateBundle(id, updates);
     if (!updated) {

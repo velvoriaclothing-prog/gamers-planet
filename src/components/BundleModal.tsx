@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { X, Gamepad2, CheckCircle2, ShieldCheck, Zap, PhoneCall, ArrowRight, Video, SkipForward, SkipBack, Share2, Check, Lock, Snowflake } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { X, Gamepad2, CheckCircle2, ShieldCheck, Zap, PhoneCall, ArrowRight, Video, SkipForward, SkipBack, Share2, Check, Lock, Snowflake, Search, Image as ImageIcon, ListFilter, MessageCircle } from 'lucide-react';
 import { Bundle, SiteSettings } from '../types/index.js';
 import { getChannelRedirectInfo } from '../utils/channelRedirect.js';
 import { shareBundleLink } from '../utils/shareBundle.js';
+import { BUNDLE_50_GAMES_LIST } from '../data/bundle50Games.js';
 
 interface BundleModalProps {
   bundle: Bundle | null;
@@ -45,6 +46,10 @@ export const BundleModal: React.FC<BundleModalProps> = ({
   }, [bundle?.id]);
 
   const getPlaylist = (): string[] => {
+    // 50 Games Bundle has no video: when clicked, user goes directly to games list
+    if (bundle?.id === 'bundle-50-games' || bundle?.id === '50-games') {
+      return [];
+    }
     if (Array.isArray(bundle?.videoPlaylist) && bundle.videoPlaylist.length > 0) {
       const list = bundle.videoPlaylist
         .map((u) => (typeof u === 'string' ? u.trim() : ''))
@@ -58,10 +63,11 @@ export const BundleModal: React.FC<BundleModalProps> = ({
         .filter(Boolean);
       if (parts.length > 0) return parts;
     }
-    return [DEFAULT_PREVIEW_VIDEO];
+    return [];
   };
 
   const playlist = getPlaylist();
+  const hasVideo = playlist.length > 0;
   const [currentPartIndex, setCurrentPartIndex] = useState(0);
   const [shareToast, setShareToast] = useState<{ show: boolean; message: string }>({
     show: false,
@@ -94,7 +100,27 @@ export const BundleModal: React.FC<BundleModalProps> = ({
 
   useEffect(() => {
     setCurrentPartIndex(0);
+    setGameSearchQuery('');
+    setMobileViewMode('names'); // Mobile users default to clean names list
   }, [bundle?.id]);
+
+  const [mobileViewMode, setMobileViewMode] = useState<'names' | 'photos'>('names');
+  const [gameSearchQuery, setGameSearchQuery] = useState('');
+
+  const effectiveGamesList = useMemo(() => {
+    if (bundle?.gamesList && bundle.gamesList.length > 0) return bundle.gamesList;
+    if (bundle?.id === 'bundle-50-games') return BUNDLE_50_GAMES_LIST;
+    return null;
+  }, [bundle]);
+
+  const filteredGamesList = useMemo(() => {
+    if (!effectiveGamesList) return [];
+    if (!gameSearchQuery.trim()) return effectiveGamesList;
+    const q = gameSearchQuery.toLowerCase().trim();
+    return effectiveGamesList.filter((g) =>
+      g.title.toLowerCase().includes(q) || (g.genre && g.genre.toLowerCase().includes(q))
+    );
+  }, [effectiveGamesList, gameSearchQuery]);
 
   const currentVideoUrl = playlist[currentPartIndex] || playlist[0];
   const ytEmbed = getYouTubeEmbed(currentVideoUrl);
@@ -199,120 +225,187 @@ export const BundleModal: React.FC<BundleModalProps> = ({
             </button>
           </div>
 
-          {/* Protected Video Player */}
-          <div
-            onContextMenu={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              showProtectedNotice();
-              return false;
-            }}
-            onDragStart={(e) => {
-              e.preventDefault();
-              return false;
-            }}
-            className="relative w-full aspect-video max-h-[56vh] bg-black overflow-hidden flex items-center justify-center select-none protected-video-shield"
-          >
-            {ytEmbed ? (
-              <iframe
-                src={ytEmbed}
-                title={`${displayTitle} Preview Video`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full border-0 aspect-video"
-              />
-            ) : (
-              <video
-                ref={videoRef}
-                key={`${bundle.id}-${currentPartIndex}-${currentVideoUrl}`}
-                src={currentVideoUrl}
-                poster={bundle.coverImage}
-                controls
-                controlsList="nodownload noremoteplayback noplaybackrate"
-                disablePictureInPicture
-                disableRemotePlayback
-                autoPlay
-                playsInline
-                preload="auto"
-                draggable={false}
-                onDragStart={(e) => {
-                  e.preventDefault();
-                  return false;
-                }}
+          {hasVideo ? (
+            <>
+              {/* Protected Video Player */}
+              <div
                 onContextMenu={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
                   showProtectedNotice();
                   return false;
                 }}
-                onEnded={handleVideoEnded}
-                className="w-full h-full max-h-[56vh] object-contain bg-black select-none pointer-events-auto"
+                onDragStart={(e) => {
+                  e.preventDefault();
+                  return false;
+                }}
+                className="relative w-full aspect-video max-h-[56vh] bg-black overflow-hidden flex items-center justify-center select-none protected-video-shield"
               >
-                Your browser does not support the video tag.
-              </video>
-            )}
+                {ytEmbed ? (
+                  <iframe
+                    src={ytEmbed}
+                    title={`${displayTitle} Preview Video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full border-0 aspect-video"
+                  />
+                ) : (
+                  <video
+                    ref={videoRef}
+                    key={`${bundle.id}-${currentPartIndex}-${currentVideoUrl}`}
+                    src={currentVideoUrl}
+                    poster={bundle.coverImage}
+                    controls
+                    controlsList="nodownload noremoteplayback noplaybackrate"
+                    disablePictureInPicture
+                    disableRemotePlayback
+                    autoPlay
+                    muted
+                    playsInline
+                    preload="auto"
+                    draggable={false}
+                    onDragStart={(e) => {
+                      e.preventDefault();
+                      return false;
+                    }}
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      showProtectedNotice();
+                      return false;
+                    }}
+                    onEnded={handleVideoEnded}
+                    className="w-full h-full max-h-[56vh] object-contain bg-black select-none pointer-events-auto"
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                )}
 
-            {/* Video Indicator */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-2 pointer-events-none max-w-[calc(100%-104px)]">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-zinc-200 text-[11px] font-medium truncate">
-                <Video className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                <span className="truncate">Bundle Preview Video</span>
+                {/* Video Indicator */}
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-2 pointer-events-none max-w-[calc(100%-104px)]">
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-zinc-200 text-[11px] font-medium truncate">
+                    <Video className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                    <span className="truncate">Bundle Preview Video</span>
+                  </div>
+                  {playlist.length > 1 && (
+                    <div className="px-2 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-zinc-200 text-[11px] font-medium shrink-0">
+                      Part {currentPartIndex + 1}/{playlist.length}
+                    </div>
+                  )}
+                </div>
+
+                {/* Subtle Anti-Download Notice */}
+                <div className="absolute bottom-3 right-3 z-20 pointer-events-none flex items-center gap-1 px-2 py-0.5 rounded bg-black/70 border border-white/10 text-[10px] text-zinc-400 select-none">
+                  <Lock className="w-2.5 h-2.5 text-zinc-400 shrink-0" />
+                  <span>Protected Stream</span>
+                </div>
               </div>
+
+              {/* Playlist Bar (if multiple video parts) */}
               {playlist.length > 1 && (
-                <div className="px-2 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-zinc-200 text-[11px] font-medium shrink-0">
-                  Part {currentPartIndex + 1}/{playlist.length}
+                <div className="bg-[#151519] border-b border-white/[0.07] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs text-zinc-400 font-medium flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span>Part {currentPartIndex + 1} of {playlist.length} · Auto-advances</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                    <button
+                      type="button"
+                      onClick={handlePrevPart}
+                      className="p-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 border border-white/[0.08] cursor-pointer"
+                      title="Previous Part"
+                    >
+                      <SkipBack className="w-3 h-3" />
+                    </button>
+
+                    {playlist.map((_, pIdx) => (
+                      <button
+                        key={pIdx}
+                        type="button"
+                        onClick={() => setCurrentPartIndex(pIdx)}
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer shrink-0 border ${
+                          currentPartIndex === pIdx
+                            ? 'bg-red-600 text-white border-red-500'
+                            : 'bg-white/[0.04] text-zinc-300 border-white/[0.08] hover:bg-white/[0.08]'
+                        }`}
+                      >
+                        Part {pIdx + 1}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={handleNextPart}
+                      className="p-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 border border-white/[0.08] cursor-pointer"
+                      title="Next Part"
+                    >
+                      <SkipForward className="w-3 h-3" />
+                    </button>
+                  </div>
                 </div>
               )}
-            </div>
-
-            {/* Subtle Anti-Download Notice */}
-            <div className="absolute bottom-3 right-3 z-20 pointer-events-none flex items-center gap-1 px-2 py-0.5 rounded bg-black/70 border border-white/10 text-[10px] text-zinc-400 select-none">
-              <Lock className="w-2.5 h-2.5 text-zinc-400 shrink-0" />
-              <span>Protected Stream</span>
-            </div>
-          </div>
-
-          {/* Playlist Bar (if multiple video parts) */}
-          {playlist.length > 1 && (
-            <div className="bg-[#151519] border-b border-white/[0.07] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs text-zinc-400 font-medium flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Part {currentPartIndex + 1} of {playlist.length} · Auto-advances</span>
+            </>
+          ) : (
+            /* Clean Cover Banner for Bundles without Video (e.g. 50 Games Mega Bundle) */
+            <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#181820] via-[#131317] to-[#111114] border-b border-white/[0.08] p-5 sm:p-7">
+              <div className="absolute inset-0 opacity-20 pointer-events-none overflow-hidden">
+                <img
+                  src={bundle.coverImage}
+                  alt=""
+                  className="w-full h-full object-cover blur-2xl scale-125"
+                />
               </div>
 
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-                <button
-                  type="button"
-                  onClick={handlePrevPart}
-                  className="p-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 border border-white/[0.08] cursor-pointer"
-                  title="Previous Part"
-                >
-                  <SkipBack className="w-3 h-3" />
-                </button>
+              <div className="relative z-10 flex flex-col sm:flex-row items-center gap-5">
+                <div className="w-full sm:w-44 aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden border border-white/15 shadow-2xl shrink-0 bg-zinc-900">
+                  <img
+                    src={bundle.coverImage}
+                    alt={displayTitle}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
-                {playlist.map((_, pIdx) => (
-                  <button
-                    key={pIdx}
-                    type="button"
-                    onClick={() => setCurrentPartIndex(pIdx)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer shrink-0 border ${
-                      currentPartIndex === pIdx
-                        ? 'bg-red-600 text-white border-red-500'
-                        : 'bg-white/[0.04] text-zinc-300 border-white/[0.08] hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    Part {pIdx + 1}
-                  </button>
-                ))}
+                <div className="flex-1 text-center sm:text-left space-y-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-[11px] font-semibold uppercase tracking-wider">
+                    <Gamepad2 className="w-3 h-3 text-red-400" />
+                    <span>{bundle.badge || '50 GAMES BUNDLE'}</span>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={handleNextPart}
-                  className="p-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 border border-white/[0.08] cursor-pointer"
-                  title="Next Part"
-                >
-                  <SkipForward className="w-3 h-3" />
-                </button>
+                  <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    {displayTitle}
+                  </h2>
+
+                  <p className="text-xs text-zinc-300 line-clamp-2 max-w-xl">
+                    {bundle.shortDescription}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xl sm:text-2xl font-black text-amber-400">
+                        ₹{bundle.price.toLocaleString('en-IN')}
+                      </span>
+                      {bundle.originalPrice && bundle.originalPrice > bundle.price && (
+                        <span className="text-xs text-zinc-500 line-through">
+                          ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        FLAT 50% OFF
+                      </span>
+                    </div>
+
+                    <a
+                      href={redirectInfo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Order on WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -407,23 +500,192 @@ export const BundleModal: React.FC<BundleModalProps> = ({
               </div>
             )}
 
-            {/* Included Items Checklist */}
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
-                Included In This Bundle ({bundle.includedItems?.length || 0})
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
-                {(bundle.includedItems || []).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#16161b] border border-white/[0.05] text-xs sm:text-sm text-zinc-200"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="truncate">{item}</span>
+            {/* Dedicated 50+ Games Catalog Section (Desktop: Photos + Names / Mobile: Names Only with photo toggle) */}
+            {effectiveGamesList && effectiveGamesList.length > 0 ? (
+              <div className="space-y-4 pt-2 border-t border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Gamepad2 className="w-4 h-4 text-red-400" />
+                      <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                        All Included Games ({effectiveGamesList.length} Titles)
+                      </h3>
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      <span className="hidden sm:inline">Official Steam AAA blockbusters with cover artwork & lifetime access.</span>
+                      <span className="sm:hidden">Displaying clean names on mobile. Tap toggle to see photos.</span>
+                    </p>
                   </div>
-                ))}
+
+                  <div className="flex items-center gap-2 self-start sm:self-auto w-full sm:w-auto">
+                    {/* In-bundle Game Search */}
+                    <div className="relative flex-1 sm:flex-initial">
+                      <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={gameSearchQuery}
+                        onChange={(e) => setGameSearchQuery(e.target.value)}
+                        placeholder="Search game..."
+                        className="w-full sm:w-44 pl-8 pr-3 py-1.5 rounded-lg bg-[#16161c] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60"
+                      />
+                    </div>
+
+                    {/* Mobile-only toggle between Names Only vs With Photos */}
+                    <div className="flex sm:hidden items-center bg-[#16161c] rounded-lg p-0.5 border border-white/[0.1] shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setMobileViewMode('names')}
+                        className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
+                          mobileViewMode === 'names'
+                            ? 'bg-red-600 text-white'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        <ListFilter className="w-3 h-3" />
+                        <span>Names</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMobileViewMode('photos')}
+                        className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
+                          mobileViewMode === 'photos'
+                            ? 'bg-red-600 text-white'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        <ImageIcon className="w-3 h-3" />
+                        <span>Photos</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* PC / Desktop View: Complete Grid of Game Cards with Photos and Names */}
+                <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-[480px] overflow-y-auto pr-1">
+                  {filteredGamesList.map((game, idx) => (
+                    <div
+                      key={idx}
+                      className="group/card relative rounded-xl overflow-hidden border border-white/[0.08] bg-[#141418] hover:border-red-500/50 transition-all duration-200 shadow-md flex flex-col"
+                    >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+                        <img
+                          src={game.coverImage}
+                          alt={game.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/15 text-[10px] font-mono text-zinc-300">
+                          #{idx + 1}
+                        </div>
+                        {game.genre && (
+                          <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/15 text-[9px] text-zinc-300 font-medium">
+                            {game.genre}
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2.5 flex-1 flex flex-col justify-between bg-[#141418]">
+                        <div className="text-xs font-semibold text-white line-clamp-2 leading-tight">
+                          {game.title}
+                        </div>
+                        <div className="flex items-center gap-1.5 mt-2 text-[10px] text-emerald-400 font-medium">
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          <span>Lifetime Steam Access</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {filteredGamesList.length === 0 && (
+                    <div className="col-span-full py-8 text-center text-xs text-zinc-500">
+                      No game matched "{gameSearchQuery}". Try a different name.
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile Phones View: Names Only by Default (or Photos if switched) */}
+                <div className="block sm:hidden">
+                  {mobileViewMode === 'names' ? (
+                    <div className="space-y-1.5 max-h-[400px] overflow-y-auto pr-1">
+                      {filteredGamesList.map((game, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between p-2.5 rounded-lg bg-[#16161b] border border-white/[0.06] text-xs text-zinc-200"
+                        >
+                          <div className="flex items-center gap-2 min-w-0 pr-2">
+                            <span className="text-[10px] font-mono text-zinc-500 w-5 shrink-0 text-right">
+                              {idx + 1}.
+                            </span>
+                            <span className="font-medium text-white truncate text-xs">
+                              {game.title}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 text-[10px] text-emerald-400 shrink-0 font-medium">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>Verified</span>
+                          </div>
+                        </div>
+                      ))}
+                      {filteredGamesList.length === 0 && (
+                        <div className="py-6 text-center text-xs text-zinc-500">
+                          No game matched "{gameSearchQuery}".
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+                      {filteredGamesList.map((game, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-lg overflow-hidden border border-white/[0.08] bg-[#141418] flex flex-col"
+                        >
+                          <div className="relative aspect-[16/9] w-full bg-black overflow-hidden">
+                            <img
+                              src={game.coverImage}
+                              alt={game.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute top-1.5 left-1.5 px-1 py-0.5 rounded bg-black/80 text-[9px] font-mono text-zinc-300">
+                              #{idx + 1}
+                            </div>
+                          </div>
+                          <div className="p-2 flex-1 flex flex-col justify-between">
+                            <div className="text-[11px] font-semibold text-white line-clamp-2 leading-tight">
+                              {game.title}
+                            </div>
+                            <div className="flex items-center gap-1 mt-1 text-[9px] text-emerald-400 font-medium">
+                              <CheckCircle2 className="w-2.5 h-2.5 shrink-0" />
+                              <span>Verified</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                      {filteredGamesList.length === 0 && (
+                        <div className="col-span-2 py-6 text-center text-xs text-zinc-500">
+                          No game matched "{gameSearchQuery}".
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                  Included In This Bundle ({bundle.includedItems?.length || 0})
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+                  {(bundle.includedItems || []).map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#16161b] border border-white/[0.05] text-xs sm:text-sm text-zinc-200"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span className="truncate">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* How to Order */}
             <div className="p-4 rounded-xl bg-[#16161b] border border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

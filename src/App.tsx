@@ -341,6 +341,7 @@ export default function App() {
 
   // Real-time synchronization: poll server version and trigger auto-update
   useRealtimeSync({
+    currentVersion: settings.version || 1,
     onSync: loadData,
     intervalMs: 4000
   });
