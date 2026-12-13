@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   KeyRound,
   PhoneCall,
@@ -6,7 +7,8 @@ import {
   UserCheck,
   Check,
   Snowflake,
-  Gamepad2
+  Gamepad2,
+  Search
 } from 'lucide-react';
 import { Bundle, SiteSettings } from '../types/index.js';
 import { BundleGrid } from '../components/BundleGrid.js';
@@ -77,8 +79,36 @@ export const BundlesPage: React.FC<BundlesPageProps> = ({
         onOpenAdmin={onOpenAdmin}
       />
 
-      {/* Game-Artwork Secondary Service Cards (RDR2 & Ghost of Tsushima Visual Headers) */}
+      {/* Game-Artwork Secondary Service Cards + PS4 & PS5 Catalogue Banner */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+        {/* PS4 & PS5 Store Banner */}
+        <Link
+          to="/ps-games"
+          className="group relative overflow-hidden rounded-xl bg-[#072342]/88 backdrop-blur-xl border border-sky-300/30 hover:border-sky-300/65 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all shadow-[0_14px_34px_rgba(3,20,42,0.5)]"
+        >
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-sky-400/20 border border-sky-300/40 flex items-center justify-center shrink-0">
+              <Gamepad2 className="w-6 h-6 text-sky-300" />
+            </div>
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-300">
+                PS4 &amp; PS5 Digital Store · 183 Titles A–Z
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-white mt-0.5 group-hover:text-sky-200 transition-colors">
+                Browse PS4 &amp; PS5 Game Catalogue
+              </h2>
+              <p className="text-xs sm:text-sm text-sky-100/75 mt-1">
+                Instant 10-minute access (no CDs needed), live video call support, and search across all 183 PS4 &amp; PS5 games.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sky-400 group-hover:bg-sky-300 text-slate-950 text-xs sm:text-sm font-bold transition-colors shrink-0">
+            <Search className="w-4 h-4 shrink-0" />
+            <span>Search PS Games</span>
+            <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          </span>
+        </Link>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {/* Card 1: Unlimited Steam ID & Pass VIP Channel with RDR2 Game Artwork */}
           <div className="relative overflow-hidden bg-[#072342]/88 backdrop-blur-xl border border-sky-200/22 hover:border-sky-300/50 rounded-xl flex flex-col justify-between transition-all shadow-[0_14px_34px_rgba(3,20,42,0.5)]">

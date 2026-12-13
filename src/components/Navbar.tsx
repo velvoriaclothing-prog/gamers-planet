@@ -117,6 +117,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <NavLink to="/bundles" className={navItemClass}>
               {t('nav.bundles', 'Bundles')}
             </NavLink>
+            <NavLink to="/ps-games" className={navItemClass}>
+              PS Games
+            </NavLink>
             <NavLink to="/channels" className={navItemClass}>
               {t('nav.channels', 'VIP Channel')}
             </NavLink>
@@ -197,6 +200,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             </NavLink>
 
             <NavLink
+              to="/ps-games"
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-sky-400/20 border-sky-300/45 text-white'
+                    : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'
+                }`
+              }
+            >
+              <Gamepad2 className="w-4 h-4 text-sky-300 shrink-0" />
+              <span>PS Games</span>
+            </NavLink>
+
+            <NavLink
               to="/channels"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
@@ -230,7 +248,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               to="/faq"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                `col-span-2 flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
                   isActive
                     ? 'bg-sky-400/20 border-sky-300/45 text-white'
                     : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'

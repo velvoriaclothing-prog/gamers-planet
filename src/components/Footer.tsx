@@ -49,6 +49,11 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
                 </Link>
               </li>
               <li>
+                <Link to="/ps-games" className="hover:text-white transition-colors">
+                  PS4 &amp; PS5 Games
+                </Link>
+              </li>
+              <li>
                 <Link to="/channels" className="hover:text-white transition-colors">
                   VIP Channels &amp; Sites
                 </Link>

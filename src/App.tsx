@@ -29,6 +29,7 @@ import { LiveWallpaper } from './components/LiveWallpaper.js';
 
 import { HomePage } from './pages/HomePage.js';
 import { BundlesPage } from './pages/BundlesPage.js';
+import { PsGamesPage } from './pages/PsGamesPage.js';
 import { SingleBundlePage } from './pages/SingleBundlePage.js';
 import { ChannelsPage } from './pages/ChannelsPage.js';
 import { ReviewsPage } from './pages/ReviewsPage.js';
@@ -159,6 +160,12 @@ const Storefront: React.FC<StorefrontProps> = ({
 
           {/* Legacy /game-fixes URLs redirect cleanly to Bundles */}
           <Route path="/game-fixes" element={<Navigate to="/bundles" replace />} />
+
+          {/* 3. PS4 & PS5 Games Catalogue Page */}
+          <Route
+            path="/ps-games"
+            element={<PsGamesPage settings={effectiveSettings} />}
+          />
 
           {/* 3. Dedicated Shareable Single Bundle Page with Video Walkthrough */}
           <Route

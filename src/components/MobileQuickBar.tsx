@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Flame, Lock, Star, HelpCircle } from 'lucide-react';
+import { Flame, Lock, Star, HelpCircle, Gamepad2 } from 'lucide-react';
 import { SiteSettings } from '../types/index.js';
 
 interface MobileQuickBarProps {
@@ -24,6 +24,11 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = () => {
         <NavLink to="/bundles" className={navLinkClass}>
           <Flame className="w-4 h-4 mb-0.5 text-sky-300" />
           <span className="text-[10px]">Bundles</span>
+        </NavLink>
+
+        <NavLink to="/ps-games" className={navLinkClass}>
+          <Gamepad2 className="w-4 h-4 mb-0.5 text-sky-300" />
+          <span className="text-[10px]">PS Games</span>
         </NavLink>
 
         <NavLink to="/channels" className={navLinkClass}>
