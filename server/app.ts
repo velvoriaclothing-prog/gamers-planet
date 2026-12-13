@@ -205,9 +205,8 @@ export function createBaseApp() {
     next();
   });
 
-  // API Routes (Mounted on /api as standard, and also on root for Vercel serverless prefix-stripping)
+  // API Routes
   app.use('/api', apiRouter);
-  app.use(apiRouter);
 
   // Explicit 404 for unmatched /api requests
   app.use('/api', (_req: express.Request, res: express.Response) => {

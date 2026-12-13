@@ -205,12 +205,14 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                       <div className="absolute inset-0 bg-gradient-to-t from-[#090d18] via-transparent to-black/35" />
 
                       {/* Price Tag top-right */}
-                      <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-amber-500/40 shadow-sm text-right">
-                        <div className="text-[8px] text-slate-400 uppercase font-gaming">Flash Price</div>
-                        <div className="text-sm sm:text-base font-black text-amber-400 font-gaming leading-tight">
-                          ₹{bundle.price.toLocaleString('en-IN')}
+                      {bundle.id !== 'bundle-50-games' && bundle.price > 0 && (
+                        <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-amber-500/40 shadow-sm text-right">
+                          <div className="text-[8px] text-slate-400 uppercase font-gaming">Flash Price</div>
+                          <div className="text-sm sm:text-base font-black text-amber-400 font-gaming leading-tight">
+                            ₹{bundle.price.toLocaleString('en-IN')}
+                          </div>
                         </div>
-                      </div>
+                      )}
 
                       {/* Badge top-left */}
                       {bundle.badge && (
@@ -297,24 +299,35 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
 
                       {/* Price Showcase Bar & Buy Actions */}
                       <div className="pt-2 border-t border-white/[0.08]">
-                        <div className="flex items-baseline justify-between mb-2">
-                          <div>
-                            <span className="text-lg sm:text-xl font-black text-white font-gaming">
-                              ₹{bundle.price.toLocaleString('en-IN')}
-                            </span>
-                            {bundle.originalPrice && (
-                              <span className="text-[11px] text-slate-500 line-through ml-1.5 font-mono">
-                                ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                        {bundle.id !== 'bundle-50-games' && bundle.price > 0 ? (
+                          <div className="flex items-baseline justify-between mb-2">
+                            <div>
+                              <span className="text-lg sm:text-xl font-black text-white font-gaming">
+                                ₹{bundle.price.toLocaleString('en-IN')}
+                              </span>
+                              {bundle.originalPrice && (
+                                <span className="text-[11px] text-slate-500 line-through ml-1.5 font-mono">
+                                  ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                                </span>
+                              )}
+                            </div>
+
+                            {savingsPercent && (
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
+                                Save {savingsPercent}%
                               </span>
                             )}
                           </div>
-
-                          {savingsPercent && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
-                              Save {savingsPercent}%
+                        ) : (
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-xs font-semibold text-amber-400 font-gaming">
+                              50 Games Vault
                             </span>
-                          )}
-                        </div>
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
+                              Verified
+                            </span>
+                          </div>
+                        )}
 
                         {/* Action Buttons */}
                         <div className="grid grid-cols-2 gap-1.5">
@@ -344,7 +357,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                           {(() => {
                             const redirectInfo = getChannelRedirectInfo(settings, {
                               bundleTitle: bundle.title,
-                              price: bundle.price,
+                              price: bundle.price > 0 ? bundle.price : undefined,
                               actionType: 'purchase'
                             });
                             return (
@@ -355,7 +368,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                                 className="py-1.5 px-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-[11px] flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer active:scale-95 text-center"
                                 title={`Buy via ${redirectInfo.platformName}`}
                               >
-                                <span>Buy ₹{bundle.price}</span>
+                                <span>{bundle.id === 'bundle-50-games' || bundle.price <= 0 ? 'Order Now' : `Buy ₹${bundle.price}`}</span>
                                 <ArrowRight className="w-3 h-3 text-black shrink-0" />
                               </a>
                             );

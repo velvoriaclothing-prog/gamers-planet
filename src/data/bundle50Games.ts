@@ -265,8 +265,8 @@ export const BUNDLE_50_GAMES_LIST: BundleGameItem[] = [
 export const BUNDLE_50_GAMES_RECORD = {
   id: "bundle-50-games",
   title: "50 Games Mega Bundle",
-  price: 249,
-  originalPrice: 4999,
+  price: 0,
+  originalPrice: undefined,
   gameCount: 50,
   category: "50 Games Vault",
   badge: "50 GAMES BUNDLE",

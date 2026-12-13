@@ -14,8 +14,8 @@
     "footerText": "© 2026 Gamers Planet. Holiday Edition • Direct verified delivery guaranteed.",
     "supportNote": "Message us on WhatsApp Business to claim your 50% Christmas offer.",
     "announcementText": "CHRISTMAS MEGA SALE: FLAT 50% OFF ON ALL PC GAME BUNDLES · MESSAGE ON WHATSAPP BUSINESS",
-    "version": 4,
-    "lastUpdated": "2026-11-26T12:00:00.000Z"
+    "version": 5,
+    "lastUpdated": "2026-12-12T12:00:00.000Z"
   },
   "bundles": [
     {
@@ -81,8 +81,8 @@
     {
       "id": "bundle-50-games",
       "title": "50 Games Mega Bundle",
-      "price": 249,
-      "originalPrice": 4999,
+      "price": 0,
+      "originalPrice": 0,
       "gameCount": 50,
       "category": "50 Games Vault",
       "badge": "50 GAMES BUNDLE",

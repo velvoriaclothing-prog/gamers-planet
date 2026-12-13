@@ -416,19 +416,21 @@ export const SingleBundlePage: React.FC<SingleBundlePageProps> = ({
                   </p>
 
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-1.5">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-black text-amber-400">
-                        ₹{bundle.price.toLocaleString('en-IN')}
-                      </span>
-                      {bundle.originalPrice && bundle.originalPrice > bundle.price && (
-                        <span className="text-sm text-zinc-500 line-through">
-                          ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                    {bundle.id !== 'bundle-50-games' && bundle.price > 0 && (
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl sm:text-3xl font-black text-amber-400">
+                          ₹{bundle.price.toLocaleString('en-IN')}
                         </span>
-                      )}
-                      <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        FLAT 50% OFF
-                      </span>
-                    </div>
+                        {bundle.originalPrice && bundle.originalPrice > bundle.price && (
+                          <span className="text-sm text-zinc-500 line-through">
+                            ₹{bundle.originalPrice.toLocaleString('en-IN')}
+                          </span>
+                        )}
+                        <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          FLAT 50% OFF
+                        </span>
+                      </div>
+                    )}
 
                     <a
                       href={redirectInfo.url}

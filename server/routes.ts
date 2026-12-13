@@ -1427,9 +1427,4 @@ router.delete('/admin/keys/:id', requireAdminAuth, (req: Request, res: Response)
   }
 });
 
-// Explicit 404 for any unregistered /api routes
-router.use((_req: Request, res: Response) => {
-  res.status(404).json({ error: 'API route not found' });
-});
-
 export default router;
