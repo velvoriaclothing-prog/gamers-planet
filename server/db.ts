@@ -117,10 +117,12 @@ export type PrimaryChannelType = 'instagram' | 'telegram' | 'whatsapp' | 'custom
 export interface SiteSettings {
   siteTitle: string;
   logoText: string;
+  logoImageUrl?: string;
   heroHeading: string;
   heroSubtitle: string;
   heroCtaText: string;
   heroSecondaryText: string;
+  heroBackgroundMedia?: string;
   instagramUrl: string;
   accentColor: string; // e.g., '#f59e0b'
   footerText: string;
@@ -178,9 +180,30 @@ const DEFAULT_SETTINGS: SiteSettings = {
   lastUpdated: new Date().toISOString()
 };
 
+import { BUNDLE_40_GAMES_RECORD } from '../src/data/bundle40Games.js';
 import { BUNDLE_50_GAMES_RECORD } from '../src/data/bundle50Games.js';
 
+const BUNDLE_ORDER_WEIGHT: Record<string, number> = {
+  'bundle-40-games': 1,
+  'bundle-50-games': 2,
+  'bundle-100-games-1': 3,
+  'bundle-full-unlock': 4,
+  'bundle-steam-unlock': 5
+};
+
+function sortBundlesNumberWise(list: Bundle[]): Bundle[] {
+  return [...list].sort((a, b) => {
+    const wa = BUNDLE_ORDER_WEIGHT[a.id];
+    const wb = BUNDLE_ORDER_WEIGHT[b.id];
+    if (wa !== undefined && wb !== undefined) return wa - wb;
+    if (wa !== undefined) return -1;
+    if (wb !== undefined) return 1;
+    return (a.gameCount || 0) - (b.gameCount || 0);
+  });
+}
+
 const DEFAULT_BUNDLES: Bundle[] = [
+  BUNDLE_40_GAMES_RECORD as unknown as Bundle,
   BUNDLE_50_GAMES_RECORD as unknown as Bundle,
   {
     id: "bundle-100-games-1",
@@ -211,34 +234,6 @@ const DEFAULT_BUNDLES: Bundle[] = [
     updatedAt: new Date().toISOString()
   },
   {
-    id: "bundle-steam-unlock",
-    title: "STEAM UNLOCK BUNDLE",
-    price: 449,
-    originalPrice: 1999,
-    gameCount: 1,
-    shortDescription: "Steam Unlock Feature with lifetime access, setup assistance, and personal customer support.",
-    fullDescription: "GAMERS PLANET STEAM UNLOCK BUNDLE\n• Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated Steam Unlock package from GAMERS PLANET. Unlock premium Steam features and game libraries with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
-    coverImage: "https://images.unsplash.com/photo-1612287271452-f67f67be8eb0?q=80&w=1200&auto=format&fit=crop",
-    videoPreview: "/assets/aistudio/steam_unlock_part1.mp4",
-    videoPlaylist: [
-      "/assets/aistudio/steam_unlock_part1.mp4",
-      "/assets/aistudio/steam_unlock_part2.mp4",
-      "/assets/aistudio/steam_unlock_part3.mp4"
-    ],
-    includedItems: [
-      "Steam Unlock Feature",
-      "Lifetime access",
-      "Setup assistance",
-      "Personal customer support"
-    ],
-    category: "Steam Unlock",
-    badge: "STEAM UNLOCK",
-    featured: false,
-    active: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
-  },
-  {
     id: "bundle-full-unlock",
     title: "FULL UNLOCK BUNDLE",
     price: 699,
@@ -246,8 +241,11 @@ const DEFAULT_BUNDLES: Bundle[] = [
     gameCount: 1000,
     shortDescription: "1,000 games + Steam Unlock + VIP channels, Sites section & Game ID/Password listings access.",
     fullDescription: "GAMERS PLANET FULL UNLOCK BUNDLE\n• 1,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Complete setup assistance\n• Personal customer support\n\nThe comprehensive full unlock suite from GAMERS PLANET. Includes 1,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, website game ID and password listings, complete setup assistance, and personal customer support.",
-    coverImage: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop",
+    coverImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
     videoPreview: "/assets/aistudio/1k_games_video_preview_43053013.mp4",
+    videoPlaylist: [
+      "/assets/aistudio/1k_games_video_preview_43053013.mp4"
+    ],
     includedItems: [
       "1,000 games",
       "Steam Unlock Feature",
@@ -266,54 +264,28 @@ const DEFAULT_BUNDLES: Bundle[] = [
     updatedAt: new Date().toISOString()
   },
   {
-    id: "bundle-mega-gaming",
-    title: "MEGA GAMING BUNDLE",
-    price: 799,
-    originalPrice: 3999,
-    gameCount: 27000,
-    shortDescription: "27,000 games + Steam Unlock + VIP website channels & Game ID/Password section access.",
-    fullDescription: "GAMERS PLANET MEGA GAMING BUNDLE\n• 27,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Setup assistance\n• Personal customer support\n\nMassive gaming vault featuring 27,000 games. Full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password listings access, setup assistance, and personal customer support.",
-    coverImage: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1200&auto=format&fit=crop",
-    videoPreview: "/assets/aistudio/27000_GAMES_BUNDLE_VIDEO__26956cb5.mp4",
+    id: "bundle-steam-unlock",
+    title: "UNLIMITED STEAM BUNDLE",
+    price: 449,
+    originalPrice: 1999,
+    gameCount: 1,
+    shortDescription: "VIP Unlimited Steam Unlock Feature — add ANY PC game to your personal Steam account with lifetime access.",
+    fullDescription: "GAMERS PLANET UNLIMITED STEAM BUNDLE\n• Unlimited Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated VIP Unlimited Steam package from GAMERS PLANET. Unlock premium Steam features and add games directly to your personal library with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
+    coverImage: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+    videoPreview: "/assets/aistudio/steam_unlock_part1.mp4",
+    videoPlaylist: [
+      "/assets/aistudio/steam_unlock_part1.mp4",
+      "/assets/aistudio/steam_unlock_part2.mp4",
+      "/assets/aistudio/steam_unlock_part3.mp4"
+    ],
     includedItems: [
-      "27,000 games",
-      "Steam Unlock Feature",
+      "Unlimited Steam Unlock Feature",
       "Lifetime access",
-      "Access to website channels and the Sites section",
-      "Access to the website’s game ID and password section",
-      "Lifetime access to the available ID and password listings",
       "Setup assistance",
       "Personal customer support"
     ],
-    category: "Mega Vault",
-    badge: "MEGA VALUE",
-    featured: true,
-    active: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
-  },
-  {
-    id: "bundle-ultimate-gaming",
-    title: "ULTIMATE GAMING BUNDLE",
-    price: 999,
-    originalPrice: 4999,
-    gameCount: 60000,
-    shortDescription: "Apex 60,000 games vault + Steam Unlock + VIP Channels + Game ID/Password Listings & White-Glove Support.",
-    fullDescription: "GAMERS PLANET ULTIMATE GAMING BUNDLE\n• 60,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Complete setup assistance\n• Personal customer support\n\nThe apex collection from GAMERS PLANET. An immense library of 60,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password section with lifetime listing access, complete setup assistance, and dedicated personal customer support.",
-    coverImage: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop",
-    videoPreview: "/assets/aistudio/60000_games_vip_bundle_01c8da79.mp4",
-    includedItems: [
-      "60,000 games",
-      "Steam Unlock Feature",
-      "Lifetime access",
-      "Access to website channels and the Sites section",
-      "Access to the website’s game ID and password section",
-      "Lifetime access to the available ID and password listings",
-      "Complete setup assistance",
-      "Personal customer support"
-    ],
-    category: "Ultimate Vault",
-    badge: "ULTIMATE BUNDLE",
+    category: "VIP Unlimited",
+    badge: "VIP UNLOCK",
     featured: true,
     active: true,
     createdAt: new Date().toISOString(),
@@ -489,8 +461,10 @@ class DatabaseService {
         const data = d.data() as Bundle;
         remoteBundles.push({ ...data, id: d.id });
       });
-      // Maintain natural tier order (price ascending: 399, 449, 699, 799, 999)
-      remoteBundles.sort((a, b) => a.price - b.price);
+      // Maintain number-wise tier order (40 -> 50 -> 100 -> 1000 -> Unlimited Steam)
+      const sortedRemoteBundles = sortBundlesNumberWise(remoteBundles);
+      remoteBundles.length = 0;
+      remoteBundles.push(...sortedRemoteBundles);
 
       // 2. Fetch Channels
       const channelsSnap = await this.fbFs.getDocs(this.fbFs.collection(this.firestore, 'channels'));
@@ -723,6 +697,12 @@ class DatabaseService {
     return { ...publicFields };
   }
 
+  private bumpDataVersion(): void {
+    this.db.settings.version = (this.db.settings.version || 1) + 1;
+    this.db.settings.lastUpdated = new Date().toISOString();
+    this.persistToFirestore('settings', 'site_settings', this.db.settings);
+  }
+
   public updateSettings(updates: Partial<SiteSettings>): SiteSettings {
     const currentVersion = this.db.settings.version || 1;
     const newVersion = currentVersion + 1;
@@ -747,7 +727,7 @@ class DatabaseService {
     const currentVersion = (this.db.settings.version || 1) + 1;
     const lastUpdated = new Date().toISOString();
 
-    // 1. Update settings if provided
+    // 1. Update settings (always persist version & timestamp to Firestore as well)
     if (payload.settingsUpdates && Object.keys(payload.settingsUpdates).length > 0) {
       this.db.settings = {
         ...this.db.settings,
@@ -755,11 +735,11 @@ class DatabaseService {
         version: currentVersion,
         lastUpdated
       };
-      this.persistToFirestore('settings', 'site_settings', this.db.settings);
     } else {
       this.db.settings.version = currentVersion;
       this.db.settings.lastUpdated = lastUpdated;
     }
+    this.persistToFirestore('settings', 'site_settings', this.db.settings);
 
     // 2. Update bundles if provided
     if (Array.isArray(payload.bundleUpdates)) {
@@ -810,6 +790,7 @@ class DatabaseService {
       updatedAt: new Date().toISOString()
     };
     this.db.bundles.unshift(newBundle);
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('bundles', newBundle.id, newBundle);
     return newBundle;
@@ -826,6 +807,7 @@ class DatabaseService {
       updatedAt: new Date().toISOString()
     };
     const updated = this.db.bundles[index];
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('bundles', id, updated);
     return updated;
@@ -835,6 +817,7 @@ class DatabaseService {
     const initialLen = this.db.bundles.length;
     this.db.bundles = this.db.bundles.filter(b => b.id !== id);
     if (this.db.bundles.length !== initialLen) {
+      this.bumpDataVersion();
       this.saveLocalDatabase();
       this.deleteFromFirestore('bundles', id);
       return true;
@@ -946,6 +929,7 @@ class DatabaseService {
       createdAt: new Date().toISOString()
     };
     this.db.reviews.unshift(newReview);
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('reviews', newReview.id, newReview);
     return newReview;
@@ -965,6 +949,7 @@ class DatabaseService {
       this.persistToFirestore('reviews', rev.id, rev);
     }
     this.db.reviews = [...created, ...this.db.reviews];
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     return created;
   }
@@ -980,6 +965,7 @@ class DatabaseService {
       id // preserve ID
     };
     const updated = this.db.reviews[index];
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('reviews', id, updated);
     return updated;
@@ -990,6 +976,7 @@ class DatabaseService {
     const initialLen = this.db.reviews.length;
     this.db.reviews = this.db.reviews.filter(r => r.id !== id);
     if (this.db.reviews.length !== initialLen) {
+      this.bumpDataVersion();
       this.saveLocalDatabase();
       this.deleteFromFirestore('reviews', id);
       return true;
@@ -1020,6 +1007,7 @@ class DatabaseService {
     }
 
     this.db.reviews = reordered;
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     return this.getReviews(true);
   }
@@ -1077,6 +1065,7 @@ class DatabaseService {
     };
     if (!this.db.channels) this.db.channels = [];
     this.db.channels.push(newChan);
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('channels', newChan.id, newChan);
     return newChan;
@@ -1094,6 +1083,7 @@ class DatabaseService {
       updatedAt: new Date().toISOString()
     };
     const updated = this.db.channels[index];
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     this.persistToFirestore('channels', id, updated);
     return updated;
@@ -1104,6 +1094,7 @@ class DatabaseService {
     const initialLen = this.db.channels.length;
     this.db.channels = this.db.channels.filter(c => c.id !== id);
     if (this.db.channels.length !== initialLen) {
+      this.bumpDataVersion();
       this.saveLocalDatabase();
       this.deleteFromFirestore('channels', id);
       return true;
@@ -1134,6 +1125,7 @@ class DatabaseService {
     }
 
     this.db.channels = reordered;
+    this.bumpDataVersion();
     this.saveLocalDatabase();
     return this.getChannels(true);
   }

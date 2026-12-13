@@ -80,11 +80,7 @@ export const ReviewGallery: React.FC<ReviewGalleryProps> = ({
   };
 
   return (
-    <section id="reviews" className="py-24 bg-[#07090e]/80 border-t border-b border-white/5 relative overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-amber-500/5 blur-[160px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[300px] bg-emerald-500/5 blur-[140px] pointer-events-none rounded-full" />
-
+    <section id="reviews" className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -216,7 +212,7 @@ export const ReviewGallery: React.FC<ReviewGalleryProps> = ({
               return (
                 <div
                   key={review.id || idx}
-                  className="bg-[#090d18]/90 rounded-xl sm:rounded-2xl p-4 sm:p-5 flex flex-col justify-between border border-white/5 hover:border-amber-500/30 transition-all duration-300 hover:-translate-y-0.5 shadow-md group relative"
+                  className="bg-[#072342]/86 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-5 flex flex-col justify-between border border-sky-200/20 hover:border-sky-300/50 transition-all duration-300 hover:-translate-y-0.5 shadow-lg group relative"
                 >
                   <div>
                     {/* User Header with Avatar & Details */}
@@ -412,11 +408,11 @@ export const ReviewGallery: React.FC<ReviewGalleryProps> = ({
       {/* Proof Media Lightbox Modal */}
       {activeProofMedia && (
         <div 
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in"
+          className="fixed inset-0 z-50 bg-[#03152a]/92 backdrop-blur-xl flex items-center justify-center p-4 animate-in fade-in"
           onClick={() => setActiveProofMedia(null)}
         >
           <div 
-            className="relative max-w-4xl w-full max-h-[90vh] bg-[#0b0e18] rounded-3xl border border-white/20 p-4 sm:p-6 flex flex-col shadow-2xl"
+            className="relative max-w-4xl w-full max-h-[90vh] bg-[#072241] rounded-3xl border border-sky-200/25 p-4 sm:p-6 flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">

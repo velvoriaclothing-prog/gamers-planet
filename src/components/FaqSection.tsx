@@ -35,8 +35,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
       a: 'If you only want specific titles instead of a full vault, you can add 1 game (₹120), 2 games (₹199), 3 games (₹249), or 5 games (₹349) directly to your personal Steam account, keeping your personal username, trophies, and profile. Or get ready-to-play pre-activated Steam credentials for just ₹80.'
     },
     {
-      q: 'What is included in the Steam Unlock and Full Unlock Bundles?',
-      a: 'The Steam Unlock Bundle gives you full Steam Unlock features with lifetime validity and personal support. The Full Unlock Bundle includes 1,000 games, Steam Unlock, website VIP channels and Sites section access, plus lifetime game ID and password listings.'
+      q: 'What is included in the Unlimited Steam and Full Unlock Bundles?',
+      a: 'The Unlimited Steam Bundle gives you full Steam Unlock features with lifetime validity and personal support. The Full Unlock Bundle includes 1,000 games, Steam Unlock, website VIP channels and Sites section access, plus lifetime game ID and password listings.'
     },
     {
       q: 'Can I request specific games that are not in the existing bundles?',
@@ -47,7 +47,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
   return (
     <section id="faq" className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-300 mb-2">
           <HelpCircle className="w-4 h-4" />
           <span>{t('nav.faq', 'Got Questions?')}</span>
         </div>
@@ -62,7 +62,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
           return (
             <div
               key={idx}
-              className="glass-card rounded-2xl overflow-hidden border border-white/5 transition-colors"
+              className="glass-card rounded-2xl overflow-hidden border border-sky-200/20 transition-colors"
             >
               <button
                 type="button"
@@ -73,14 +73,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ settings }) => {
                   {faq.q}
                 </span>
                 <ChevronDown
-                  className={`w-5 h-5 text-amber-400 shrink-0 transition-transform duration-300 ${
+                  className={`w-5 h-5 text-sky-300 shrink-0 transition-transform duration-300 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 animate-in fade-in duration-200">
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-sky-100/80 leading-relaxed border-t border-sky-200/15 animate-in fade-in duration-200">
                   {faq.a}
                 </div>
               )}

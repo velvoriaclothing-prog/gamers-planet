@@ -7,7 +7,7 @@ export interface ThemeConfig {
   id: ThemeId;
   name: string;
   tagline: string;
-  primaryColor: string; // e.g. #f59e0b
+  primaryColor: string;
   secondaryColor: string;
   accentClass: string;
   glowColor: string;
@@ -18,47 +18,47 @@ export interface ThemeConfig {
 export const THEMES: Record<ThemeId, ThemeConfig> = {
   'obsidian-gold': {
     id: 'obsidian-gold',
-    name: 'Christmas Frost',
-    tagline: '❄️ Christmas Mega Sale • Flat 50% Off Winter Obsidian',
-    primaryColor: '#dc2626',
-    secondaryColor: '#10b981',
-    accentClass: 'red',
-    glowColor: 'rgba(220, 38, 38, 0.35)',
-    bgBase: '#09090b',
-    cardBase: 'rgba(18, 18, 22, 0.94)',
+    name: 'Summer Blue Snow',
+    tagline: '❄️ Summer Blue Ocean & Snowy Frost • Flat 50% OFF',
+    primaryColor: '#38bdf8',
+    secondaryColor: '#e0f2fe',
+    accentClass: 'sky',
+    glowColor: 'rgba(56, 189, 248, 0.4)',
+    bgBase: '#05213e',
+    cardBase: 'rgba(7, 34, 64, 0.85)',
   },
   'cyber-emerald': {
     id: 'cyber-emerald',
     name: 'Cyber Emerald',
-    tagline: 'Matrix High-Performance Neon & Dark Carbon',
+    tagline: 'Matrix High-Performance Neon & Arctic Blue',
     primaryColor: '#10b981',
-    secondaryColor: '#059669',
+    secondaryColor: '#38bdf8',
     accentClass: 'emerald',
     glowColor: 'rgba(16, 185, 129, 0.35)',
-    bgBase: '#030a08',
-    cardBase: 'rgba(6, 20, 16, 0.92)',
+    bgBase: '#05213e',
+    cardBase: 'rgba(7, 34, 64, 0.85)',
   },
   'cosmic-sapphire': {
     id: 'cosmic-sapphire',
     name: 'Cosmic Sapphire',
-    tagline: 'Deep Space Nebula & Cyber Titanium',
+    tagline: 'Deep Azure Horizon & Cyber Frost',
     primaryColor: '#0ea5e9',
-    secondaryColor: '#0284c7',
+    secondaryColor: '#7dd3fc',
     accentClass: 'sky',
-    glowColor: 'rgba(14, 165, 233, 0.35)',
-    bgBase: '#040714',
-    cardBase: 'rgba(7, 16, 34, 0.92)',
+    glowColor: 'rgba(14, 165, 233, 0.4)',
+    bgBase: '#041b36',
+    cardBase: 'rgba(7, 30, 58, 0.88)',
   },
   'crimson-titan': {
     id: 'crimson-titan',
-    name: 'Crimson Titan',
-    tagline: 'Volcanic Dark Matter & Ruby Laser',
-    primaryColor: '#f43f5e',
-    secondaryColor: '#e11d48',
-    accentClass: 'rose',
-    glowColor: 'rgba(244, 63, 94, 0.35)',
-    bgBase: '#0b0407',
-    cardBase: 'rgba(24, 8, 14, 0.92)',
+    name: 'Arctic Cobalt',
+    tagline: 'Sunlit Summer Cobalt & Snowfall',
+    primaryColor: '#38bdf8',
+    secondaryColor: '#0284c7',
+    accentClass: 'sky',
+    glowColor: 'rgba(56, 189, 248, 0.38)',
+    bgBase: '#051e3a',
+    cardBase: 'rgba(8, 34, 64, 0.86)',
   },
 };
 

@@ -19,11 +19,11 @@ export const AdminBundles: React.FC<AdminBundlesProps> = ({
   const [isNew, setIsNew] = useState(false);
   const [deleteCandidate, setDeleteCandidate] = useState<Bundle | null>(null);
   const [saving, setSaving] = useState(false);
-  const [uploadingMedia, setUploadingMedia] = useState<'cover' | 'video' | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Form fields helper
   const handleOpenNew = () => {
+    setStatusMessage(null);
     setIsNew(true);
     setEditingBundle({
       title: '',
@@ -42,28 +42,9 @@ export const AdminBundles: React.FC<AdminBundlesProps> = ({
   };
 
   const handleOpenEdit = (bundle: Bundle) => {
+    setStatusMessage(null);
     setIsNew(false);
     setEditingBundle({ ...bundle });
-  };
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: 'cover' | 'video') => {
-    const file = e.target.files?.[0];
-    if (!file || !editingBundle) return;
-
-    setUploadingMedia(type);
-    try {
-      const res = await api.uploadBundleFile(file);
-      if (type === 'cover') {
-        setEditingBundle((prev) => ({ ...prev!, coverImage: res.fileUrl }));
-      } else {
-        setEditingBundle((prev) => ({ ...prev!, videoPreview: res.fileUrl }));
-      }
-      setStatusMessage({ type: 'success', text: `Uploaded ${file.name} successfully!` });
-    } catch (err: any) {
-      setStatusMessage({ type: 'error', text: err.message || 'File upload failed' });
-    } finally {
-      setUploadingMedia(null);
-    }
   };
 
   const getPlaylistParts = (): string[] => {
@@ -123,8 +104,8 @@ export const AdminBundles: React.FC<AdminBundlesProps> = ({
     const playlistParts = getPlaylistParts().map((u) => u.trim()).filter(Boolean);
     const bundleToSave = {
       ...editingBundle,
-      videoPlaylist: playlistParts.length > 0 ? playlistParts : undefined,
-      videoPreview: playlistParts[0] || editingBundle.videoPreview || '',
+      videoPlaylist: playlistParts,
+      videoPreview: playlistParts[0] || '',
     };
 
     setSaving(true);
@@ -228,7 +209,7 @@ export const AdminBundles: React.FC<AdminBundlesProps> = ({
                 )}
               </div>
               <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[11px] text-amber-400 font-bold">
-                ₹{bundle.price}
+                {bundle.price > 0 ? `₹${bundle.price}` : `${bundle.gameCount} Games List`}
               </div>
             </div>
 
@@ -342,7 +323,12 @@ export const AdminBundles: React.FC<AdminBundlesProps> = ({
                     type="number"
                     min="0"
                     value={editingBundle.originalPrice ?? ''}
-                    onChange={(e) => setEditingBundle({ ...editingBundle, originalPrice: Number(e.target.value) })}
+                    onChange={(e) =>
+                      setEditingBundle({
+                        ...editingBundle,
+                        originalPrice: e.target.value ? Number(e.target.value) : undefined
+                      })
+                    }
                     className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm text-white"
                   />
                 </div>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom';
 import { Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
 import { Bundle, ReviewScreenshot, SiteSettings, Channel } from './types/index.js';
@@ -33,7 +33,6 @@ import { SingleBundlePage } from './pages/SingleBundlePage.js';
 import { ChannelsPage } from './pages/ChannelsPage.js';
 import { ReviewsPage } from './pages/ReviewsPage.js';
 import { FaqPage } from './pages/FaqPage.js';
-import { GameFixesPage } from './pages/GameFixesPage.js';
 
 interface StorefrontProps {
   bundles: Bundle[];
@@ -66,26 +65,34 @@ const Storefront: React.FC<StorefrontProps> = ({
   const effectiveSettings = getEffectiveSettings();
   const effectiveBundles = getEffectiveBundles(bundles);
   const [searchParams] = useSearchParams();
+  const handledDeepLinkRef = useRef<string | null>(null);
 
-  // Support ?bundle=<id> or ?b=<id> deep linking with modal auto-open
+  // Support ?bundle=<id> or ?b=<id> deep linking with one-time modal auto-open
   useEffect(() => {
     const bundleQuery = searchParams.get('bundle') || searchParams.get('b');
-    if (bundleQuery && effectiveBundles.length > 0) {
-      const cleanParam = bundleQuery.toLowerCase().trim();
+    if (!bundleQuery) {
+      handledDeepLinkRef.current = null;
+      return;
+    }
+    const cleanParam = bundleQuery.toLowerCase().trim();
+    if (handledDeepLinkRef.current === cleanParam) return;
+
+    if (effectiveBundles.length > 0) {
       const match = effectiveBundles.find(
         (b) =>
           b.id.toLowerCase() === cleanParam ||
           b.id.toLowerCase().replace(/^bundle-/, '') === cleanParam.replace(/^bundle-/, '')
       );
       if (match) {
+        handledDeepLinkRef.current = cleanParam;
         onSelectBundle(match);
       }
     }
   }, [searchParams, effectiveBundles, onSelectBundle]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col selection:bg-red-600 selection:text-white pb-16 lg:pb-0 relative">
-      {/* Dynamic Themed Live Wallpaper with Contrast Scrim (100% text & bundle visibility) */}
+    <div className="min-h-screen bg-[#041a33] text-sky-50 flex flex-col selection:bg-sky-400 selection:text-slate-950 pb-16 lg:pb-0 relative">
+      {/* Dynamic Summer-Blue Snowy Game-Card Live Wallpaper */}
       <LiveWallpaper />
 
       {/* Auto scroll to top on page navigation */}
@@ -150,11 +157,8 @@ const Storefront: React.FC<StorefrontProps> = ({
             }
           />
 
-          {/* 2.5. Game Fixes Directory */}
-          <Route
-            path="/game-fixes"
-            element={<GameFixesPage />}
-          />
+          {/* Legacy /game-fixes URLs redirect cleanly to Bundles */}
+          <Route path="/game-fixes" element={<Navigate to="/bundles" replace />} />
 
           {/* 3. Dedicated Shareable Single Bundle Page with Video Walkthrough */}
           <Route
@@ -369,9 +373,9 @@ export default function App() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#050608] flex flex-col items-center justify-center text-slate-200">
-        <Loader2 className="w-10 h-10 animate-spin text-amber-500 mb-4" />
-        <p className="text-sm font-semibold tracking-wider font-gaming uppercase text-amber-400">
+      <div className="min-h-screen bg-[#051d38] flex flex-col items-center justify-center text-sky-100">
+        <Loader2 className="w-10 h-10 animate-spin text-sky-400 mb-4" />
+        <p className="text-sm font-semibold tracking-wider font-gaming uppercase text-sky-300">
           Loading Gamers Planet Vault...
         </p>
       </div>
@@ -381,14 +385,14 @@ export default function App() {
   // Fatal Error state
   if (error && bundles.length === 0) {
     return (
-      <div className="min-h-screen bg-[#050608] flex flex-col items-center justify-center p-4 text-center">
-        <div className="glass-panel p-8 rounded-3xl max-w-md w-full border border-red-500/30">
-          <AlertTriangle className="w-12 h-12 text-red-400 mx-auto mb-4" />
+      <div className="min-h-screen bg-[#051d38] flex flex-col items-center justify-center p-4 text-center">
+        <div className="glass-panel p-8 rounded-3xl max-w-md w-full border border-sky-300/30">
+          <AlertTriangle className="w-12 h-12 text-amber-400 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-white font-gaming mb-2">Vault Connection Notice</h2>
-          <p className="text-xs text-slate-300 mb-6">{error}</p>
+          <p className="text-xs text-sky-100/80 mb-6">{error}</p>
           <button
             onClick={loadData}
-            className="px-6 py-2.5 rounded-xl bg-amber-500 text-black font-bold text-xs flex items-center gap-2 mx-auto cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs flex items-center gap-2 mx-auto cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Retry Connection</span>
@@ -433,7 +437,7 @@ export default function App() {
             onOpenAdminDashboard={() => setShowAdminDashboard(true)}
             onLogout={handleLogout}
             selectedBundle={selectedBundle}
-            onSelectBundle={(bundle) => setSelectedBundle(bundle)}
+            onSelectBundle={setSelectedBundle}
             showAdminLogin={showAdminLogin}
             onCloseAdminLogin={() => setShowAdminLogin(false)}
             onLoginSuccess={handleLoginSuccess}

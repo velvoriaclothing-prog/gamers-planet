@@ -20,6 +20,18 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [lockoutSeconds, setLockoutSeconds] = useState<number>(0);
   const [remainingAttempts, setRemainingAttempts] = useState<number | null>(null);
 
+  // Reset stale input/errors when modal opens or closes
+  useEffect(() => {
+    if (!isOpen) {
+      setCode('');
+      setShowCode(false);
+      setErrorMsg(null);
+      setRemainingAttempts(null);
+    } else {
+      setErrorMsg(null);
+    }
+  }, [isOpen]);
+
   // Handle countdown if locked out
   useEffect(() => {
     let timer: NodeJS.Timeout;

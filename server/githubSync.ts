@@ -146,9 +146,10 @@ export async function uploadFileToGitHub(
   }
 
   const branch = config.branch?.trim() || 'main';
-  const folder = (config.folder || 'uploads').replace(/^\/+|\/+$/g, '');
-  const cleanTarget = targetRelativePath.replace(/^\/+/, '');
-  const fullPathInRepo = `${folder}/${cleanTarget}`;
+  const folder = (config.folder || 'uploads').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  const cleanTarget = targetRelativePath.replace(/\\/g, '/').replace(/^\/+/, '');
+  const fullPathInRepo = folder ? `${folder}/${cleanTarget}` : cleanTarget;
+  const encodedRepoPath = fullPathInRepo.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/');
 
   try {
     const fileBuffer = fs.readFileSync(localFilePath);
@@ -157,7 +158,7 @@ export async function uploadFileToGitHub(
 
     // Check if file already exists in repo to obtain its sha for updating
     let existingSha: string | undefined;
-    const checkUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${fullPathInRepo}?ref=${branch}`;
+    const checkUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${encodedRepoPath}?ref=${encodeURIComponent(branch)}`;
     try {
       const checkRes = await fetch(checkUrl, {
         headers: {
@@ -175,7 +176,7 @@ export async function uploadFileToGitHub(
     }
 
     // Commit file via GitHub API
-    const putUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${fullPathInRepo}`;
+    const putUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/contents/${encodedRepoPath}`;
     const payload: any = {
       message: `Upload media asset: ${filename} via Gamers Planet Admin`,
       content: base64Content,
@@ -206,8 +207,8 @@ export async function uploadFileToGitHub(
     }
 
     const putData = await putRes.json() as any;
-    const rawUrl = `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${branch}/${fullPathInRepo}`;
-    const cdnUrl = `https://cdn.jsdelivr.net/gh/${parsed.owner}/${parsed.repo}@${branch}/${fullPathInRepo}`;
+    const rawUrl = `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${branch}/${encodedRepoPath}`;
+    const cdnUrl = `https://cdn.jsdelivr.net/gh/${parsed.owner}/${parsed.repo}@${branch}/${encodedRepoPath}`;
 
     return {
       success: true,

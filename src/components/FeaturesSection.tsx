@@ -38,7 +38,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ settings }) =>
   return (
     <section id="features" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2 font-gaming">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-sky-300 mb-2 font-gaming">
           {t('features.eyebrow', 'Why Thousands of Gamers Choose Us')}
         </h2>
         <h3 className="text-3xl sm:text-4xl font-extrabold text-white font-gaming tracking-tight [text-wrap:balance]">
@@ -52,16 +52,16 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ settings }) =>
           return (
             <div
               key={idx}
-              className="bg-[#080d1a]/85 backdrop-blur-xl p-6 rounded-2xl flex flex-col justify-between border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 shadow-xl"
+              className="bg-[#072342]/86 backdrop-blur-xl p-6 rounded-2xl flex flex-col justify-between border border-sky-200/20 hover:border-sky-300/50 transition-all duration-300 shadow-xl"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center text-sky-300 mb-5">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h4 className="text-lg font-bold text-white font-gaming mb-2">
                   {feat.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-sky-100/75 leading-relaxed font-normal">
                   {feat.description}
                 </p>
               </div>

@@ -136,11 +136,7 @@ export const ChannelsSection: React.FC<ChannelsSectionProps> = ({
   }
 
   return (
-    <section id="channels" className="py-24 relative overflow-hidden bg-[#06080e]/90 border-t border-b border-white/5">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[300px] bg-cyan-500/5 blur-[150px] pointer-events-none rounded-full" />
-      <div className="absolute top-1/2 right-1/4 w-[500px] h-[300px] bg-indigo-500/5 blur-[150px] pointer-events-none rounded-full" />
-
+    <section id="channels" className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {!isUnlocked ? (
@@ -150,22 +146,22 @@ export const ChannelsSection: React.FC<ChannelsSectionProps> = ({
           <div className="max-w-md mx-auto text-center">
             
             {/* Lock Icon Header */}
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto mb-6 shadow-[0_0_25px_rgba(245,158,11,0.25)]">
-              <Lock className="w-8 h-8 text-amber-400" />
+            <div className="w-16 h-16 rounded-2xl bg-sky-400/20 border border-sky-300/40 flex items-center justify-center text-sky-300 mx-auto mb-6 shadow-[0_0_25px_rgba(56,189,248,0.28)]">
+              <Lock className="w-8 h-8 text-sky-300" />
             </div>
 
             {/* Heading & Instructions */}
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-gaming tracking-wide mb-3">
               {t('channels.title', 'Exclusive Channels & Websites')}
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
+            <p className="text-sm sm:text-base text-sky-100/80 leading-relaxed mb-8">
               {t('channels.subtitle', 'Enter your password to access our exclusive Telegram channels, Discord servers, and official resource websites.')}
             </p>
 
             {/* Error & Lockout Alert */}
             {errorMsg && (
-              <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs sm:text-sm flex items-start gap-3 text-left animate-in fade-in">
-                <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              <div className="mb-6 p-4 rounded-xl bg-red-500/15 border border-red-400/40 text-red-100 text-xs sm:text-sm flex items-start gap-3 text-left animate-in fade-in">
+                <AlertTriangle className="w-5 h-5 text-red-300 shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <span>{errorMsg}</span>
                   {remainingAttempts !== null && lockoutSeconds === 0 && (
@@ -182,49 +178,61 @@ export const ChannelsSection: React.FC<ChannelsSectionProps> = ({
               </div>
             )}
 
-            {/* Password Entry Form */}
-            <form onSubmit={handleUnlock} className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 shadow-2xl">
-              <div className="mb-5 text-left">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2 font-gaming">
-                  {t('channels.enter_code', 'Access Password')}
-                </label>
-                <div className="relative">
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    disabled={loading || lockoutSeconds > 0}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter access password..."
-                    className="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500 focus:outline-none"
-                    autoComplete="off"
-                  />
-                </div>
+            {/* Password Entry Form with RDR2 Header Banner */}
+            <form onSubmit={handleUnlock} className="glass-panel rounded-3xl border border-sky-200/25 shadow-2xl overflow-hidden">
+              <div className="relative h-24 overflow-hidden bg-[#04182e]">
+                <img
+                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+                  alt="Red Dead Redemption 2"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover opacity-80"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#072241] via-[#072241]/40 to-transparent" />
               </div>
 
-              <button
-                type="submit"
-                disabled={loading || lockoutSeconds > 0 || !password.trim()}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.35)] transition-all cursor-pointer font-gaming tracking-wide"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-black" />
-                    <span>Verifying Access...</span>
-                  </>
-                ) : lockoutSeconds > 0 ? (
-                  <span>Locked ({lockoutSeconds}s)</span>
-                ) : (
-                  <>
-                    <Unlock className="w-4 h-4 text-black" />
-                    <span>{t('channels.unlock_btn', 'Unlock Access')}</span>
-                  </>
-                )}
-              </button>
+              <div className="p-6 sm:p-8 pt-4">
+                <div className="mb-5 text-left">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2 font-gaming">
+                    {t('channels.enter_code', 'Access Password')}
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="password"
+                      required
+                      value={password}
+                      disabled={loading || lockoutSeconds > 0}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter access password..."
+                      className="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-sky-200/50 focus:outline-none"
+                      autoComplete="off"
+                    />
+                  </div>
+                </div>
 
-              <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-center gap-2 text-xs text-slate-400">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Encrypted Community Access</span>
+                <button
+                  type="submit"
+                  disabled={loading || lockoutSeconds > 0 || !password.trim()}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 hover:from-sky-300 hover:to-cyan-400 disabled:opacity-50 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(56,189,248,0.35)] transition-all cursor-pointer font-gaming tracking-wide"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                      <span>Verifying Access...</span>
+                    </>
+                  ) : lockoutSeconds > 0 ? (
+                    <span>Locked ({lockoutSeconds}s)</span>
+                  ) : (
+                    <>
+                      <Unlock className="w-4 h-4 text-slate-950" />
+                      <span>{t('channels.unlock_btn', 'Unlock Access')}</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="mt-4 pt-4 border-t border-sky-200/15 flex items-center justify-center gap-2 text-xs text-sky-100/75">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span>Encrypted Community Access</span>
+                </div>
               </div>
             </form>
 
@@ -380,44 +388,40 @@ export const ChannelsSection: React.FC<ChannelsSectionProps> = ({
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative aspect-[16/9] max-h-44 bg-slate-950 overflow-hidden block group/thumb cursor-pointer"
+                        className="relative aspect-[16/9] max-h-44 bg-[#04182e] overflow-hidden block group/thumb cursor-pointer"
                         title={`Click to open ${chan.name}`}
                       >
                         {chan.thumbnailUrl ? (
                           <img
                             src={chan.thumbnailUrl}
                             alt={chan.name}
+                            referrerPolicy="no-referrer"
                             className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-500"
                             onError={(e) => {
                               (e.currentTarget as HTMLImageElement).src =
                                 isTelegram
-                                  ? 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop'
+                                  ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg'
                                   : isDiscord
-                                  ? 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop'
-                                  : 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600&auto=format&fit=crop';
+                                  ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg'
+                                  : 'https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg';
                             }}
                           />
                         ) : (
-                          <div
-                            className={`w-full h-full flex items-center justify-center ${
+                          <img
+                            src={
                               isTelegram
-                                ? 'bg-gradient-to-br from-sky-950/80 via-slate-900 to-black'
+                                ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg'
                                 : isDiscord
-                                ? 'bg-gradient-to-br from-indigo-950/80 via-slate-900 to-black'
-                                : 'bg-gradient-to-br from-emerald-950/80 via-slate-900 to-black'
-                            }`}
-                          >
-                            {isTelegram ? (
-                              <Send className="w-16 h-16 text-sky-400/40" />
-                            ) : isDiscord ? (
-                              <MessageSquare className="w-16 h-16 text-indigo-400/40" />
-                            ) : (
-                              <Globe className="w-16 h-16 text-emerald-400/40" />
-                            )}
-                          </div>
+                                ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg'
+                                : 'https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg'
+                            }
+                            alt={chan.name}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-500 opacity-85"
+                          />
                         )}
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e121e] via-transparent to-black/30" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#072342] via-transparent to-[#04182e]/35" />
 
                         {/* Platform Badge */}
                         <div

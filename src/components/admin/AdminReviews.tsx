@@ -76,8 +76,10 @@ export const AdminReviews: React.FC<AdminReviewsProps> = ({ reviews, onRefresh }
     }
   };
 
-  // Reorder reviews
-  const moveReview = async (index: number, direction: 'up' | 'down') => {
+  // Reorder reviews by review ID (safe against search filtering)
+  const moveReview = async (reviewId: string, direction: 'up' | 'down') => {
+    const index = reviews.findIndex(r => r.id === reviewId);
+    if (index === -1) return;
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= reviews.length) return;
 
@@ -145,6 +147,8 @@ export const AdminReviews: React.FC<AdminReviewsProps> = ({ reviews, onRefresh }
         title: editingReview.title,
         note: editingReview.note,
         rating: editingReview.rating,
+        imageUrl: editingReview.imageUrl || '',
+        hidden: editingReview.hidden,
       });
       setEditingReview(null);
       setStatusMessage({ type: 'success', text: 'Review updated successfully.' });
@@ -288,17 +292,17 @@ export const AdminReviews: React.FC<AdminReviewsProps> = ({ reviews, onRefresh }
                   {/* Order controls */}
                   <div className="flex items-center gap-1">
                     <button
-                      onClick={() => moveReview(idx, 'up')}
-                      disabled={idx === 0}
-                      title="Move Up"
+                      onClick={() => moveReview(review.id, 'up')}
+                      disabled={Boolean(searchQuery.trim()) || idx === 0}
+                      title={searchQuery.trim() ? 'Clear search to reorder' : 'Move Up'}
                       className="p-1 rounded bg-white/5 hover:bg-white/10 disabled:opacity-30 text-slate-300 cursor-pointer"
                     >
                       <ArrowUp className="w-3 h-3" />
                     </button>
                     <button
-                      onClick={() => moveReview(idx, 'down')}
-                      disabled={idx === reviews.length - 1}
-                      title="Move Down"
+                      onClick={() => moveReview(review.id, 'down')}
+                      disabled={Boolean(searchQuery.trim()) || idx === filteredReviews.length - 1}
+                      title={searchQuery.trim() ? 'Clear search to reorder' : 'Move Down'}
                       className="p-1 rounded bg-white/5 hover:bg-white/10 disabled:opacity-30 text-slate-300 cursor-pointer"
                     >
                       <ArrowDown className="w-3 h-3" />
@@ -436,7 +440,7 @@ export const AdminReviews: React.FC<AdminReviewsProps> = ({ reviews, onRefresh }
                   type="text"
                   value={newReview.title || ''}
                   onChange={(e) => setNewReview({ ...newReview, title: e.target.value })}
-                  placeholder="e.g. Delivered in 3 mins on Instagram DM! Smooth gameplay"
+                  placeholder="e.g. Delivered in 3 mins on WhatsApp! Smooth gameplay"
                   className="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm text-white"
                 />
               </div>

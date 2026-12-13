@@ -15,7 +15,7 @@ const RECENT_ORDERS: RecentOrder[] = [
     id: 'ord-1',
     customerName: 'Aman S.',
     city: 'New Delhi',
-    item: 'Steam Unlock Bundle (Personal Steam Access)',
+    item: 'Unlimited Steam Bundle (Personal Steam Access)',
     price: 449,
     timeAgo: '2m ago'
   },
@@ -63,7 +63,7 @@ const RECENT_ORDERS: RecentOrder[] = [
     id: 'ord-5',
     customerName: 'Sneha K.',
     city: 'Kolkata',
-    item: 'Steam Unlock Bundle',
+    item: 'Unlimited Steam Bundle',
     price: 449,
     timeAgo: '18m ago'
   },
@@ -87,8 +87,8 @@ const RECENT_ORDERS: RecentOrder[] = [
     id: 'ord-8',
     customerName: 'Manish T.',
     city: 'Jaipur',
-    item: 'Mega Gaming Bundle (27,000 Games)',
-    price: 799,
+    item: '40 Games Bundle',
+    price: 299,
     timeAgo: '35m ago'
   }
 ];

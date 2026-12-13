@@ -60,6 +60,11 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
 
   const contentType = res.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
+    if (res.status === 413) {
+      const err = new Error('File exceeds serverless upload limit (~4.5MB). Please upload a smaller file under 4MB or paste a direct media URL.') as Error & { status?: number };
+      err.status = 413;
+      throw err;
+    }
     const err = new Error(`Unexpected response from ${endpoint} (status ${res.status})`) as Error & { status?: number };
     err.status = res.status;
     throw err;

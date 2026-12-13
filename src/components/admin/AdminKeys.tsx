@@ -20,14 +20,23 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
   const [genBundleId, setGenBundleId] = useState<string>(bundles[0]?.id || '');
   const [genCount, setGenCount] = useState<number>(5);
   const [genPrefix, setGenPrefix] = useState<string>('VAULT');
+  const [deleteCandidate, setDeleteCandidate] = useState<GameKey | null>(null);
+  const [statusError, setStatusError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!genBundleId && bundles.length > 0) {
+      setGenBundleId(bundles[0].id);
+    }
+  }, [bundles, genBundleId]);
 
   const fetchKeys = async () => {
     setLoading(true);
+    setStatusError(null);
     try {
       const data = await api.getKeys();
       setKeys(data);
-    } catch (err) {
-      console.error('Failed to load keys:', err);
+    } catch (err: any) {
+      setStatusError(err.message || 'Failed to load keys');
     } finally {
       setLoading(false);
     }
@@ -41,6 +50,7 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
     e.preventDefault();
     if (!genBundleId) return;
     setIsGenerating(true);
+    setStatusError(null);
     try {
       const selectedBundle = bundles.find(b => b.id === genBundleId);
       await api.batchGenerateKeys(
@@ -51,32 +61,36 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
       );
       setGenerateModalOpen(false);
       await fetchKeys();
-    } catch (err) {
-      console.error('Failed to generate keys:', err);
+    } catch (err: any) {
+      setStatusError(err.message || 'Failed to generate keys');
     } finally {
       setIsGenerating(false);
     }
   };
 
   const handleStatusChange = async (keyId: string, newStatus: KeyStatus) => {
+    setStatusError(null);
     try {
       await api.updateKey(keyId, {
         status: newStatus,
         usedAt: newStatus === 'used' ? new Date().toISOString() : undefined
       });
       setKeys(prev => prev.map(k => (k.id === keyId ? { ...k, status: newStatus } : k)));
-    } catch (err) {
-      console.error('Failed to update key status:', err);
+    } catch (err: any) {
+      setStatusError(err.message || 'Failed to update key status');
     }
   };
 
-  const handleDelete = async (keyId: string) => {
-    if (!window.confirm('Delete this key code permanently?')) return;
+  const confirmDelete = async () => {
+    if (!deleteCandidate) return;
+    setStatusError(null);
     try {
-      await api.deleteKey(keyId);
-      setKeys(prev => prev.filter(k => k.id !== keyId));
-    } catch (err) {
-      console.error('Failed to delete key:', err);
+      await api.deleteKey(deleteCandidate.id);
+      setKeys(prev => prev.filter(k => k.id !== deleteCandidate.id));
+      setDeleteCandidate(null);
+    } catch (err: any) {
+      setStatusError(err.message || 'Failed to delete key');
+      setDeleteCandidate(null);
     }
   };
 
@@ -103,7 +117,7 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
             Digital Game Keys & Access Codes
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Generate and manage persistent activation tokens stored securely in Firebase Firestore.
+            Generate and manage activation tokens and access codes for your game bundles.
           </p>
         </div>
 
@@ -118,7 +132,10 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
           </button>
 
           <button
-            onClick={() => setGenerateModalOpen(true)}
+            onClick={() => {
+              if (!genBundleId && bundles[0]?.id) setGenBundleId(bundles[0].id);
+              setGenerateModalOpen(true);
+            }}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black text-xs font-bold transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
@@ -126,6 +143,15 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
           </button>
         </div>
       </div>
+
+      {statusError && (
+        <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 flex items-center justify-between gap-3">
+          <span>{statusError}</span>
+          <button onClick={() => setStatusError(null)} className="text-red-300 hover:text-white cursor-pointer">
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -181,7 +207,7 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
             <Key className="w-8 h-8 text-slate-600 mx-auto" />
             <p className="text-sm font-medium">No digital keys found</p>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Generate keys for your bundles. They are saved in Firebase Firestore and persist across all Render deployments.
+              Generate keys for your bundles to track distribution and activation status.
             </p>
           </div>
         ) : (
@@ -224,7 +250,7 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
                   </select>
 
                   <button
-                    onClick={() => handleDelete(k.id)}
+                    onClick={() => setDeleteCandidate(k)}
                     className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                     title="Delete Key"
                   >
@@ -256,7 +282,7 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
                 >
                   {bundles.map(b => (
                     <option key={b.id} value={b.id}>
-                      {b.title} (₹{b.price})
+                      {b.title} {b.price > 0 ? `(₹${b.price})` : '(Games List)'}
                     </option>
                   ))}
                 </select>
@@ -302,6 +328,36 @@ export const AdminKeys: React.FC<AdminKeysProps> = ({ bundles }) => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Key Confirmation Modal */}
+      {deleteCandidate && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0" onClick={() => setDeleteCandidate(null)} />
+          <div className="relative z-10 bg-[#11141f] border border-red-500/30 rounded-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <XCircle className="w-10 h-10 text-red-400 mx-auto" />
+            <h4 className="text-base font-bold text-white font-gaming">Delete Key Code?</h4>
+            <p className="text-xs text-slate-300">
+              Permanently delete <span className="font-mono text-amber-400 font-bold">{deleteCandidate.code}</span>?
+            </p>
+            <div className="flex items-center justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setDeleteCandidate(null)}
+                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDelete}
+                className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold cursor-pointer"
+              >
+                Delete Key
+              </button>
+            </div>
           </div>
         </div>
       )}

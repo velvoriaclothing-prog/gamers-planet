@@ -36,25 +36,31 @@ export const BundleQuickEditModal: React.FC = () => {
     e.preventDefault();
     if (!activeEditBundle) return;
 
+    const trimmedVideo = videoPreview.trim();
+    const parsedPrice = Number.isFinite(Number(price)) && Number(price) >= 0 ? Number(price) : activeEditBundle.price;
+
     stageBundleChange(activeEditBundle.id, {
       title: title.trim(),
-      price: Number(price) || activeEditBundle.price,
+      price: parsedPrice,
       originalPrice: originalPrice ? Number(originalPrice) : undefined,
       badge: badge.trim() || undefined,
       gameCount: Number(gameCount) || 1,
       shortDescription: shortDescription.trim(),
       coverImage: coverImage.trim() || activeEditBundle.coverImage,
-      videoPreview: videoPreview.trim() || undefined,
-      videoPlaylist: videoPreview.includes('\n') || videoPreview.includes(',')
-        ? videoPreview.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean)
-        : activeEditBundle.videoPlaylist
+      videoPreview: trimmedVideo,
+      videoPlaylist: trimmedVideo
+        ? trimmedVideo.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean)
+        : []
     });
 
     closeBundleQuickEdit();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
+      onClick={closeBundleQuickEdit}
+    >
       <div 
         className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0a0f1d] border-2 border-amber-500/70 rounded-3xl p-6 shadow-2xl shadow-amber-500/10 text-white"
         onClick={(e) => e.stopPropagation()}
@@ -113,9 +119,9 @@ export const BundleQuickEditModal: React.FC = () => {
                 value={price}
                 onChange={(e) => setPrice(Number(e.target.value))}
                 className="w-full bg-[#050811] border border-emerald-500/50 rounded-xl px-3 py-2 text-emerald-400 font-bold text-base focus:outline-none focus:border-emerald-400"
-                placeholder="399"
+                placeholder="0 for games list"
                 required
-                min={1}
+                min={0}
               />
             </div>
 

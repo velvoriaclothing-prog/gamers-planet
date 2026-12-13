@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Save, 
   Instagram, 
@@ -42,6 +42,20 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
   });
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  useEffect(() => {
+    setForm({
+      ...settings,
+      primaryChannelType: settings.primaryChannelType || 'whatsapp',
+      channelHandle: settings.channelHandle || 'WhatsApp Business',
+      channelUrl: settings.channelUrl || settings.instagramUrl || 'https://wa.me/message/JM3YAJDN36QQC1',
+      githubRepo: settings.githubRepo || '',
+      githubToken: settings.githubToken || '',
+      githubBranch: settings.githubBranch || 'main',
+      githubFolder: settings.githubFolder || 'uploads',
+      githubAutoSync: settings.githubAutoSync !== false
+    });
+  }, [settings]);
 
   // GitHub storage state
   const [showGithubToken, setShowGithubToken] = useState(false);
@@ -178,7 +192,7 @@ export const AdminSettings: React.FC<AdminSettingsProps> = ({ settings, onRefres
           }`}
         >
           <span>{statusMessage.text}</span>
-          <button onClick={() => setStatusMessage(null)}>✕</button>
+          <button type="button" onClick={() => setStatusMessage(null)} className="cursor-pointer">✕</button>
         </div>
       )}
 

@@ -53,7 +53,20 @@ export const AdminMediaStorage: React.FC<AdminMediaStorageProps> = ({ settings, 
   });
 
   const [savingSettings, setSavingSettings] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [showToken, setShowToken] = useState(false);
+
+  useEffect(() => {
+    setForm(prev => ({
+      ...prev,
+      ...settings,
+      githubRepo: settings.githubRepo || '',
+      githubToken: settings.githubToken || '',
+      githubBranch: settings.githubBranch || 'main',
+      githubFolder: settings.githubFolder || 'uploads',
+      githubAutoSync: settings.githubAutoSync !== false
+    }));
+  }, [settings]);
   const [testResult, setTestResult] = useState<{
     success: boolean;
     message: string;
@@ -109,11 +122,13 @@ export const AdminMediaStorage: React.FC<AdminMediaStorageProps> = ({ settings, 
   const handleSaveGitHubConfig = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setSavingSettings(true);
+    setSaveStatus(null);
     try {
       await api.updateSettings(form);
+      setSaveStatus({ type: 'success', text: 'GitHub repository credentials saved successfully!' });
       onRefresh();
     } catch (err: any) {
-      console.error('Failed to save settings:', err);
+      setSaveStatus({ type: 'error', text: err.message || 'Failed to save GitHub credentials' });
     } finally {
       setSavingSettings(false);
     }
@@ -367,6 +382,22 @@ export const AdminMediaStorage: React.FC<AdminMediaStorageProps> = ({ settings, 
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
+
+          {/* Save credentials status */}
+          {saveStatus && (
+            <div
+              className={`p-3 rounded-xl text-xs flex items-center justify-between gap-2 ${
+                saveStatus.type === 'success'
+                  ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
+                  : 'bg-red-500/15 border border-red-500/30 text-red-300'
+              }`}
+            >
+              <span>{saveStatus.text}</span>
+              <button type="button" onClick={() => setSaveStatus(null)} className="cursor-pointer">
+                ✕
+              </button>
+            </div>
+          )}
 
           {/* Test connection alert */}
           {testResult && (

@@ -413,38 +413,81 @@ router.post('/admin/bundles', requireAdminAuth, (req: Request, res: Response) =>
       fullDescription,
       coverImage,
       videoPreview,
+      videoPlaylist,
       includedItems,
       category,
       badge,
       featured,
-      active
+      active,
+      popularTitlesPreview,
+      gamesList
     } = req.body;
 
-    if (!title || price === undefined) {
+    if (!title || price === undefined || price === '' || price === null) {
       res.status(400).json({ error: 'Title and Price are required' });
       return;
     }
 
+    const parsedPrice = Number(price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
+      res.status(400).json({ error: 'Price must be a valid non-negative number' });
+      return;
+    }
+
+    const parsedOriginalPrice =
+      originalPrice !== undefined && originalPrice !== '' && originalPrice !== null
+        ? Number(originalPrice)
+        : undefined;
+
     const items = Array.isArray(includedItems)
-      ? includedItems
+      ? includedItems.map((s: unknown) => String(s).trim()).filter(Boolean)
       : typeof includedItems === 'string'
         ? includedItems.split('\n').map(s => s.trim()).filter(Boolean)
         : [];
 
+    const sanitizedPlaylist = Array.isArray(videoPlaylist)
+      ? videoPlaylist
+          .map((u: unknown) => sanitizeSafeUrl(u))
+          .filter((u: string | undefined): u is string => Boolean(u))
+      : undefined;
+
+    const safeCover = sanitizeSafeUrl(coverImage);
+    const safeVideo = sanitizeSafeUrl(videoPreview);
+
+    const parsedGameCount = Number(gameCount);
+    const finalGameCount =
+      Number.isFinite(parsedGameCount) && parsedGameCount > 0
+        ? parsedGameCount
+        : (items.length > 0 ? items.length : 1);
+
+    const sanitizeGamesArray = (arr: unknown) =>
+      Array.isArray(arr)
+        ? arr
+            .filter((g: any) => g && typeof g.title === 'string' && typeof g.coverImage === 'string')
+            .map((g: any) => ({
+              title: String(g.title).trim(),
+              coverImage: sanitizeSafeUrl(g.coverImage) || '',
+              genre: g.genre ? String(g.genre).trim() : undefined
+            }))
+        : undefined;
+
     const newBundle = dbService.createBundle({
       title: String(title).trim(),
-      price: Number(price),
-      originalPrice: originalPrice ? Number(originalPrice) : undefined,
-      gameCount: Number(gameCount) || (items.length > 0 ? items.length : 1),
+      price: parsedPrice,
+      originalPrice: parsedOriginalPrice !== undefined && Number.isFinite(parsedOriginalPrice) && parsedOriginalPrice >= 0 ? parsedOriginalPrice : undefined,
+      gameCount: finalGameCount,
       shortDescription: String(shortDescription || '').trim(),
       fullDescription: String(fullDescription || '').trim(),
-      coverImage: String(coverImage || '').trim(),
-      videoPreview: videoPreview ? String(videoPreview).trim() : undefined,
+      coverImage: safeCover ?? '',
+      videoPreview: safeVideo || (sanitizedPlaylist?.[0] || ''),
+      videoPlaylist: sanitizedPlaylist,
       includedItems: items,
       category: category ? String(category).trim() : undefined,
       badge: badge ? String(badge).trim() : undefined,
       featured: Boolean(featured),
-      active: active !== undefined ? Boolean(active) : true
+      active: active !== undefined ? Boolean(active) : true,
+      popularTitlesPreview: sanitizeGamesArray(popularTitlesPreview),
+      gamesList: sanitizeGamesArray(gamesList)
     });
 
     res.status(201).json(newBundle);
@@ -464,9 +507,22 @@ router.put('/admin/bundles/:id', requireAdminAuth, (req: Request, res: Response)
     const body = req.body || {};
     const updates: Record<string, any> = {};
     if (body.title !== undefined) updates.title = String(body.title).trim();
-    if (body.price !== undefined) updates.price = Number(body.price);
-    if (body.originalPrice !== undefined) updates.originalPrice = Number(body.originalPrice);
-    if (body.gameCount !== undefined) updates.gameCount = Number(body.gameCount);
+    if (body.price !== undefined && body.price !== '') {
+      const p = Number(body.price);
+      if (Number.isFinite(p) && p >= 0) updates.price = p;
+    }
+    if (body.originalPrice !== undefined) {
+      if (body.originalPrice === '' || body.originalPrice === null) {
+        updates.originalPrice = undefined;
+      } else {
+        const op = Number(body.originalPrice);
+        if (Number.isFinite(op) && op >= 0) updates.originalPrice = op;
+      }
+    }
+    if (body.gameCount !== undefined && body.gameCount !== '') {
+      const gc = Number(body.gameCount);
+      if (Number.isFinite(gc) && gc >= 0) updates.gameCount = gc;
+    }
     if (body.shortDescription !== undefined) updates.shortDescription = String(body.shortDescription).trim();
     if (body.fullDescription !== undefined) updates.fullDescription = String(body.fullDescription).trim();
     if (body.coverImage !== undefined) {
@@ -560,15 +616,16 @@ router.post('/admin/reviews', requireAdminAuth, (req: Request, res: Response) =>
       return;
     }
 
+    const safeImageUrl = sanitizeSafeUrl(imageUrl);
     const created = dbService.createReview({
       reviewerName: reviewerName ? String(reviewerName).trim() : (customerHandle ? String(customerHandle).trim() : 'Verified Gamer'),
       location: location ? String(location).trim() : undefined,
       gameTitle: gameTitle ? String(gameTitle).trim() : undefined,
       title: title ? String(title).trim() : undefined,
       customerHandle: customerHandle ? String(customerHandle).trim() : undefined,
-      rating: rating ? Number(rating) : 5,
+      rating: rating ? Math.min(5, Math.max(1, Number(rating) || 5)) : 5,
       note: note ? String(note).trim() : undefined,
-      imageUrl: imageUrl ? String(imageUrl).trim() : undefined,
+      imageUrl: safeImageUrl || undefined,
       hidden: Boolean(hidden),
       order: order !== undefined ? Number(order) : 0
     });
@@ -683,6 +740,14 @@ router.put('/admin/settings', requireAdminAuth, (req: Request, res: Response) =>
     if (body.primaryChannelType !== undefined && ['instagram', 'telegram', 'whatsapp', 'custom'].includes(body.primaryChannelType)) {
       updates.primaryChannelType = body.primaryChannelType;
     }
+    if (body.logoImageUrl !== undefined) {
+      const safe = sanitizeSafeUrl(body.logoImageUrl);
+      if (safe !== undefined) updates.logoImageUrl = safe;
+    }
+    if (body.heroBackgroundMedia !== undefined) {
+      const safe = sanitizeSafeUrl(body.heroBackgroundMedia);
+      if (safe !== undefined) updates.heroBackgroundMedia = safe;
+    }
     if (body.instagramUrl !== undefined) {
       const safe = sanitizeSafeUrl(body.instagramUrl);
       if (safe !== undefined) updates.instagramUrl = safe;
@@ -741,6 +806,14 @@ router.put('/admin/live-save', requireAdminAuth, (req: Request, res: Response) =
           safeSettingsUpdates[field] = String(settingsUpdates[field]);
         }
       }
+      if (settingsUpdates.logoImageUrl !== undefined) {
+        const safe = sanitizeSafeUrl(settingsUpdates.logoImageUrl);
+        if (safe !== undefined) safeSettingsUpdates.logoImageUrl = safe;
+      }
+      if (settingsUpdates.heroBackgroundMedia !== undefined) {
+        const safe = sanitizeSafeUrl(settingsUpdates.heroBackgroundMedia);
+        if (safe !== undefined) safeSettingsUpdates.heroBackgroundMedia = safe;
+      }
       if (settingsUpdates.instagramUrl !== undefined) {
         const safe = sanitizeSafeUrl(settingsUpdates.instagramUrl);
         if (safe !== undefined) safeSettingsUpdates.instagramUrl = safe;
@@ -753,7 +826,11 @@ router.put('/admin/live-save', requireAdminAuth, (req: Request, res: Response) =
         safeSettingsUpdates.primaryChannelType = settingsUpdates.primaryChannelType;
       }
       if (settingsUpdates.customTexts && typeof settingsUpdates.customTexts === 'object' && !Array.isArray(settingsUpdates.customTexts)) {
-        safeSettingsUpdates.customTexts = settingsUpdates.customTexts;
+        const safeTexts: Record<string, string> = {};
+        for (const [k, v] of Object.entries(settingsUpdates.customTexts)) {
+          if (typeof v === 'string') safeTexts[k] = v;
+        }
+        safeSettingsUpdates.customTexts = safeTexts;
       }
     }
 
@@ -763,11 +840,41 @@ router.put('/admin/live-save', requireAdminAuth, (req: Request, res: Response) =
           .map((item: any) => {
             const u: Record<string, any> = {};
             if (item.updates.title !== undefined) u.title = String(item.updates.title).trim();
-            if (item.updates.price !== undefined) u.price = Number(item.updates.price);
-            if (item.updates.originalPrice !== undefined) u.originalPrice = Number(item.updates.originalPrice);
+            if (item.updates.price !== undefined && item.updates.price !== '') {
+              const p = Number(item.updates.price);
+              if (Number.isFinite(p) && p >= 0) u.price = p;
+            }
+            if (item.updates.originalPrice !== undefined) {
+              if (item.updates.originalPrice === '' || item.updates.originalPrice === null) {
+                u.originalPrice = undefined;
+              } else {
+                const op = Number(item.updates.originalPrice);
+                if (Number.isFinite(op) && op >= 0) u.originalPrice = op;
+              }
+            }
+            if (item.updates.gameCount !== undefined && item.updates.gameCount !== '') {
+              const gc = Number(item.updates.gameCount);
+              if (Number.isFinite(gc) && gc >= 0) u.gameCount = gc;
+            }
             if (item.updates.shortDescription !== undefined) u.shortDescription = String(item.updates.shortDescription).trim();
             if (item.updates.fullDescription !== undefined) u.fullDescription = String(item.updates.fullDescription).trim();
             if (item.updates.badge !== undefined) u.badge = String(item.updates.badge).trim();
+            if (item.updates.category !== undefined) u.category = String(item.updates.category).trim();
+            if (item.updates.featured !== undefined) u.featured = Boolean(item.updates.featured);
+            if (item.updates.active !== undefined) u.active = Boolean(item.updates.active);
+            if (item.updates.coverImage !== undefined) {
+              const safe = sanitizeSafeUrl(item.updates.coverImage);
+              if (safe !== undefined) u.coverImage = safe;
+            }
+            if (item.updates.videoPreview !== undefined) {
+              const safe = sanitizeSafeUrl(item.updates.videoPreview);
+              if (safe !== undefined) u.videoPreview = safe;
+            }
+            if (Array.isArray(item.updates.videoPlaylist)) {
+              u.videoPlaylist = item.updates.videoPlaylist
+                .map((v: unknown) => sanitizeSafeUrl(v))
+                .filter((v: string | undefined): v is string => Boolean(v));
+            }
             return { id: item.id, updates: u };
           })
       : undefined;
@@ -823,20 +930,22 @@ router.get('/admin/channels', requireAdminAuth, (_req: Request, res: Response) =
 router.post('/admin/channels', requireAdminAuth, (req: Request, res: Response) => {
   try {
     const { name, platform, description, inviteUrl, thumbnailUrl, category, published, order } = req.body;
-    if (!name || !inviteUrl || !platform) {
-      res.status(400).json({ error: 'Channel name, platform, and invitation URL are required' });
+    const safeInviteUrl = sanitizeSafeUrl(inviteUrl);
+    if (!name || !safeInviteUrl || !platform) {
+      res.status(400).json({ error: 'Channel name, platform, and valid invitation URL are required' });
       return;
     }
 
     const platformStr = String(platform).toLowerCase();
     const validPlatform = (platformStr === 'discord' || platformStr === 'website') ? platformStr : 'telegram';
+    const safeThumbnail = sanitizeSafeUrl(thumbnailUrl);
 
     const created = dbService.createChannel({
       name: String(name).trim(),
       platform: validPlatform as any,
       description: String(description || '').trim(),
-      inviteUrl: String(inviteUrl).trim(),
-      thumbnailUrl: thumbnailUrl ? String(thumbnailUrl).trim() : undefined,
+      inviteUrl: safeInviteUrl,
+      thumbnailUrl: safeThumbnail || undefined,
       category: category ? String(category).trim() : undefined,
       published: published !== undefined ? Boolean(published) : true,
       order: order !== undefined ? Number(order) : 0
@@ -1083,7 +1192,8 @@ router.post('/admin/github/test-connection', requireAdminAuth, async (req: Reque
   try {
     const { token, repo, branch } = req.body;
     const settings = dbService.getSettings();
-    const effectiveToken = (token || settings.githubToken || process.env.GITHUB_TOKEN || '').trim();
+    const providedToken = typeof token === 'string' && token.trim() !== '••••••••' ? token.trim() : '';
+    const effectiveToken = (providedToken || settings.githubToken || process.env.GITHUB_TOKEN || '').trim();
     const effectiveRepo = (repo || settings.githubRepo || process.env.GITHUB_REPO || '').trim();
     const effectiveBranch = (branch || settings.githubBranch || process.env.GITHUB_BRANCH || 'main').trim();
 
@@ -1205,16 +1315,17 @@ router.get('/admin/media/list', requireAdminAuth, (_req: Request, res: Response)
           const ext = path.extname(entry.name).toLowerCase();
           const isVideo = ['.mp4', '.webm', '.mov', '.mkv', '.avi'].includes(ext);
           const stat = fs.statSync(fullPath);
-          const rel = category ? `${category}/${entry.name}` : entry.name;
+          const rel = (category ? `${category}/${entry.name}` : entry.name).replace(/\\/g, '/');
           const localUrl = `/uploads/${rel}`;
           
           let permanentUrl = localUrl;
           if (hasGitHub && repo) {
             const cleanRepo = repo.replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '');
+            const encodedPath = `${folder}/${rel}`.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/');
             if (isVideo) {
-              permanentUrl = `https://raw.githubusercontent.com/${cleanRepo}/${branch}/${folder}/${rel}`;
+              permanentUrl = `https://raw.githubusercontent.com/${cleanRepo}/${branch}/${encodedPath}`;
             } else {
-              permanentUrl = `https://cdn.jsdelivr.net/gh/${cleanRepo}@${branch}/${folder}/${rel}`;
+              permanentUrl = `https://cdn.jsdelivr.net/gh/${cleanRepo}@${branch}/${encodedPath}`;
             }
           }
 
@@ -1316,8 +1427,24 @@ router.get('/admin/database-status', requireAdminAuth, (_req: Request, res: Resp
 
 router.post('/admin/database-sync', requireAdminAuth, async (_req: Request, res: Response) => {
   try {
-    await dbService.syncWithFirestore();
-    const status = dbService.getDatabaseStatus();
+    let status = dbService.getDatabaseStatus();
+    if (!status.firebaseConnected) {
+      await dbService.initFirebase();
+      status = dbService.getDatabaseStatus();
+    } else {
+      await dbService.syncWithFirestore();
+      status = dbService.getDatabaseStatus();
+    }
+
+    if (!status.firebaseConnected) {
+      res.json({
+        success: false,
+        message: 'Firebase Firestore is not configured in this environment. Operating on local storage cache.',
+        status
+      });
+      return;
+    }
+
     res.json({ success: true, message: 'Synchronized with Firebase Firestore', status });
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to sync with cloud database: ' + err.message });

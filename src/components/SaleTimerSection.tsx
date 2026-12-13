@@ -162,13 +162,18 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                     ? Math.round(((bundle.originalPrice - bundle.price) / bundle.originalPrice) * 100)
                     : null;
 
+                const isVipGolden = bundle.id === 'bundle-steam-unlock';
+                const isListOnly = bundle.id === 'bundle-40-games' || bundle.id === 'bundle-50-games';
+
                 return (
                   <div
                     key={bundle.id}
-                    className={`bg-[#090d18]/95 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg group relative ${
-                      bundle.featured
-                        ? 'border-2 border-amber-500/80 shadow-[0_0_30px_rgba(245,158,11,0.2)] ring-1 ring-amber-400/30'
-                        : 'border border-white/10 hover:border-amber-500/40'
+                    className={`rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg group relative ${
+                      isVipGolden
+                        ? 'bg-gradient-to-br from-[#3a2806] via-[#221704] to-[#110c02] border-2 border-amber-400/90 shadow-[0_0_35px_rgba(245,158,11,0.3)] ring-1 ring-amber-300/45'
+                        : bundle.featured
+                        ? 'bg-[#090d18]/95 border-2 border-amber-500/80 shadow-[0_0_30px_rgba(245,158,11,0.2)] ring-1 ring-amber-400/30'
+                        : 'bg-[#090d18]/95 border border-white/10 hover:border-amber-500/40'
                     }`}
                   >
                     {/* Live Edit Mode Trigger Button */}
@@ -205,7 +210,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                       <div className="absolute inset-0 bg-gradient-to-t from-[#090d18] via-transparent to-black/35" />
 
                       {/* Price Tag top-right */}
-                      {bundle.id !== 'bundle-50-games' && bundle.price > 0 && (
+                      {!isListOnly && bundle.price > 0 && (
                         <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-amber-500/40 shadow-sm text-right">
                           <div className="text-[8px] text-slate-400 uppercase font-gaming">Flash Price</div>
                           <div className="text-sm sm:text-base font-black text-amber-400 font-gaming leading-tight">
@@ -299,7 +304,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
 
                       {/* Price Showcase Bar & Buy Actions */}
                       <div className="pt-2 border-t border-white/[0.08]">
-                        {bundle.id !== 'bundle-50-games' && bundle.price > 0 ? (
+                        {!isListOnly && bundle.price > 0 ? (
                           <div className="flex items-baseline justify-between mb-2">
                             <div>
                               <span className="text-lg sm:text-xl font-black text-white font-gaming">
@@ -321,7 +326,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                         ) : (
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-semibold text-amber-400 font-gaming">
-                              50 Games Vault
+                              {bundle.gameCount} Games Vault
                             </span>
                             <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
                               Verified
@@ -336,10 +341,10 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                             onClick={() => onSelectBundle(bundle)}
                             className="py-1.5 px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-white font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                           >
-                            {bundle.id === 'bundle-50-games' || (bundle.gamesList && bundle.gamesList.length > 0) ? (
+                            {isListOnly || (bundle.gamesList && bundle.gamesList.length > 0) ? (
                               <>
                                 <Gamepad2 className="w-3 h-3 text-red-400" />
-                                <span>50 Games List</span>
+                                <span>{bundle.gameCount} Games List</span>
                               </>
                             ) : bundle.videoPreview || (bundle.videoPlaylist && bundle.videoPlaylist.length > 0) ? (
                               <>
@@ -368,7 +373,7 @@ export const SaleTimerSection: React.FC<SaleTimerSectionProps> = ({
                                 className="py-1.5 px-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-black text-[11px] flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer active:scale-95 text-center"
                                 title={`Buy via ${redirectInfo.platformName}`}
                               >
-                                <span>{bundle.id === 'bundle-50-games' || bundle.price <= 0 ? 'Order Now' : `Buy ₹${bundle.price}`}</span>
+                                <span>{isListOnly || bundle.price <= 0 ? 'Order Now' : `Buy ₹${bundle.price}`}</span>
                                 <ArrowRight className="w-3 h-3 text-black shrink-0" />
                               </a>
                             );

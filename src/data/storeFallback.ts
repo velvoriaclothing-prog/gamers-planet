@@ -1,4 +1,5 @@
 import { Bundle, ReviewScreenshot, SiteSettings } from "../types/index.js";
+import { BUNDLE_40_GAMES_RECORD } from "./bundle40Games.js";
 import { BUNDLE_50_GAMES_RECORD } from "./bundle50Games.js";
 
 export const FALLBACK_SETTINGS: SiteSettings = {
@@ -21,6 +22,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
 };
 
 export const FALLBACK_BUNDLES: Bundle[] = [
+  BUNDLE_40_GAMES_RECORD as unknown as Bundle,
   BUNDLE_50_GAMES_RECORD as unknown as Bundle,
   {
     "id": "bundle-100-games-1",
@@ -81,76 +83,6 @@ export const FALLBACK_BUNDLES: Bundle[] = [
     ],
     "createdAt": "2026-11-23T03:32:00.000Z",
     "updatedAt": "2026-11-23T03:32:00.000Z"
-  },
-  {
-    "fullDescription": "GAMERS PLANET STEAM UNLOCK BUNDLE\n• Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated Steam Unlock package from GAMERS PLANET. Unlock premium Steam features and game libraries with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
-    "shortDescription": "Steam Unlock Feature with lifetime access, setup assistance, and personal customer support.",
-    "originalPrice": 1999,
-    "category": "Steam Unlock",
-    "active": true,
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-    "badge": "STEAM UNLOCK",
-    "featured": false,
-    "videoPreview": "/assets/aistudio/steam_unlock_part1.mp4",
-    "includedItems": [
-      "Steam Unlock Feature",
-      "Lifetime access",
-      "Setup assistance",
-      "Personal customer support"
-    ],
-    "price": 449,
-    "updatedAt": "2026-10-12T13:47:14.611Z",
-    "gameCount": 1,
-    "createdAt": "2026-10-12T13:47:14.611Z",
-    "id": "bundle-steam-unlock",
-    "title": "STEAM UNLOCK BUNDLE",
-    "popularTitlesPreview": [
-      {
-        "title": "Black Myth: Wukong",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-        "genre": "Action RPG"
-      },
-      {
-        "title": "Grand Theft Auto V",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-        "genre": "Open World Action"
-      },
-      {
-        "title": "Resident Evil 4 Remake",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
-        "genre": "Survival Horror"
-      },
-      {
-        "title": "Forza Horizon 5",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg",
-        "genre": "Open World Racing"
-      },
-      {
-        "title": "Space Marine 2",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2183900/header.jpg",
-        "genre": "Action Shooter"
-      },
-      {
-        "title": "Dragon Ball: Sparking! ZERO",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1790600/header.jpg",
-        "genre": "Anime Fighting"
-      },
-      {
-        "title": "Silent Hill 2 Remake",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg",
-        "genre": "Horror"
-      },
-      {
-        "title": "Hitman: World of Assassination",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659040/header.jpg",
-        "genre": "Stealth Action"
-      }
-    ],
-    "videoPlaylist": [
-      "/assets/aistudio/steam_unlock_part1.mp4",
-      "/assets/aistudio/steam_unlock_part2.mp4",
-      "/assets/aistudio/steam_unlock_part3.mp4"
-    ]
   },
   {
     "featured": true,
@@ -215,41 +147,37 @@ export const FALLBACK_BUNDLES: Bundle[] = [
     ]
   },
   {
+    "fullDescription": "GAMERS PLANET UNLIMITED STEAM BUNDLE\n• Unlimited Steam Unlock Feature\n• Lifetime access\n• Setup assistance\n• Personal customer support\n\nDedicated VIP Unlimited Steam package from GAMERS PLANET. Unlock premium Steam features and add games directly to your personal library with lifetime validity, guided step-by-step setup assistance, and personal customer support.",
+    "shortDescription": "VIP Unlimited Steam Unlock Feature — add ANY PC game to your personal Steam account with lifetime access.",
+    "originalPrice": 1999,
+    "category": "VIP Unlimited",
     "active": true,
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+    "badge": "VIP UNLOCK",
     "featured": true,
-    "fullDescription": "GAMERS PLANET MEGA GAMING BUNDLE\n• 27,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Setup assistance\n• Personal customer support\n\nMassive gaming vault featuring 27,000 games. Full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password listings access, setup assistance, and personal customer support.",
-    "createdAt": "2026-10-12T13:47:14.611Z",
-    "id": "bundle-mega-gaming",
-    "gameCount": 27000,
-    "updatedAt": "2026-10-12T13:47:14.611Z",
-    "badge": "MEGA VALUE",
+    "videoPreview": "/assets/aistudio/steam_unlock_part1.mp4",
     "includedItems": [
-      "27,000 games",
-      "Steam Unlock Feature",
+      "Unlimited Steam Unlock Feature",
       "Lifetime access",
-      "Access to website channels and the Sites section",
-      "Access to the website’s game ID and password section",
-      "Lifetime access to the available ID and password listings",
       "Setup assistance",
       "Personal customer support"
     ],
-    "category": "Mega Vault",
-    "price": 799,
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1938090/header.jpg",
-    "videoPreview": "/assets/aistudio/27000_GAMES_BUNDLE_VIDEO__26956cb5.mp4",
-    "shortDescription": "27,000 games + Steam Unlock + VIP website channels & Game ID/Password section access.",
-    "originalPrice": 3999,
-    "title": "MEGA GAMING BUNDLE",
+    "price": 449,
+    "updatedAt": "2026-12-13T10:00:00.000Z",
+    "gameCount": 1,
+    "createdAt": "2026-10-12T13:47:14.611Z",
+    "id": "bundle-steam-unlock",
+    "title": "UNLIMITED STEAM BUNDLE",
     "popularTitlesPreview": [
       {
-        "title": "Call of Duty: Black Ops 6",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1938090/header.jpg",
-        "genre": "Shooter"
+        "title": "Black Myth: Wukong",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+        "genre": "Action RPG"
       },
       {
-        "title": "Baldur's Gate 3",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg",
-        "genre": "RPG"
+        "title": "Grand Theft Auto V",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
+        "genre": "Open World Action"
       },
       {
         "title": "Resident Evil 4 Remake",
@@ -257,86 +185,35 @@ export const FALLBACK_BUNDLES: Bundle[] = [
         "genre": "Survival Horror"
       },
       {
-        "title": "Hogwarts Legacy",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg",
-        "genre": "Action RPG"
+        "title": "Forza Horizon 5",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg",
+        "genre": "Open World Racing"
       },
       {
-        "title": "S.T.A.L.K.E.R. 2",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1643320/header.jpg",
-        "genre": "Survival FPS"
+        "title": "Space Marine 2",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2183900/header.jpg",
+        "genre": "Action Shooter"
       },
       {
-        "title": "Days Gone",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/header.jpg",
-        "genre": "Open World Action"
+        "title": "Dragon Ball: Sparking! ZERO",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1790600/header.jpg",
+        "genre": "Anime Fighting"
+      },
+      {
+        "title": "Silent Hill 2 Remake",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg",
+        "genre": "Horror"
+      },
+      {
+        "title": "Hitman: World of Assassination",
+        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1659040/header.jpg",
+        "genre": "Stealth Action"
       }
     ],
     "videoPlaylist": [
-      "/assets/aistudio/27000_GAMES_BUNDLE_VIDEO__26956cb5.mp4"
-    ]
-  },
-  {
-    "category": "Ultimate Vault",
-    "title": "ULTIMATE GAMING BUNDLE",
-    "active": true,
-    "shortDescription": "Apex 60,000 games vault + Steam Unlock + VIP Channels + Game ID/Password Listings & White-Glove Support.",
-    "videoPreview": "/assets/aistudio/60k_vip_part1.mp4",
-    "fullDescription": "GAMERS PLANET ULTIMATE GAMING BUNDLE\n• 60,000 games\n• Steam Unlock Feature\n• Lifetime access\n• Access to website channels and the Sites section\n• Access to the website’s game ID and password section\n• Lifetime access to the available ID and password listings\n• Complete setup assistance\n• Personal customer support\n\nThe apex collection from GAMERS PLANET. An immense library of 60,000 games, full Steam Unlock feature, lifetime access, website channels and Sites section access, game ID and password section with lifetime listing access, complete setup assistance, and dedicated personal customer support.",
-    "price": 999,
-    "includedItems": [
-      "60,000 games",
-      "Steam Unlock Feature",
-      "Lifetime access",
-      "Access to website channels and the Sites section",
-      "Access to the website’s game ID and password section",
-      "Lifetime access to the available ID and password listings",
-      "Complete setup assistance",
-      "Personal customer support"
-    ],
-    "createdAt": "2026-10-12T13:47:14.611Z",
-    "featured": true,
-    "badge": "ULTIMATE BUNDLE",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-    "originalPrice": 4999,
-    "id": "bundle-ultimate-gaming",
-    "gameCount": 60000,
-    "updatedAt": "2026-10-12T13:47:14.611Z",
-    "popularTitlesPreview": [
-      {
-        "title": "Grand Theft Auto V",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-        "genre": "Open World Crime"
-      },
-      {
-        "title": "Black Myth: Wukong",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
-        "genre": "Action RPG"
-      },
-      {
-        "title": "Cyberpunk 2077: Phantom Liberty",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-        "genre": "Sci-Fi"
-      },
-      {
-        "title": "Elden Ring: Shadow of the Erdtree",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-        "genre": "Action RPG"
-      },
-      {
-        "title": "God of War Ragnarök",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg",
-        "genre": "Myth Action"
-      },
-      {
-        "title": "Red Dead Redemption 2",
-        "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-        "genre": "Open World Western"
-      }
-    ],
-    "videoPlaylist": [
-      "/assets/aistudio/60k_vip_part1.mp4",
-      "/assets/aistudio/60k_vip_part2.mp4"
+      "/assets/aistudio/steam_unlock_part1.mp4",
+      "/assets/aistudio/steam_unlock_part2.mp4",
+      "/assets/aistudio/steam_unlock_part3.mp4"
     ]
   }
 ];

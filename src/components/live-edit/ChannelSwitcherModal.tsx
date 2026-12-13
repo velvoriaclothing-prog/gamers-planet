@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLiveEdit } from './LiveEditContext.js';
 import { PrimaryChannelType } from '../../types/index.js';
 import { X, Check, Instagram, Send, PhoneCall, Globe, ShieldCheck } from 'lucide-react';
@@ -13,11 +13,21 @@ export const ChannelSwitcherModal: React.FC<ChannelSwitcherModalProps> = ({ isOp
   const settings = getEffectiveSettings();
 
   const [channelType, setChannelType] = useState<PrimaryChannelType>(
-    settings.primaryChannelType || 'instagram'
+    settings.primaryChannelType || 'whatsapp'
   );
-  const [handle, setHandle] = useState<string>(settings.channelHandle || '@gamersplanet20.26');
+  const [handle, setHandle] = useState<string>(settings.channelHandle || 'WhatsApp Business');
   const [customUrl, setCustomUrl] = useState<string>(settings.channelUrl || '');
   const [customLabel, setCustomLabel] = useState<string>(settings.channelCustomLabel || '');
+
+  useEffect(() => {
+    if (isOpen) {
+      const latest = getEffectiveSettings();
+      setChannelType(latest.primaryChannelType || 'whatsapp');
+      setHandle(latest.channelHandle || 'WhatsApp Business');
+      setCustomUrl(latest.channelUrl || '');
+      setCustomLabel(latest.channelCustomLabel || '');
+    }
+  }, [isOpen, getEffectiveSettings]);
 
   if (!isOpen) return null;
 
@@ -33,7 +43,10 @@ export const ChannelSwitcherModal: React.FC<ChannelSwitcherModalProps> = ({ isOp
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
       <div 
         className="relative w-full max-w-lg bg-[#0a0f1d] border-2 border-emerald-500/70 rounded-3xl p-6 shadow-2xl shadow-emerald-500/10 text-white"
         onClick={(e) => e.stopPropagation()}

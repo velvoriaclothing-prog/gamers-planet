@@ -76,7 +76,7 @@ export const SteamUnlockScrollPopup: React.FC<SteamUnlockScrollPopupProps> = ({
       onSelectBundle(steamUnlockBundle);
     } else {
       navigateToChannel(settings, {
-        bundleTitle: 'Steam Unlock Bundle',
+        bundleTitle: 'Unlimited Steam Bundle',
         price: 449,
         actionType: 'purchase'
       });
@@ -103,7 +103,7 @@ export const SteamUnlockScrollPopup: React.FC<SteamUnlockScrollPopupProps> = ({
           className="group px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black font-black text-xs font-gaming flex items-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.5)] border border-amber-300 hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
           <Zap className="w-4 h-4 fill-black text-black animate-bounce" />
-          <span>⚡ ₹449 STEAM UNLOCK • ADD ANY GAME</span>
+          <span>⚡ ₹449 UNLIMITED STEAM • ADD ANY GAME</span>
         </button>
       </div>
     );
@@ -111,7 +111,7 @@ export const SteamUnlockScrollPopup: React.FC<SteamUnlockScrollPopupProps> = ({
 
   return (
     <aside 
-      aria-label="Steam Unlock Special Offer"
+      aria-label="Unlimited Steam Bundle Special Offer"
       className="hidden md:block fixed bottom-6 right-6 z-40 max-w-[390px] w-full transition-all duration-300 animate-in fade-in slide-in-from-bottom-5 pointer-events-auto"
     >
       <div className="relative overflow-hidden rounded-3xl border-2 border-amber-500/70 bg-gradient-to-b from-[#0b1020]/98 via-[#070b16]/98 to-[#05060a]/98 p-5 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.35)] backdrop-blur-2xl">
@@ -210,7 +210,7 @@ export const SteamUnlockScrollPopup: React.FC<SteamUnlockScrollPopupProps> = ({
               className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 active:scale-98 text-black font-black text-xs font-gaming uppercase tracking-wide flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all cursor-pointer"
             >
               <Zap className="w-4 h-4 fill-black text-black" />
-              <span>Get Steam Unlock Bundle • ₹449</span>
+              <span>Get Unlimited Steam Bundle • ₹449</span>
             </button>
 
             <button

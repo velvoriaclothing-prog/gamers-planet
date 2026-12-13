@@ -7,7 +7,7 @@ export const AdminDatabase: React.FC = () => {
   const [status, setStatus] = useState<DatabaseStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [syncNotice, setSyncNotice] = useState<{ type: 'success' | 'info' | 'error'; text: string } | null>(null);
 
   const fetchStatus = async () => {
     setLoading(true);
@@ -27,38 +27,46 @@ export const AdminDatabase: React.FC = () => {
 
   const handleManualSync = async () => {
     setSyncing(true);
-    setSyncMessage(null);
+    setSyncNotice(null);
     try {
       const res = await api.syncDatabase();
-      setStatus(res.status);
-      setSyncMessage('Successfully synced cloud data with Firebase Firestore!');
-      setTimeout(() => setSyncMessage(null), 4000);
+      if (res.status) setStatus(res.status);
+      if (res.success) {
+        setSyncNotice({ type: 'success', text: res.message || 'Successfully synced cloud data with Firebase Firestore!' });
+      } else {
+        setSyncNotice({ type: 'info', text: res.message || 'Firebase Firestore is not configured in this environment. Operating on local storage cache.' });
+      }
+      setTimeout(() => setSyncNotice(null), 5000);
     } catch (err: any) {
-      setSyncMessage('Sync failed: ' + (err.message || 'Unknown error'));
+      setSyncNotice({ type: 'error', text: 'Sync failed: ' + (err.message || 'Unknown error') });
     } finally {
       setSyncing(false);
     }
   };
 
+  const isCloudConnected = Boolean(status?.firebaseConnected);
+
   return (
     <div className="space-y-6">
       {/* Overview Banner */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#0d1424] to-[#12192b] border border-emerald-500/30 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className={`p-6 rounded-2xl bg-gradient-to-r from-[#0d1424] to-[#12192b] border relative overflow-hidden ${isCloudConnected ? 'border-emerald-500/30' : 'border-amber-500/30'}`}>
+        <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none ${isCloudConnected ? 'bg-emerald-500/5' : 'bg-amber-500/5'}`} />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                Persistent Cloud Database Active
+              <span className={`w-2.5 h-2.5 rounded-full ${isCloudConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+              <span className={`text-xs font-bold uppercase tracking-wider ${isCloudConnected ? 'text-emerald-400' : 'text-amber-400'}`}>
+                {loading ? 'Checking Database Status...' : isCloudConnected ? 'Persistent Cloud Database Active' : 'Local Storage Cache Active'}
               </span>
             </div>
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <Cloud className="w-6 h-6 text-emerald-400" />
-              Firebase Firestore Live Persistence
+              {isCloudConnected ? <Cloud className="w-6 h-6 text-emerald-400" /> : <HardDrive className="w-6 h-6 text-amber-400" />}
+              {isCloudConnected ? 'Firebase Firestore Live Persistence' : 'Server Data Cache & Cloud Sync'}
             </h2>
             <p className="text-xs text-slate-300 max-w-2xl">
-              All bundles, reviews, channels, settings, and access codes are automatically saved to Google Cloud Firebase Firestore. Changes persist permanently across GitHub commits, AI Studio edits, and Render redeployments.
+              {isCloudConnected
+                ? 'All bundles, reviews, channels, settings, and access codes are automatically saved to Google Cloud Firebase Firestore and persist across deployments.'
+                : 'Currently storing data in the active server JSON cache. To persist admin edits across serverless cold starts or Vercel redeployments, set FIREBASE_PROJECT_ID and FIREBASE_API_KEY in environment variables.'}
             </p>
           </div>
 
@@ -68,14 +76,26 @@ export const AdminDatabase: React.FC = () => {
             className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer self-start sm:self-auto"
           >
             <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
-            <span>{syncing ? 'Syncing Cloud...' : 'Force Cloud Sync'}</span>
+            <span>{syncing ? 'Syncing Cloud...' : isCloudConnected ? 'Force Cloud Sync' : 'Check & Sync Cloud'}</span>
           </button>
         </div>
 
-        {syncMessage && (
-          <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{syncMessage}</span>
+        {syncNotice && (
+          <div
+            className={`mt-4 p-3 rounded-xl border text-xs flex items-center gap-2 ${
+              syncNotice.type === 'success'
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : syncNotice.type === 'error'
+                  ? 'bg-red-500/10 border-red-500/30 text-red-300'
+                  : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+            }`}
+          >
+            {syncNotice.type === 'success' ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            )}
+            <span>{syncNotice.text}</span>
           </div>
         )}
       </div>
@@ -88,9 +108,11 @@ export const AdminDatabase: React.FC = () => {
             <span>Storage Provider</span>
           </div>
           <p className="text-base font-bold text-white">
-            {status?.provider || 'Firebase Firestore'}
+            {status?.provider || 'Local File Cache'}
           </p>
-          <span className="text-[10px] text-emerald-400 font-medium">Cloud Persistent</span>
+          <span className={`text-[10px] font-medium ${isCloudConnected ? 'text-emerald-400' : 'text-amber-400'}`}>
+            {isCloudConnected ? 'Cloud Persistent' : 'Local Cache Mode'}
+          </span>
         </div>
 
         <div className="p-4 rounded-xl bg-[#0d111c] border border-white/10 space-y-1">
@@ -98,10 +120,12 @@ export const AdminDatabase: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-blue-400" />
             <span>Firebase Project</span>
           </div>
-          <p className="text-xs font-mono font-bold text-slate-200 truncate" title={status?.projectId}>
-            {status?.projectId || 'directed-curve-464213-q0'}
+          <p className="text-xs font-mono font-bold text-slate-200 truncate" title={status?.projectId || 'Not configured'}>
+            {status?.projectId || 'Not Configured'}
           </p>
-          <span className="text-[10px] text-slate-400">Google Cloud Platform</span>
+          <span className="text-[10px] text-slate-400">
+            {isCloudConnected ? 'Google Cloud Platform' : 'Add env vars to connect'}
+          </span>
         </div>
 
         <div className="p-4 rounded-xl bg-[#0d111c] border border-white/10 space-y-1">
@@ -120,12 +144,14 @@ export const AdminDatabase: React.FC = () => {
         <div className="p-4 rounded-xl bg-[#0d111c] border border-white/10 space-y-1">
           <div className="text-slate-400 text-xs flex items-center gap-1.5">
             <RefreshCw className="w-4 h-4 text-emerald-400" />
-            <span>Last Cloud Sync</span>
+            <span>Last Sync Check</span>
           </div>
           <p className="text-xs font-semibold text-slate-200">
             {status?.lastSyncTime ? new Date(status.lastSyncTime).toLocaleTimeString() : 'Just now'}
           </p>
-          <span className="text-[10px] text-emerald-400">Bi-directional mirror active</span>
+          <span className={`text-[10px] ${isCloudConnected ? 'text-emerald-400' : 'text-slate-400'}`}>
+            {isCloudConnected ? 'Bi-directional mirror active' : 'Local store active'}
+          </span>
         </div>
       </div>
 
@@ -133,28 +159,28 @@ export const AdminDatabase: React.FC = () => {
       <div className="p-6 rounded-2xl bg-[#0d111c] border border-white/10 space-y-4">
         <h3 className="text-sm font-bold text-white flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-amber-400" />
-          Render Deployment & Data Preservation Architecture
+          Cloud Deployment & Data Preservation Architecture
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300">
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
             <span className="text-amber-400 font-bold block">1. Cloud Source of Truth</span>
             <p className="text-slate-400 leading-relaxed">
-              Every admin create, update, or delete writes straight to Google Cloud Firestore collections (<code className="text-slate-300">bundles</code>, <code className="text-slate-300">channels</code>, <code className="text-slate-300">reviews</code>, <code className="text-slate-300">settings</code>, <code className="text-slate-300">keys</code>).
+              When Firebase is connected, admin creates, updates, and deletes write straight to Firestore collections (<code className="text-slate-300">bundles</code>, <code className="text-slate-300">channels</code>, <code className="text-slate-300">reviews</code>, <code className="text-slate-300">settings</code>, <code className="text-slate-300">keys</code>).
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
             <span className="text-amber-400 font-bold block">2. Automatic Reconnection</span>
             <p className="text-slate-400 leading-relaxed">
-              When Render redeploys the site or spins down during inactivity, the server boots up, reads your persisted data from Firebase Firestore, and rehydrates memory immediately.
+              When serverless functions cold-start or your deployment restarts, the server connects to Firestore and rehydrates your saved bundles and settings automatically.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
-            <span className="text-amber-400 font-bold block">3. Zero Data Reset</span>
+            <span className="text-amber-400 font-bold block">3. Safe Media Backups</span>
             <p className="text-slate-400 leading-relaxed">
-              New code edits in AI Studio pushed to GitHub will NOT overwrite or erase bundles created in the admin panel on your live website.
+              Connect GitHub Storage under the Media tab so uploaded images and gameplay videos commit directly to your repository and stay online permanently across redeploys.
             </p>
           </div>
         </div>

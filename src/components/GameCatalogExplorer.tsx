@@ -79,7 +79,7 @@ export const GameCatalogExplorer: React.FC<GameCatalogExplorerProps> = ({
   ];
 
   const unlockPrice = steamUnlockBundle?.price || 449;
-  const unlockTitle = steamUnlockBundle?.title || 'Steam Unlock Bundle';
+  const unlockTitle = steamUnlockBundle?.title || 'Unlimited Steam Bundle';
 
   const handleOrderSteamUnlockBundle = (gameTitle?: string) => {
     if (steamUnlockBundle && onSelectBundle) {
@@ -135,11 +135,11 @@ export const GameCatalogExplorer: React.FC<GameCatalogExplorerProps> = ({
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Explore 60,000+ PC games in our library. Get single game ID & pass for just <span className="text-amber-400 font-bold">₹80</span>, add to personal Steam for <span className="text-emerald-400 font-bold">₹120</span>, or unlock unlimited access with our <span className="text-amber-400 font-bold">₹449 Steam Unlock Bundle</span>!
+            Explore 60,000+ PC games in our library. Get single game ID & pass for just <span className="text-amber-400 font-bold">₹80</span>, add to personal Steam for <span className="text-emerald-400 font-bold">₹120</span>, or unlock unlimited access with our <span className="text-amber-400 font-bold">₹449 Unlimited Steam Bundle</span>!
           </p>
         </div>
 
-        {/* PROMINENT ₹449 STEAM UNLOCK CALLOUT BANNER */}
+        {/* PROMINENT ₹449 UNLIMITED STEAM CALLOUT BANNER */}
         <div className="relative mb-10 overflow-hidden rounded-3xl border-2 border-amber-500/60 bg-gradient-to-r from-amber-950/70 via-[#0b1020] to-orange-950/70 p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.25)]">
           {/* Decorative badge and glow */}
           <div className="absolute -right-16 -top-16 w-56 h-56 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -150,7 +150,7 @@ export const GameCatalogExplorer: React.FC<GameCatalogExplorerProps> = ({
             <div className="text-center lg:text-left flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-black font-extrabold text-[11px] uppercase tracking-wider mb-3 shadow-[0_0_15px_rgba(245,158,11,0.5)]">
                 <Flame className="w-3.5 h-3.5 fill-black" />
-                <span>ALL GAMES AVAILABLE IN STEAM UNLOCK BUNDLE • ₹449</span>
+                <span>ALL GAMES AVAILABLE IN UNLIMITED STEAM BUNDLE • ₹449</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-gaming tracking-tight mb-2">
@@ -158,7 +158,7 @@ export const GameCatalogExplorer: React.FC<GameCatalogExplorerProps> = ({
               </h3>
 
               <p className="text-slate-200 text-sm sm:text-base font-medium max-w-3xl leading-relaxed mb-4">
-                Every game shown in this search vault (and 60,000+ PC titles) is available in our <span className="text-amber-400 font-bold">Steam Unlock Bundle</span>. Add <span className="text-white font-bold underline decoration-amber-400 underline-offset-4">ANY games</span> directly into your personal Steam account with lifetime access and 1-on-1 personal setup support!
+                Every game shown in this search vault (and 60,000+ PC titles) is available in our <span className="text-amber-400 font-bold">Unlimited Steam Bundle</span>. Add <span className="text-white font-bold underline decoration-amber-400 underline-offset-4">ANY games</span> directly into your personal Steam account with lifetime access and 1-on-1 personal setup support!
               </p>
 
               {/* Feature pills */}

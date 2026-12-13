@@ -37,26 +37,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     <div className="min-h-screen bg-[#050609] text-slate-100 flex flex-col font-sans">
       {/* Top Admin Bar */}
       <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#090c14]/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <button
               onClick={onClose}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Store</span>
+              <span className="hidden xs:inline sm:inline">Back to Store</span>
             </button>
 
-            <div className="flex items-center gap-2 border-l border-white/10 pl-4">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+            <div className="flex items-center gap-2 border-l border-white/10 pl-2 sm:pl-4 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
                 <Shield className="w-4 h-4" />
               </div>
-              <div>
-                <span className="text-base font-bold font-gaming text-white tracking-wide">
+              <div className="min-w-0">
+                <span className="text-sm sm:text-base font-bold font-gaming text-white tracking-wide truncate block">
                   ADMIN CONTROL VAULT
                 </span>
-                <span className="text-[10px] text-amber-400 block font-medium">
+                <span className="text-[10px] text-amber-400 hidden sm:block font-medium truncate max-w-xs">
                   {settings.siteTitle}
                 </span>
               </div>
@@ -144,10 +144,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 : 'glass-card text-slate-300 hover:text-white'
             }`}
           >
-            <GitBranch className="w-4 h-4 text-sky-400" />
+            <GitBranch className={`w-4 h-4 ${activeTab === 'media' ? 'text-black' : 'text-sky-400'}`} />
             <span className="flex items-center gap-1.5">
               <span>Media & GitHub Storage</span>
-              <span className="w-2 h-2 rounded-full bg-sky-400 inline-block animate-pulse" />
+              <span className={`w-2 h-2 rounded-full inline-block animate-pulse ${activeTab === 'media' ? 'bg-black' : 'bg-sky-400'}`} />
             </span>
           </button>
 
@@ -159,10 +159,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 : 'glass-card text-slate-300 hover:text-white'
             }`}
           >
-            <Database className="w-4 h-4 text-emerald-400" />
+            <Database className={`w-4 h-4 ${activeTab === 'database' ? 'text-black' : 'text-emerald-400'}`} />
             <span className="flex items-center gap-1.5">
               <span>Cloud Database</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
+              <span className={`w-2 h-2 rounded-full inline-block animate-pulse ${activeTab === 'database' ? 'bg-black' : 'bg-emerald-400'}`} />
             </span>
           </button>
 
@@ -175,7 +175,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             }`}
           >
             <Settings className="w-4 h-4" />
-            <span>Website Settings & Instagram</span>
+            <span>Website Settings & Channels</span>
           </button>
 
           <button

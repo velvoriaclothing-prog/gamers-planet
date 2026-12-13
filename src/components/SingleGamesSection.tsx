@@ -341,10 +341,10 @@ export const SingleGamesSection: React.FC<SingleGamesSectionProps> = ({
                   </span>
                 </div>
                 <h3 className="text-lg sm:text-2xl font-black text-white font-gaming tracking-tight">
-                  ₹449 Steam Unlock Bundle (All 60,000 Games Vault)
+                  ₹449 Unlimited Steam Bundle (Add Any PC Game)
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                  Why stop at a single game? Unlock ALL games + full Steam Unlock Feature + Lifetime Access + Complete Setup Assistance for just ₹449.
+                  Why stop at a single game? Unlock ANY game + full Steam Unlock Feature + Lifetime Access + Complete Setup Assistance for just ₹449.
                 </p>
               </div>
             </div>
@@ -369,7 +369,7 @@ export const SingleGamesSection: React.FC<SingleGamesSectionProps> = ({
               ) : (
                 (() => {
                   const redirectInfo = getChannelRedirectInfo(settings, {
-                    bundleTitle: featuredBundle?.title || 'Steam Unlock Bundle',
+                    bundleTitle: featuredBundle?.title || 'Unlimited Steam Bundle',
                     price: featuredBundle?.price || 449,
                     actionType: 'purchase'
                   });
