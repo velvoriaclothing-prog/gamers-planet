@@ -29,7 +29,9 @@ import { LiveWallpaper } from './components/LiveWallpaper.js';
 
 import { HomePage } from './pages/HomePage.js';
 import { BundlesPage } from './pages/BundlesPage.js';
+import { PcGamesPage } from './pages/PcGamesPage.js';
 import { PsGamesPage } from './pages/PsGamesPage.js';
+import { MacGamesPage } from './pages/MacGamesPage.js';
 import { SingleBundlePage } from './pages/SingleBundlePage.js';
 import { ChannelsPage } from './pages/ChannelsPage.js';
 import { ReviewsPage } from './pages/ReviewsPage.js';
@@ -124,10 +126,17 @@ const Storefront: React.FC<StorefrontProps> = ({
       {/* Multi-Page Routes */}
       <main className="flex-1">
         <Routes>
-          {/* 1. Website opens directly in Bundles section and shows bundles */}
+          {/* 1. Home Page displaying all 4 storefront sections */}
           <Route
             path="/"
-            element={<Navigate to="/bundles" replace />}
+            element={
+              <HomePage
+                bundles={effectiveBundles}
+                reviews={reviews}
+                settings={effectiveSettings}
+                onSelectBundle={onSelectBundle}
+              />
+            }
           />
           <Route
             path="/home"
@@ -167,6 +176,12 @@ const Storefront: React.FC<StorefrontProps> = ({
             element={<PsGamesPage settings={effectiveSettings} />}
           />
 
+          {/* 4. Mac Games Catalogue Page */}
+          <Route
+            path="/mac-games"
+            element={<MacGamesPage settings={effectiveSettings} />}
+          />
+
           {/* 3. Dedicated Shareable Single Bundle Page with Video Walkthrough */}
           <Route
             path="/bundle/:bundleId"
@@ -183,9 +198,13 @@ const Storefront: React.FC<StorefrontProps> = ({
             }
           />
 
-          {/* 4. Redirects for Single Games & Search Catalog to Bundles Vault */}
-          <Route path="/single-games" element={<Navigate to="/bundles" replace />} />
-          <Route path="/catalog" element={<Navigate to="/bundles" replace />} />
+          {/* 5. Single PC Games Catalogue Page */}
+          <Route
+            path="/pc-games"
+            element={<PcGamesPage settings={effectiveSettings} />}
+          />
+          <Route path="/single-games" element={<Navigate to="/pc-games" replace />} />
+          <Route path="/catalog" element={<Navigate to="/pc-games" replace />} />
 
           {/* 5. VIP Channels & Sites Page */}
           <Route

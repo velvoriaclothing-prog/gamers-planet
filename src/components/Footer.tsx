@@ -44,13 +44,28 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
+                <Link to="/" className="hover:text-white transition-colors">
+                  Home Store
+                </Link>
+              </li>
+              <li>
                 <Link to="/bundles" className="hover:text-white transition-colors">
-                  Game Bundles
+                  PC Game Bundles
+                </Link>
+              </li>
+              <li>
+                <Link to="/pc-games" className="hover:text-white transition-colors">
+                  Single PC Games
                 </Link>
               </li>
               <li>
                 <Link to="/ps-games" className="hover:text-white transition-colors">
                   PS4 &amp; PS5 Games
+                </Link>
+              </li>
+              <li>
+                <Link to="/mac-games" className="hover:text-white transition-colors">
+                  Mac Games (Direct Run)
                 </Link>
               </li>
               <li>

@@ -1,138 +1,251 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Zap, 
-  Film, 
-  Lock, 
-  ArrowRight, 
-  Flame, 
-  ShieldCheck, 
-  Sparkles,
+import {
+  Flame,
+  Laptop,
+  Gamepad2,
+  Monitor,
+  ArrowRight,
+  Snowflake,
+  Lock,
   Star,
-  CheckCircle2
+  HelpCircle,
+  PhoneCall
 } from 'lucide-react';
-import { Bundle, Review, SiteSettings } from '../types/index.js';
-import { Hero } from '../components/Hero.js';
-import { SaleTimerSection } from '../components/SaleTimerSection.js';
-import { BundleGrid } from '../components/BundleGrid.js';
-import { ChannelsSection } from '../components/ChannelsSection.js';
-import { FeaturesSection } from '../components/FeaturesSection.js';
+import { Bundle, ReviewScreenshot, SiteSettings } from '../types/index.js';
+import { MosaicBackdrop } from '../components/MosaicBackdrop.js';
 import { getChannelRedirectInfo } from '../utils/channelRedirect.js';
-import { useLanguage } from '../context/LanguageContext.js';
 
 interface HomePageProps {
   bundles: Bundle[];
-  reviews: Review[];
+  reviews: ReviewScreenshot[];
   settings: SiteSettings;
   onSelectBundle: (bundle: Bundle) => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({
-  bundles,
-  reviews,
-  settings,
-  onSelectBundle
-}) => {
-  const { t } = useLanguage();
+interface StoreCardItem {
+  id: string;
+  to: string;
+  kicker: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  coverImage: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const STORE_SECTIONS: StoreCardItem[] = [
+  {
+    id: 'pc-bundles',
+    to: '/bundles',
+    kicker: '50% OFF · 40 to 60,000+ Games',
+    title: 'PC Game Bundles',
+    description:
+      '40 Games, 50 Games Mega Vault, 1,000+ & 60,000+ PC Libraries plus VIP Unlimited Steam access.',
+    ctaLabel: 'Open Bundles',
+    coverImage: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg',
+    icon: Flame
+  },
+  {
+    id: 'mac-games',
+    to: '/mac-games',
+    kicker: '40 Tested Titles · No Emulator',
+    title: 'Mac Games',
+    description:
+      'Direct run on Mac with zero setup, without virus, 100% safe & tested. Ready to DM on WhatsApp.',
+    ctaLabel: 'Open Mac Games',
+    coverImage: 'https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/header.jpg',
+    icon: Laptop
+  },
+  {
+    id: 'ps-games',
+    to: '/ps-games',
+    kicker: '183 Titles · PS4 & PS5',
+    title: 'PS Games',
+    description:
+      'Complete A–Z PS4 & PS5 catalogue with instant 10-minute digital setup and live video call support.',
+    ctaLabel: 'Open PS Games',
+    coverImage: 'https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg',
+    icon: Gamepad2
+  },
+  {
+    id: 'single-pc-games',
+    to: '/pc-games',
+    kicker: '600+ Single Titles · DM to Get',
+    title: 'Single PC Games',
+    description:
+      'Browse all available single PC games (RDR 2, GTA V, Spider-Man & more) and DM on WhatsApp to get.',
+    ctaLabel: 'Browse PC Games',
+    coverImage: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg',
+    icon: Monitor
+  }
+];
+
+export const HomePage: React.FC<HomePageProps> = ({ bundles, settings }) => {
   const redirectInfo = getChannelRedirectInfo(settings, { actionType: 'dm' });
 
+  const backdropCovers = React.useMemo(
+    () => bundles.map((b) => b.coverImage).filter(Boolean),
+    [bundles]
+  );
+
   return (
-    <div className="space-y-12 sm:space-y-16">
-      {/* 1. Hero Section */}
-      <Hero settings={settings} />
+    <div className="relative min-h-screen pb-20">
+      <MosaicBackdrop extraCovers={backdropCovers} />
 
-      {/* 2. Focused 3-Pillar Glass Architecture */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          
-          {/* Pillar 1: Bundles Vault */}
-          <Link
-            to="/bundles"
-            className="group glass-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between border border-sky-200/20 hover:border-sky-300/50 transition-all duration-300"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center text-sky-300 group-hover:scale-105 transition-transform">
-                  <Flame className="w-6 h-6 fill-sky-300 text-sky-300" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-10">
+        {/* Editorial Storefront Header */}
+        <section className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
+            <Snowflake className="w-3.5 h-3.5 text-sky-200 shrink-0" />
+            <span>Gamers Planet · Frost Store · 50% OFF</span>
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight text-balance drop-shadow-[0_2px_12px_rgba(3,20,40,0.65)]">
+            Choose Your Game Store
+          </h1>
+          <p className="text-sm sm:text-base text-sky-100/80 leading-relaxed max-w-2xl">
+            Explore curated PC Game Bundles, Direct-Run Mac Games, PS4 &amp; PS5 Digital Titles, and 600+ Single PC Games. Click any card below to open its full catalogue.
+          </p>
+        </section>
+
+        {/* 4 Main Store Cards Grid */}
+        <section aria-label="Main Store Sections" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {STORE_SECTIONS.map((section) => {
+            const Icon = section.icon;
+            return (
+              <Link
+                key={section.id}
+                to={section.to}
+                className="group relative flex flex-col overflow-hidden rounded-xl bg-[#072342]/88 hover:bg-[#092d54]/94 backdrop-blur-xl border border-sky-200/22 hover:border-sky-300/60 transition-all duration-200 hover:-translate-y-0.5 shadow-[0_14px_34px_rgba(3,20,42,0.5)]"
+              >
+                {/* 16:9 Game Artwork Header */}
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#04182e]">
+                  <img
+                    src={section.coverImage}
+                    alt={section.title}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      e.currentTarget.src =
+                        'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg';
+                    }}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#072342] via-[#072342]/25 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-sky-200 drop-shadow truncate">
+                      {section.kicker}
+                    </span>
+                    <div className="w-7 h-7 rounded-lg bg-sky-400/20 border border-sky-300/40 flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5 text-sky-200" />
+                    </div>
+                  </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950 text-[10px] font-black font-gaming uppercase tracking-wider shadow">
-                  ❄️ 50% OFF
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-white font-gaming group-hover:text-sky-200 transition-colors">
-                {t('nav.bundles', 'PC Gaming Bundles (50% OFF)')}
-              </h3>
-              <p className="text-xs sm:text-sm text-sky-100/75 mt-2 leading-relaxed">
-                {t('bundles.subtitle', 'Curated game vaults with Steam Unlock, full DLC expansions, and personal 1-on-1 customer setup support.')}
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-sky-200/15 text-xs font-bold text-sky-300 flex items-center justify-between">
-              <span>{t('hero.btn_browse', 'Explore Vault Bundles')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
 
-          {/* Pillar 2: What's Included in Bundle (See in Video) */}
-          <a
-            href="/bundles#gameplay-videos"
-            className="group glass-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between border border-sky-200/20 hover:border-sky-300/50 transition-all duration-300"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center text-sky-300 mb-4 group-hover:scale-105 transition-transform">
-                <Film className="w-6 h-6 text-sky-300" />
-              </div>
-              <h3 className="text-lg font-bold text-white font-gaming group-hover:text-sky-200 transition-colors">
-                {t('video.eyebrow', "What's Included in Bundle")}
-              </h3>
-              <p className="text-xs sm:text-sm text-sky-100/75 mt-2 leading-relaxed">
-                {t('video.subtitle', 'Watch full video walkthroughs demonstrating every game, Steam Unlock feature, and setup perk included in each vault.')}
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-sky-200/15 text-xs font-bold text-sky-300 flex items-center justify-between">
-              <span>{t('hero.btn_videos', 'See in Video')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </a>
+                {/* Card Content */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <h2 className="text-lg font-bold text-white group-hover:text-sky-200 transition-colors">
+                      {section.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                      {section.description}
+                    </p>
+                  </div>
 
-          {/* Pillar 3: VIP Channels & Sites */}
+                  <div className="pt-3 border-t border-sky-200/15 flex items-center justify-between gap-2 text-xs font-bold text-sky-300 group-hover:text-white transition-colors">
+                    <span>{section.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </section>
+
+        {/* Secondary Store Resources & Direct WhatsApp Support */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           <Link
             to="/channels"
-            className="group glass-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between border border-sky-200/20 hover:border-sky-300/50 transition-all duration-300"
+            className="group rounded-xl bg-[#072342]/84 hover:bg-[#092d54]/92 backdrop-blur-xl border border-sky-200/20 hover:border-sky-300/50 p-5 flex items-center justify-between gap-4 transition-all"
           >
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center text-sky-300 mb-4 group-hover:scale-105 transition-transform">
-                <Lock className="w-6 h-6 text-sky-300" />
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-amber-300" />
               </div>
-              <h3 className="text-lg font-bold text-white font-gaming group-hover:text-sky-200 transition-colors">
-                {t('channels.title', 'VIP Channels & Sites')}
-              </h3>
-              <p className="text-xs sm:text-sm text-sky-100/75 mt-2 leading-relaxed">
-                {t('channels.subtitle', 'Direct access to private Telegram channels, password listings, and verified cloud library sites.')}
-              </p>
+              <div>
+                <h3 className="text-sm font-bold text-white group-hover:text-sky-200 transition-colors">
+                  VIP Channels &amp; Sites
+                </h3>
+                <p className="text-xs text-sky-100/70 mt-0.5">
+                  Daily Steam ID drops &amp; lifetime links
+                </p>
+              </div>
             </div>
-            <div className="mt-5 pt-3 border-t border-sky-200/15 text-xs font-bold text-sky-300 flex items-center justify-between">
-              <span>{t('channels.title', 'Access Channels')}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
+            <ArrowRight className="w-4 h-4 text-sky-300 shrink-0 group-hover:translate-x-0.5 transition-transform" />
           </Link>
 
-        </div>
-      </section>
+          <Link
+            to="/reviews"
+            className="group rounded-xl bg-[#072342]/84 hover:bg-[#092d54]/92 backdrop-blur-xl border border-sky-200/20 hover:border-sky-300/50 p-5 flex items-center justify-between gap-4 transition-all"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center shrink-0">
+                <Star className="w-5 h-5 text-amber-300" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white group-hover:text-sky-200 transition-colors">
+                  Customer Proof &amp; Reviews
+                </h3>
+                <p className="text-xs text-sky-100/70 mt-0.5">
+                  Verified buyer deliveries &amp; feedback
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-sky-300 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
 
-      {/* 4. Official Gaming Bundles Vault Grid */}
-      <BundleGrid
-        bundles={bundles}
-        settings={settings}
-        onSelectBundle={onSelectBundle}
-      />
+          <Link
+            to="/faq"
+            className="group rounded-xl bg-[#072342]/84 hover:bg-[#092d54]/92 backdrop-blur-xl border border-sky-200/20 hover:border-sky-300/50 p-5 flex items-center justify-between gap-4 transition-all"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-300/35 flex items-center justify-center shrink-0">
+                <HelpCircle className="w-5 h-5 text-sky-300" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white group-hover:text-sky-200 transition-colors">
+                  FAQ &amp; Setup Guide
+                </h3>
+                <p className="text-xs text-sky-100/70 mt-0.5">
+                  Instant access steps &amp; support hours
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-sky-300 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </section>
 
-      {/* 5. VIP Channels Section Preview */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ChannelsSection settings={settings} />
-      </section>
-
-      {/* 7. Why Gamers Planet (Trust, Speed, Support) */}
-      <FeaturesSection settings={settings} />
+        {/* Bottom Direct Support Bar */}
+        <section className="rounded-2xl bg-[#072342]/88 backdrop-blur-xl border border-sky-200/22 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-base sm:text-lg font-bold text-white">
+              Need Help Choosing a Game or Bundle?
+            </h2>
+            <p className="text-xs sm:text-sm text-sky-100/75">
+              Message us directly on WhatsApp Business for PC bundles, single PC titles, Mac direct-run games, or PS4/PS5 digital access.
+            </p>
+          </div>
+          <a
+            href={redirectInfo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0"
+          >
+            <PhoneCall className="w-4 h-4 text-slate-950 shrink-0" />
+            <span>DM on WhatsApp</span>
+          </a>
+        </section>
+      </div>
     </div>
   );
 };

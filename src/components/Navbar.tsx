@@ -11,6 +11,9 @@ import {
   Star,
   HelpCircle,
   Gamepad2,
+  Laptop,
+  Monitor,
+  Home,
   Snowflake
 } from 'lucide-react';
 import { SiteSettings } from '../types/index.js';
@@ -59,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     } else {
       clickTimerRef.current = setTimeout(() => {
         setClickCount(0);
-        navigate('/bundles');
+        navigate('/');
       }, 350);
     }
   };
@@ -71,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navItemClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border ${
+    `px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border ${
       isActive
         ? 'bg-sky-400/20 border-sky-300/40 text-white shadow-sm'
         : 'bg-transparent border-transparent text-sky-100/75 hover:text-white hover:bg-sky-300/10'
@@ -81,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-sky-200/15 bg-[#062242]/82 backdrop-blur-xl shadow-[0_8px_30px_rgba(3,20,40,0.45)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Brand Wordmark */}
         <button
           onClick={handleLogoClick}
@@ -112,16 +115,25 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Clean Right-Aligned Nav + Primary Action */}
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          <nav className="hidden lg:flex items-center gap-1">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <nav className="hidden lg:flex items-center gap-0.5">
+            <NavLink to="/" end className={navItemClass}>
+              Home
+            </NavLink>
             <NavLink to="/bundles" className={navItemClass}>
               {t('nav.bundles', 'Bundles')}
+            </NavLink>
+            <NavLink to="/pc-games" className={navItemClass}>
+              PC Games
             </NavLink>
             <NavLink to="/ps-games" className={navItemClass}>
               PS Games
             </NavLink>
+            <NavLink to="/mac-games" className={navItemClass}>
+              Mac Games
+            </NavLink>
             <NavLink to="/channels" className={navItemClass}>
-              {t('nav.channels', 'VIP Channel')}
+              VIP
             </NavLink>
             <NavLink to="/reviews" className={navItemClass}>
               {t('nav.reviews', 'Reviews')}
@@ -185,6 +197,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="grid grid-cols-2 gap-2">
             <NavLink
+              to="/"
+              end
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-sky-400/20 border-sky-300/45 text-white'
+                    : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'
+                }`
+              }
+            >
+              <Home className="w-4 h-4 text-sky-300 shrink-0" />
+              <span>Home</span>
+            </NavLink>
+
+            <NavLink
               to="/bundles"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
@@ -200,6 +228,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             </NavLink>
 
             <NavLink
+              to="/pc-games"
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-sky-400/20 border-sky-300/45 text-white'
+                    : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'
+                }`
+              }
+            >
+              <Monitor className="w-4 h-4 text-sky-300 shrink-0" />
+              <span>PC Games</span>
+            </NavLink>
+
+            <NavLink
               to="/ps-games"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
@@ -212,6 +255,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Gamepad2 className="w-4 h-4 text-sky-300 shrink-0" />
               <span>PS Games</span>
+            </NavLink>
+
+            <NavLink
+              to="/mac-games"
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-sky-400/20 border-sky-300/45 text-white'
+                    : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'
+                }`
+              }
+            >
+              <Laptop className="w-4 h-4 text-sky-300 shrink-0" />
+              <span>Mac Games</span>
             </NavLink>
 
             <NavLink
@@ -248,7 +306,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               to="/faq"
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `col-span-2 flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
+                `flex items-center gap-2 p-3 rounded-xl border text-xs font-medium transition-colors ${
                   isActive
                     ? 'bg-sky-400/20 border-sky-300/45 text-white'
                     : 'bg-[#092a4e]/85 border-sky-200/15 text-sky-100'

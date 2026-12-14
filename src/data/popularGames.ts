@@ -833,7 +833,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "forza australia"
     ],
     "franchise": "Forza",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/4439800/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4439800/50d1b0b88a59b6c4c91d78ee2bfc1874400bc563/header.jpg?t=1779162827",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -853,7 +853,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "fm2023"
     ],
     "franchise": "Forza",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2430070/header.jpg",
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2440510/header.jpg",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -872,7 +872,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "forza 7"
     ],
     "franchise": "Forza",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2430070/header.jpg",
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2440510/header.jpg",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -1275,7 +1275,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "assassins creed shadows"
     ],
     "franchise": "Assassin's Creed",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3159980/header.jpg",
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -2496,7 +2496,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "tes4"
     ],
     "franchise": "RPG & Open World Fantasy",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2623190/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2623190/a7cee9165bb1bfc092c390c5cff215ce0e381dfc/header.jpg?t=1786648304",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -3807,7 +3807,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "crysis 1 2 3"
     ],
     "franchise": "Action, Superhero & Shooters",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1715940/header.jpg",
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -3845,7 +3845,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "big boss"
     ],
     "franchise": "Action, Superhero & Shooters",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/132479/header.jpg",
+    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -4734,7 +4734,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "zoo builder"
     ],
     "franchise": "Strategy & Simulation Vault",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3219030/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3219030/a5131aa4b84d04a55e3b9c561d7c886cc22bbe1c/header.jpg?t=1796056795",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -5073,7 +5073,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "mortal shell"
     ],
     "franchise": "Mortal Shell",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2584270/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2584270/0a4c23b70ced29fac344186ea564dae67c80cfd6/header.jpg?t=1795971855",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -6326,7 +6326,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "alien fireteam"
     ],
     "franchise": "Alien Fireteam",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3448650/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3448650/9b3d808b5a39c572dc13ced8024e8085bd306805/header.jpg?t=1789664423",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -6997,7 +6997,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "the wolf"
     ],
     "franchise": "The Wolf",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/1884870/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1884870/0d38aba1b9452dff25993cf241211c2c8c85221c/header.jpg?t=1781016058",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -7015,7 +7015,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "the wolf"
     ],
     "franchise": "The Wolf",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3884860/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3884860/80ddd096b6fdd5ab25162251bee4131c78cdf351/header.jpg?t=1797007423",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -7895,7 +7895,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "brotato"
     ],
     "franchise": "Brotato",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/4498220/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4498220/e087265755916cc01732fde7f6da7032cdf3a0aa/header.jpg?t=1796270170",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -8408,7 +8408,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "escape from"
     ],
     "franchise": "Escape from",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3932890/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/4e3ee96a0776b20386d03290a7ad524d34d32d0e/header.jpg?t=1797240263",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -8653,7 +8653,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "chorus deep"
     ],
     "franchise": "Chorus Deep",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/5060920/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5060920/f520fd2030d70c700c48a3887c3c395658ba8d4f/header.jpg?t=1787669838",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -8851,7 +8851,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "surviving mars"
     ],
     "franchise": "Surviving Mars",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/3215050/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3215050/8610027f06cd7737740792c8e81957829d6e202e/header_alt_assets_1.jpg?t=1796806865",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -8905,7 +8905,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "northgard viking"
     ],
     "franchise": "Northgard Viking",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/4487060/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4487060/faa637652716f11477109c9c0be3b6cc12faf2cc/header.jpg?t=1794991204",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -9065,7 +9065,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "stronghold definitive"
     ],
     "franchise": "Stronghold Definitive",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2153760/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2153760/c10b801e40c8e04cd8a46f363639837b4921eeb2/header.jpg?t=1796988246",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -9761,7 +9761,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "powerwash simulator"
     ],
     "franchise": "PowerWash Simulator",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/2968420/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2968420/91fea40a711c5a74cce1bb1a9e05c48a379f6aa0/header.jpg?t=1796312896",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
@@ -10349,7 +10349,7 @@ export const POPULAR_GAMES_CATALOG: CatalogGame[] = [
       "journey pc"
     ],
     "franchise": "Journey PC",
-    "coverImage": "https://cdn.cloudflare.steamstatic.com/steam/apps/4195600/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4195600/8314c90ecae962febda7ab085222b237a078aff6/header.jpg?t=1790237524",
     "steamAvailable": true,
     "includedIn399Bundle": true
   },
