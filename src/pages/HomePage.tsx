@@ -71,10 +71,10 @@ const STORE_SECTIONS: StoreCardItem[] = [
   {
     id: 'single-pc-games',
     to: '/pc-games',
-    kicker: '600+ Single Titles · DM to Get',
+    kicker: 'All Major to Minor Games · DM to Get',
     title: 'Single PC Games',
     description:
-      'Browse all available single PC games (RDR 2, GTA V, Spider-Man & more) and DM on WhatsApp to get.',
+      'All major to minor PC games available (GTA 6 PC, GTA V Enhanced, Forza 6, Resident Evil Requiem, RDR 2 & more) — DM to get.',
     ctaLabel: 'Browse PC Games',
     coverImage: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg',
     icon: Monitor
@@ -83,6 +83,10 @@ const STORE_SECTIONS: StoreCardItem[] = [
 
 export const HomePage: React.FC<HomePageProps> = ({ bundles, settings }) => {
   const redirectInfo = getChannelRedirectInfo(settings, { actionType: 'dm' });
+  const gta6Redirect = getChannelRedirectInfo(settings, {
+    bundleTitle: 'GTA 6 PC (Grand Theft Auto VI)',
+    actionType: 'single'
+  });
 
   const backdropCovers = React.useMemo(
     () => bundles.map((b) => b.coverImage).filter(Boolean),
@@ -104,7 +108,7 @@ export const HomePage: React.FC<HomePageProps> = ({ bundles, settings }) => {
             Choose Your Game Store
           </h1>
           <p className="text-sm sm:text-base text-sky-100/80 leading-relaxed max-w-2xl">
-            Explore curated PC Game Bundles, Direct-Run Mac Games, PS4 &amp; PS5 Digital Titles, and 600+ Single PC Games. Click any card below to open its full catalogue.
+            Explore curated PC Game Bundles, Direct-Run Mac Games, PS4 &amp; PS5 Digital Titles, and Single PC Games (All Major to Minor Games Available). Click any card below to open its full catalogue.
           </p>
         </section>
 
@@ -160,6 +164,64 @@ export const HomePage: React.FC<HomePageProps> = ({ bundles, settings }) => {
               </Link>
             );
           })}
+        </section>
+
+        {/* Featured Spotlight: GTA 6 PC Available — DM to Get */}
+        <section
+          aria-label="GTA 6 PC Available"
+          className="relative overflow-hidden rounded-2xl bg-[#072342]/92 backdrop-blur-xl border border-amber-300/40 shadow-[0_18px_45px_rgba(3,20,42,0.58)]"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="relative lg:col-span-5 aspect-[16/9] lg:aspect-auto lg:min-h-[240px] overflow-hidden bg-[#04182e]">
+              <img
+                src="https://image.api.playstation.com/vulcan/ap/rnd/202606/1819/f73cd287d6bbf6a95aa5a93f5a294a2614288a00af4dcdba.png"
+                alt="Grand Theft Auto VI (GTA 6) PC"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.src =
+                    'https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/header.jpg';
+                }}
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#072342] via-[#072342]/20 to-transparent" />
+            </div>
+
+            <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-center gap-4">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">
+                  <Flame className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Featured Single PC Release · Available Now</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  GTA 6 PC Available — DM to Get
+                </h2>
+                <p className="text-xs sm:text-sm text-sky-100/80 leading-relaxed max-w-xl">
+                  Grand Theft Auto VI (GTA 6) for PC is available now. Message us on WhatsApp Business for instant access, verified setup support, or view all major to minor titles in Single PC Games.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={gta6Redirect.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-[0_8px_24px_rgba(251,191,36,0.28)] whitespace-nowrap shrink-0"
+                >
+                  <PhoneCall className="w-4 h-4 text-slate-950 shrink-0" />
+                  <span>DM on WhatsApp to Get</span>
+                  <ArrowRight className="w-4 h-4 text-slate-950 shrink-0" />
+                </a>
+
+                <Link
+                  to="/pc-games"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0b335c] hover:bg-[#104378] border border-sky-200/25 text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Monitor className="w-4 h-4 text-sky-300 shrink-0" />
+                  <span>Open Single PC Games</span>
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Secondary Store Resources & Direct WhatsApp Support */}

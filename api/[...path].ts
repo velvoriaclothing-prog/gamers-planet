@@ -1,3 +1,6 @@
-import app from './index.js';
+import type { Request, Response } from 'express';
+import handler from './index.js';
 
-export default app;
+export default function catchAllHandler(req: Request, res: Response) {
+  return handler(req, res);
+}

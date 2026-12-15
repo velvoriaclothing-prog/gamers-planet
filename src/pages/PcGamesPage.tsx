@@ -19,6 +19,7 @@ import { getChannelRedirectInfo } from '../utils/channelRedirect.js';
 import { POPULAR_GAMES_CATALOG, CatalogGame } from '../data/popularGames.js';
 import { BUNDLE_40_GAMES_LIST } from '../data/bundle40Games.js';
 import { BUNDLE_50_GAMES_LIST } from '../data/bundle50Games.js';
+import { NEW_GAMES_2020_2026 } from '../data/newGames2020_2026.js';
 
 interface PcGamesPageProps {
   settings: SiteSettings;
@@ -58,38 +59,45 @@ function inferCategory(genre = ''): CatalogGame['category'] {
   return 'action';
 }
 
+function normalizeGameKey(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/Δ/g, 'delta')
+    .replace(/['’]/g, '')
+    .replace(/\((pre-vault|olympic early access|complete pc|v1\.0 complete|pc edition|2026 season edition|official ashes|remake deluxe|remastered)\)/gi, '')
+    .replace(/pre-vault edition/gi, '')
+    .replace(/[™®:—–\-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<PcCategoryFilter>('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Merge blockbuster 40/50 bundle titles + full 600+ catalog without duplicates
+  // Merge 2020-2026 blockbuster catalog + bundle lists + full 600+ catalog, newest first
   const allPcGames = useMemo<CatalogGame[]>(() => {
     const map = new Map<string, CatalogGame>();
 
-    const normalizeKey = (title: string) =>
-      title
-        .toLowerCase()
-        .replace(/[™®:—–\-\(\)]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    POPULAR_GAMES_CATALOG.forEach((game) => {
-      const key = normalizeKey(game.title);
+    // 1. Prioritize curated 2024-2026 releases first so releaseYear and Steam CDN covers are accurate
+    NEW_GAMES_2020_2026.forEach((game) => {
+      const key = normalizeGameKey(game.title);
       if (!map.has(key)) {
         map.set(key, game);
       }
     });
 
+    // 2. Add 40 & 50 blockbuster bundle entries not yet added
     [...BUNDLE_40_GAMES_LIST, ...BUNDLE_50_GAMES_LIST].forEach((item, idx) => {
-      const key = normalizeKey(item.title);
+      const key = normalizeGameKey(item.title);
       if (!map.has(key)) {
         map.set(key, {
           id: `pc-bundle-title-${idx}-${key.replace(/\s+/g, '-')}`,
           title: item.title,
           genre: item.genre || 'PC Blockbuster',
           category: inferCategory(item.genre),
-          releaseYear: 2025,
+          releaseYear: 2024,
           popular: true,
           coverImage: item.coverImage,
           description: `${item.title} available as a single PC game with verified access.`,
@@ -99,23 +107,38 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
       }
     });
 
-    return Array.from(map.values());
+    // 3. Add full 610+ catalog (2018-2025)
+    POPULAR_GAMES_CATALOG.forEach((game) => {
+      const key = normalizeGameKey(game.title);
+      if (!map.has(key)) {
+        map.set(key, game);
+      }
+    });
+
+    // Sort newest releaseYear -> oldest, and popular titles first inside each year
+    return Array.from(map.values()).sort((a, b) => {
+      const yearDiff = (b.releaseYear || 2020) - (a.releaseYear || 2020);
+      if (yearDiff !== 0) return yearDiff;
+      const popDiff = Number(Boolean(b.popular)) - Number(Boolean(a.popular));
+      if (popDiff !== 0) return popDiff;
+      return 0;
+    });
   }, []);
 
   const pcBackdropCovers = useMemo(
     () => [
       'https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg',
-      'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
+      'https://cdn.cloudflare.steamstatic.com/steam/apps/3240220/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg',
-      'https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg',
+      'https://cdn.cloudflare.steamstatic.com/steam/apps/3017860/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg',
       'https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/header.jpg',
-      'https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg'
+      'https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg'
     ],
     []
   );
@@ -177,10 +200,10 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
                 <span>Gamers Planet · Single PC Games</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight text-balance">
-                Single PC Games — All Available Titles ({allPcGames.length} Games)
+                Single PC Games — All Major to Minor Games Available
               </h1>
               <p className="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
-                Looking to buy a single PC game instead of a full bundle? Search any available title below and DM us on WhatsApp to get instant digital access at Flat 50% OFF.
+                All major to minor games available — browse blockbuster AAA launches to indie favorites and DM us on WhatsApp to get instant digital access at Flat 50% OFF.
               </p>
             </div>
 
@@ -235,7 +258,7 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
         </section>
 
         {/* Search & Category Filter Controls */}
-        <section className="rounded-2xl bg-[#072342]/92 backdrop-blur-xl border border-sky-200/22 p-4 sm:p-5 space-y-4 shadow-[0_12px_32px_rgba(3,20,42,0.45)]">
+        <section className="rounded-2xl bg-[#072342]/92 backdrop-blur-xl border border-sky-200/22 p-4 sm:p-5 space-y-3.5 shadow-[0_12px_32px_rgba(3,20,42,0.45)]">
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-sky-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -243,7 +266,7 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search any single PC game (RDR 2, GTA V, Cyberpunk, Elden Ring, WWE, FIFA)..."
+                placeholder="Search all major to minor PC games (GTA V Enhanced, DOOM Dark Ages, Forza 6, Resident Evil Requiem, FC 26, Elden Ring)..."
                 aria-label="Search single PC games"
                 className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#051b34] border border-sky-200/25 focus:border-sky-300 focus:outline-none text-sm text-white placeholder:text-sky-100/45 transition-colors"
               />
@@ -264,6 +287,7 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
             </span>
           </div>
 
+          {/* Category Filter Row */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {CATEGORY_OPTIONS.map((cat) => {
               const active = selectedCategory === cat.id;
@@ -320,7 +344,9 @@ export const PcGamesPage: React.FC<PcGamesPageProps> = ({ settings }) => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#072342] via-[#072342]/25 to-transparent" />
                       <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between gap-2 text-[11px] font-semibold">
-                        <span className="text-sky-200 drop-shadow truncate">Single PC Game</span>
+                        <span className="text-sky-200 drop-shadow truncate">
+                          Single PC Game
+                        </span>
                         <span className="text-emerald-300 shrink-0">Available</span>
                       </div>
                     </div>
